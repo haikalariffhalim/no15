@@ -1,0 +1,15 @@
+{
+  "name": "no15-docs",
+  "dependencies": {
+    "@stacksjs/bunpress": "^0.1.21"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "typescript": "^5.9.0"
+  },
+  "scripts": {
+    "dev": "bunpress dev",
+    "build": "bunpress build",
+    "preview": "bunpress preview"
+  }
+}

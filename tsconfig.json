@@ -32,13 +32,13 @@
 		"types": [
 			"bun-types"
 		],
-		"include": [
-			"src/**/*"
-		],
-		"exclude": [
-			"node_modules",
-			"dist",
-			"rust"
-		]
-	}
+	},
+	"include": [
+		"src/**/*"
+	],
+	"exclude": [
+		"node_modules",
+		"dist",
+		"rust"
+	]
 }

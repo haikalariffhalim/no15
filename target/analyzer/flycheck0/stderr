@@ -1,0 +1,346 @@
+   0.153454875s  INFO prepare_target{force=false package_id=no15-kit v0.1.0 (/Users/hreff/Dev/no15) target="no15_kit"}: cargo::core::compiler::fingerprint: fingerprint error for no15-kit v0.1.0 (/Users/hreff/Dev/no15)/Check { test: false }/TargetInner { name_inferred: true, ..: lib_target("no15_kit", ["cdylib"], "/Users/hreff/Dev/no15/rs/src/lib.rs", Edition2024) }
+   0.153493917s  INFO prepare_target{force=false package_id=no15-kit v0.1.0 (/Users/hreff/Dev/no15) target="no15_kit"}: cargo::core::compiler::fingerprint:     err: failed to read `/Users/hreff/Dev/no15/target/analyzer/aarch64-apple-darwin/debug/.fingerprint/no15-kit-90babe6f94593076/lib-no15_kit`
+
+Caused by:
+    No such file or directory (os error 2)
+
+Stack backtrace:
+   0: <std::backtrace::Backtrace>::create
+   1: cargo_util::paths::read_bytes
+   2: cargo_util::paths::read
+   3: cargo::core::compiler::fingerprint::_compare_old_fingerprint
+   4: cargo::core::compiler::fingerprint::prepare_target
+   5: cargo::core::compiler::compile
+   6: <cargo::core::compiler::build_runner::BuildRunner>::compile
+   7: cargo::ops::cargo_compile::compile_ws
+   8: cargo::ops::cargo_compile::compile_with_exec
+   9: cargo::ops::cargo_compile::compile
+  10: cargo::commands::check::exec
+  11: <cargo::cli::Exec>::exec
+  12: cargo::main
+  13: std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>
+  14: std::rt::lang_start::<()>::{closure#0}
+  15: std::rt::lang_start_internal
+  16: _main
+   0.174550292s  INFO prepare_target{force=false package_id=libheif-rs v2.7.0 target="libheif_rs"}: cargo::core::compiler::fingerprint: fingerprint error for libheif-rs v2.7.0/Check { test: false }/TargetInner { ..: lib_target("libheif_rs", ["lib"], "/Users/hreff/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/libheif-rs-2.7.0/src/lib.rs", Edition2021) }
+   0.174575042s  INFO prepare_target{force=false package_id=libheif-rs v2.7.0 target="libheif_rs"}: cargo::core::compiler::fingerprint:     err: failed to read `/Users/hreff/Dev/no15/target/analyzer/aarch64-apple-darwin/debug/.fingerprint/libheif-rs-4f9c2a89e983d506/lib-libheif_rs`
+
+Caused by:
+    No such file or directory (os error 2)
+
+Stack backtrace:
+   0: <std::backtrace::Backtrace>::create
+   1: cargo_util::paths::read_bytes
+   2: cargo_util::paths::read
+   3: cargo::core::compiler::fingerprint::_compare_old_fingerprint
+   4: cargo::core::compiler::fingerprint::prepare_target
+   5: cargo::core::compiler::compile
+   6: cargo::core::compiler::compile
+   7: <cargo::core::compiler::build_runner::BuildRunner>::compile
+   8: cargo::ops::cargo_compile::compile_ws
+   9: cargo::ops::cargo_compile::compile_with_exec
+  10: cargo::ops::cargo_compile::compile
+  11: cargo::commands::check::exec
+  12: <cargo::cli::Exec>::exec
+  13: cargo::main
+  14: std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>
+  15: std::rt::lang_start::<()>::{closure#0}
+  16: std::rt::lang_start_internal
+  17: _main
+   0.175969042s  INFO prepare_target{force=false package_id=libheif-sys v5.3.0+1.23.0 target="libheif_sys"}: cargo::core::compiler::fingerprint: fingerprint error for libheif-sys v5.3.0+1.23.0/Check { test: false }/TargetInner { ..: lib_target("libheif_sys", ["lib"], "/Users/hreff/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/libheif-sys-5.3.0+1.23.0/src/lib.rs", Edition2021) }
+   0.175983625s  INFO prepare_target{force=false package_id=libheif-sys v5.3.0+1.23.0 target="libheif_sys"}: cargo::core::compiler::fingerprint:     err: failed to read `/Users/hreff/Dev/no15/target/analyzer/aarch64-apple-darwin/debug/.fingerprint/libheif-sys-a523b1921f69ffda/lib-libheif_sys`
+
+Caused by:
+    No such file or directory (os error 2)
+
+Stack backtrace:
+   0: <std::backtrace::Backtrace>::create
+   1: cargo_util::paths::read_bytes
+   2: cargo_util::paths::read
+   3: cargo::core::compiler::fingerprint::_compare_old_fingerprint
+   4: cargo::core::compiler::fingerprint::prepare_target
+   5: cargo::core::compiler::compile
+   6: cargo::core::compiler::compile
+   7: cargo::core::compiler::compile
+   8: <cargo::core::compiler::build_runner::BuildRunner>::compile
+   9: cargo::ops::cargo_compile::compile_ws
+  10: cargo::ops::cargo_compile::compile_with_exec
+  11: cargo::ops::cargo_compile::compile
+  12: cargo::commands::check::exec
+  13: <cargo::cli::Exec>::exec
+  14: cargo::main
+  15: std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>
+  16: std::rt::lang_start::<()>::{closure#0}
+  17: std::rt::lang_start_internal
+  18: _main
+   0.176606250s  INFO prepare_target{force=false package_id=libheif-sys v5.3.0+1.23.0 target="build-script-build"}: cargo::core::compiler::fingerprint: fingerprint error for libheif-sys v5.3.0+1.23.0/RunCustomBuild/TargetInner { ..: custom_build_target("build-script-build", "/Users/hreff/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/libheif-sys-5.3.0+1.23.0/build.rs", Edition2021) }
+   0.176620125s  INFO prepare_target{force=false package_id=libheif-sys v5.3.0+1.23.0 target="build-script-build"}: cargo::core::compiler::fingerprint:     err: failed to read `/Users/hreff/Dev/no15/target/analyzer/aarch64-apple-darwin/debug/.fingerprint/libheif-sys-e5f343f13acfb2ab/run-build-script-build-script-build`
+
+Caused by:
+    No such file or directory (os error 2)
+
+Stack backtrace:
+   0: <std::backtrace::Backtrace>::create
+   1: cargo_util::paths::read_bytes
+   2: cargo_util::paths::read
+   3: cargo::core::compiler::fingerprint::_compare_old_fingerprint
+   4: cargo::core::compiler::fingerprint::prepare_target
+   5: cargo::core::compiler::custom_build::build_work
+   6: cargo::core::compiler::compile
+   7: cargo::core::compiler::compile
+   8: cargo::core::compiler::compile
+   9: cargo::core::compiler::compile
+  10: <cargo::core::compiler::build_runner::BuildRunner>::compile
+  11: cargo::ops::cargo_compile::compile_ws
+  12: cargo::ops::cargo_compile::compile_with_exec
+  13: cargo::ops::cargo_compile::compile
+  14: cargo::commands::check::exec
+  15: <cargo::cli::Exec>::exec
+  16: cargo::main
+  17: std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>
+  18: std::rt::lang_start::<()>::{closure#0}
+  19: std::rt::lang_start_internal
+  20: _main
+   0.188060875s  INFO prepare_target{force=false package_id=turbojpeg v1.5.1 target="turbojpeg"}: cargo::core::compiler::fingerprint: fingerprint error for turbojpeg v1.5.1/Check { test: false }/TargetInner { ..: lib_target("turbojpeg", ["lib"], "/Users/hreff/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/turbojpeg-1.5.1/src/lib.rs", Edition2021) }
+   0.188088375s  INFO prepare_target{force=false package_id=turbojpeg v1.5.1 target="turbojpeg"}: cargo::core::compiler::fingerprint:     err: failed to read `/Users/hreff/Dev/no15/target/analyzer/aarch64-apple-darwin/debug/.fingerprint/turbojpeg-2290d4586aee0cce/lib-turbojpeg`
+
+Caused by:
+    No such file or directory (os error 2)
+
+Stack backtrace:
+   0: <std::backtrace::Backtrace>::create
+   1: cargo_util::paths::read_bytes
+   2: cargo_util::paths::read
+   3: cargo::core::compiler::fingerprint::_compare_old_fingerprint
+   4: cargo::core::compiler::fingerprint::prepare_target
+   5: cargo::core::compiler::compile
+   6: cargo::core::compiler::compile
+   7: <cargo::core::compiler::build_runner::BuildRunner>::compile
+   8: cargo::ops::cargo_compile::compile_ws
+   9: cargo::ops::cargo_compile::compile_with_exec
+  10: cargo::ops::cargo_compile::compile
+  11: cargo::commands::check::exec
+  12: <cargo::cli::Exec>::exec
+  13: cargo::main
+  14: std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>
+  15: std::rt::lang_start::<()>::{closure#0}
+  16: std::rt::lang_start_internal
+  17: _main
+   0.189592125s  INFO prepare_target{force=false package_id=turbojpeg-sys v1.2.0 target="turbojpeg_sys"}: cargo::core::compiler::fingerprint: fingerprint error for turbojpeg-sys v1.2.0/Check { test: false }/TargetInner { ..: lib_target("turbojpeg_sys", ["lib"], "/Users/hreff/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/turbojpeg-sys-1.2.0/src/lib.rs", Edition2021) }
+   0.189608667s  INFO prepare_target{force=false package_id=turbojpeg-sys v1.2.0 target="turbojpeg_sys"}: cargo::core::compiler::fingerprint:     err: failed to read `/Users/hreff/Dev/no15/target/analyzer/aarch64-apple-darwin/debug/.fingerprint/turbojpeg-sys-0ee63f74c5db72a2/lib-turbojpeg_sys`
+
+Caused by:
+    No such file or directory (os error 2)
+
+Stack backtrace:
+   0: <std::backtrace::Backtrace>::create
+   1: cargo_util::paths::read_bytes
+   2: cargo_util::paths::read
+   3: cargo::core::compiler::fingerprint::_compare_old_fingerprint
+   4: cargo::core::compiler::fingerprint::prepare_target
+   5: cargo::core::compiler::compile
+   6: cargo::core::compiler::compile
+   7: cargo::core::compiler::compile
+   8: <cargo::core::compiler::build_runner::BuildRunner>::compile
+   9: cargo::ops::cargo_compile::compile_ws
+  10: cargo::ops::cargo_compile::compile_with_exec
+  11: cargo::ops::cargo_compile::compile
+  12: cargo::commands::check::exec
+  13: <cargo::cli::Exec>::exec
+  14: cargo::main
+  15: std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>
+  16: std::rt::lang_start::<()>::{closure#0}
+  17: std::rt::lang_start_internal
+  18: _main
+   0.190108708s  INFO prepare_target{force=false package_id=turbojpeg-sys v1.2.0 target="build-script-build"}: cargo::core::compiler::fingerprint: fingerprint error for turbojpeg-sys v1.2.0/RunCustomBuild/TargetInner { ..: custom_build_target("build-script-build", "/Users/hreff/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/turbojpeg-sys-1.2.0/build.rs", Edition2021) }
+   0.190117750s  INFO prepare_target{force=false package_id=turbojpeg-sys v1.2.0 target="build-script-build"}: cargo::core::compiler::fingerprint:     err: failed to read `/Users/hreff/Dev/no15/target/analyzer/aarch64-apple-darwin/debug/.fingerprint/turbojpeg-sys-3fe21cd709a55c0f/run-build-script-build-script-build`
+
+Caused by:
+    No such file or directory (os error 2)
+
+Stack backtrace:
+   0: <std::backtrace::Backtrace>::create
+   1: cargo_util::paths::read_bytes
+   2: cargo_util::paths::read
+   3: cargo::core::compiler::fingerprint::_compare_old_fingerprint
+   4: cargo::core::compiler::fingerprint::prepare_target
+   5: cargo::core::compiler::custom_build::build_work
+   6: cargo::core::compiler::compile
+   7: cargo::core::compiler::compile
+   8: cargo::core::compiler::compile
+   9: cargo::core::compiler::compile
+  10: <cargo::core::compiler::build_runner::BuildRunner>::compile
+  11: cargo::ops::cargo_compile::compile_ws
+  12: cargo::ops::cargo_compile::compile_with_exec
+  13: cargo::ops::cargo_compile::compile
+  14: cargo::commands::check::exec
+  15: <cargo::cli::Exec>::exec
+  16: cargo::main
+  17: std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>
+  18: std::rt::lang_start::<()>::{closure#0}
+  19: std::rt::lang_start_internal
+  20: _main
+   0.194027958s  INFO prepare_target{force=false package_id=no15-kit v0.1.0 (/Users/hreff/Dev/no15) target="no15_kit"}: cargo::core::compiler::fingerprint: fingerprint error for no15-kit v0.1.0 (/Users/hreff/Dev/no15)/Check { test: true }/TargetInner { name_inferred: true, ..: lib_target("no15_kit", ["cdylib"], "/Users/hreff/Dev/no15/rs/src/lib.rs", Edition2024) }
+   0.194049333s  INFO prepare_target{force=false package_id=no15-kit v0.1.0 (/Users/hreff/Dev/no15) target="no15_kit"}: cargo::core::compiler::fingerprint:     err: failed to read `/Users/hreff/Dev/no15/target/analyzer/aarch64-apple-darwin/debug/.fingerprint/no15-kit-c1bb3fdb282997df/test-lib-no15_kit`
+
+Caused by:
+    No such file or directory (os error 2)
+
+Stack backtrace:
+   0: <std::backtrace::Backtrace>::create
+   1: cargo_util::paths::read_bytes
+   2: cargo_util::paths::read
+   3: cargo::core::compiler::fingerprint::_compare_old_fingerprint
+   4: cargo::core::compiler::fingerprint::prepare_target
+   5: cargo::core::compiler::compile
+   6: <cargo::core::compiler::build_runner::BuildRunner>::compile
+   7: cargo::ops::cargo_compile::compile_ws
+   8: cargo::ops::cargo_compile::compile_with_exec
+   9: cargo::ops::cargo_compile::compile
+  10: cargo::commands::check::exec
+  11: <cargo::cli::Exec>::exec
+  12: cargo::main
+  13: std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>
+  14: std::rt::lang_start::<()>::{closure#0}
+  15: std::rt::lang_start_internal
+  16: _main
+   Compiling turbojpeg-sys v1.2.0
+   Compiling libheif-sys v5.3.0+1.23.0
+error: failed to run custom build command for `libheif-sys v5.3.0+1.23.0`
+
+Caused by:
+  process didn't exit successfully: `/Users/hreff/Dev/no15/target/analyzer/debug/build/libheif-sys-4b0ab047efb61825/build-script-build` (exit status: 101)
+  --- stdout
+  cargo:rerun-if-changed=build.rs
+  cargo:rerun-if-changed=wrapper.h
+  cargo:rerun-if-changed=/Users/hreff/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/libheif-sys-5.3.0+1.23.0/Cargo.toml
+  CMAKE_TOOLCHAIN_FILE_aarch64-apple-darwin = None
+  CMAKE_TOOLCHAIN_FILE_aarch64_apple_darwin = None
+  HOST_CMAKE_TOOLCHAIN_FILE = None
+  CMAKE_TOOLCHAIN_FILE = None
+  CMAKE_GENERATOR_aarch64-apple-darwin = None
+  CMAKE_GENERATOR_aarch64_apple_darwin = None
+  HOST_CMAKE_GENERATOR = None
+  CMAKE_GENERATOR = None
+  CMAKE_PREFIX_PATH_aarch64-apple-darwin = None
+  CMAKE_PREFIX_PATH_aarch64_apple_darwin = None
+  HOST_CMAKE_PREFIX_PATH = None
+  CMAKE_PREFIX_PATH = None
+  CMAKE_aarch64-apple-darwin = None
+  CMAKE_aarch64_apple_darwin = None
+  HOST_CMAKE = None
+  CMAKE = None
+
+  --- stderr
+  running: cd "/Users/hreff/Dev/no15/target/analyzer/aarch64-apple-darwin/debug/build/libheif-sys-e5f343f13acfb2ab/out/libheif_build/build" && CMAKE_PREFIX_PATH="" LC_ALL="C" "cmake" "/Users/hreff/Dev/no15/target/analyzer/aarch64-apple-darwin/debug/build/libheif-sys-e5f343f13acfb2ab/out/libheif" "-B" "/Users/hreff/Dev/no15/target/analyzer/aarch64-apple-darwin/debug/build/libheif-sys-e5f343f13acfb2ab/out/libheif_build/build" "-DCMAKE_OSX_ARCHITECTURES=arm64" "-DCMAKE_INSTALL_LIBDIR=lib" "-DBUILD_SHARED_LIBS=OFF" "-DBUILD_TESTING=OFF" "-DWITH_GDK_PIXBUF=OFF" "-DWITH_EXAMPLES=OFF" "-DWITH_EXAMPLE_HEIF_THUMB=OFF" "-DWITH_EXAMPLE_HEIF_VIEW=OFF" "-DENABLE_EXPERIMENTAL_FEATURES=OFF" "-DENABLE_PLUGIN_LOADING=OFF" "-DBUILD_DOCUMENTATION=OFF" "-DWITH_REDUCED_VISIBILITY=ON" "-DWITH_LIBSHARPYUV=ON" "-DWITH_AOM_DECODER=ON" "-DWITH_AOM_DECODER_PLUGIN=OFF" "-DWITH_AOM_ENCODER=ON" "-DWITH_AOM_ENCODER_PLUGIN=OFF" "-DWITH_DAV1D=ON" "-DWITH_DAV1D_PLUGIN=OFF" "-DWITH_LIBDE265=ON" "-DWITH_LIBDE265_PLUGIN=OFF" "-DWITH_RAV1E=ON" "-DWITH_RAV1E_PLUGIN=OFF" "-DWITH_SvtEnc=ON" "-DWITH_SvtEnc_PLUGIN=OFF" "-DWITH_X264=ON" "-DWITH_X264_PLUGIN=OFF" "-DWITH_X265=ON" "-DWITH_X265_PLUGIN=OFF" "-DWITH_JPEG_DECODER=ON" "-DWITH_JPEG_DECODER_PLUGIN=OFF" "-DWITH_JPEG_ENCODER=ON" "-DWITH_JPEG_ENCODER_PLUGIN=OFF" "-DWITH_KVAZAAR=ON" "-DWITH_KVAZAAR_PLUGIN=OFF" "-DWITH_OPENJPH_ENCODER=ON" "-DWITH_OPENJPH_ENCODER_PLUGIN=OFF" "-DWITH_OpenJPEG_DECODER=ON" "-DWITH_OpenJPEG_DECODER_PLUGIN=OFF" "-DWITH_OpenJPEG_ENCODER=ON" "-DWITH_OpenJPEG_ENCODER_PLUGIN=OFF" "-DWITH_OPEN_JPH_ENCODER=ON" "-DWITH_OPEN_JPH_ENCODER_PLUGIN=OFF" "-DWITH_FFMPEG_DECODER=OFF" "-DWITH_FFMPEG_DECODER_PLUGIN=OFF" "-DWITH_OpenH264_DECODER=ON" "-DWITH_OpenH264_DECODER_PLUGIN=OFF" "-DWITH_UVG266=ON" "-DWITH_UVG266_PLUGIN=OFF" "-DWITH_VVDEC=ON" "-DWITH_VVDEC_PLUGIN=OFF" "-DWITH_VVENC=ON" "-DWITH_VVENC_PLUGIN=OFF" "-DCMAKE_INSTALL_PREFIX=/Users/hreff/Dev/no15/target/analyzer/aarch64-apple-darwin/debug/build/libheif-sys-e5f343f13acfb2ab/out/libheif_build" "-DCMAKE_C_FLAGS= -ffunction-sections -fdata-sections -fPIC --target=arm64-apple-macosx -mmacosx-version-min=26.5 -w" "-DCMAKE_C_COMPILER=/usr/bin/cc" "-DCMAKE_CXX_FLAGS= -ffunction-sections -fdata-sections -fPIC --target=arm64-apple-macosx -mmacosx-version-min=26.5 -w" "-DCMAKE_CXX_COMPILER=/usr/bin/c++" "-DCMAKE_ASM_FLAGS= -ffunction-sections -fdata-sections -fPIC --target=arm64-apple-macosx -mmacosx-version-min=26.5 -w" "-DCMAKE_ASM_COMPILER=/usr/bin/cc" "-DCMAKE_BUILD_TYPE=Debug"
+
+  thread 'main' (2063435) panicked at /Users/hreff/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/cmake-0.1.58/src/lib.rs:1132:5:
+
+  failed to execute command: No such file or directory (os error 2)
+  is `cmake` not installed?
+
+  build script failed, must exit now
+  stack backtrace:
+     0: __rustc::rust_begin_unwind
+               at /rustc/59807616e1fa2540724bfbac14d7976d7e4a3860/library/std/src/panicking.rs:689:5
+     1: core::panicking::panic_fmt
+               at /rustc/59807616e1fa2540724bfbac14d7976d7e4a3860/library/core/src/panicking.rs:80:14
+     2: cmake::fail
+               at /Users/hreff/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/cmake-0.1.58/src/lib.rs:1132:5
+     3: cmake::run
+               at /Users/hreff/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/cmake-0.1.58/src/lib.rs:1096:13
+     4: cmake::Config::build
+               at /Users/hreff/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/cmake-0.1.58/src/lib.rs:828:13
+     5: build_script_build::compile_libheif
+               at ./build.rs:128:38
+     6: build_script_build::find_libheif::{{closure}}
+               at ./build.rs:145:32
+     7: core::ops::function::FnOnce::call_once{{vtable.shim}}
+               at /Users/hreff/.rustup/toolchains/stable-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/ops/function.rs:250:5
+     8: <alloc::boxed::Box<F,A> as core::ops::function::FnOnce<Args>>::call_once
+               at /Users/hreff/.rustup/toolchains/stable-aarch64-apple-darwin/lib/rustlib/src/rust/library/alloc/src/boxed.rs:2240:9
+     9: system_deps::Config::call_build_internal
+               at /Users/hreff/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/system-deps-7.0.8/src/lib.rs:893:24
+    10: system_deps::Config::probe_pkg_config
+               at /Users/hreff/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/system-deps-7.0.8/src/lib.rs:819:22
+    11: system_deps::Config::probe_full
+               at /Users/hreff/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/system-deps-7.0.8/src/lib.rs:721:34
+    12: system_deps::Config::probe
+               at /Users/hreff/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/system-deps-7.0.8/src/lib.rs:682:30
+    13: build_script_build::find_libheif
+               at ./build.rs:152:18
+    14: build_script_build::main
+               at ./build.rs:17:25
+    15: core::ops::function::FnOnce::call_once
+               at /Users/hreff/.rustup/toolchains/stable-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/ops/function.rs:250:5
+  note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+warning: build failed, waiting for other jobs to finish...
+error: failed to run custom build command for `turbojpeg-sys v1.2.0`
+
+Caused by:
+  process didn't exit successfully: `/Users/hreff/Dev/no15/target/analyzer/debug/build/turbojpeg-sys-4e8338941e297b44/build-script-build` (exit status: 101)
+  --- stdout
+  cargo:rerun-if-changed=build.rs
+  cargo:rerun-if-env-changed=AARCH64_APPLE_DARWIN_TURBOJPEG_STATIC
+  AARCH64_APPLE_DARWIN_TURBOJPEG_STATIC unset
+  cargo:rerun-if-env-changed=TURBOJPEG_STATIC
+  TURBOJPEG_STATIC unset
+  cargo:rerun-if-env-changed=AARCH64_APPLE_DARWIN_TURBOJPEG_DYNAMIC
+  AARCH64_APPLE_DARWIN_TURBOJPEG_DYNAMIC unset
+  cargo:rerun-if-env-changed=TURBOJPEG_DYNAMIC
+  TURBOJPEG_DYNAMIC unset
+  cargo:rerun-if-env-changed=AARCH64_APPLE_DARWIN_TURBOJPEG_SHARED
+  AARCH64_APPLE_DARWIN_TURBOJPEG_SHARED unset
+  cargo:rerun-if-env-changed=TURBOJPEG_SHARED
+  TURBOJPEG_SHARED unset
+  cargo:rerun-if-env-changed=AARCH64_APPLE_DARWIN_TURBOJPEG_SOURCE
+  AARCH64_APPLE_DARWIN_TURBOJPEG_SOURCE unset
+  cargo:rerun-if-env-changed=TURBOJPEG_SOURCE
+  TURBOJPEG_SOURCE unset
+  Building turbojpeg from source
+  CMAKE_TOOLCHAIN_FILE_aarch64-apple-darwin = None
+  CMAKE_TOOLCHAIN_FILE_aarch64_apple_darwin = None
+  HOST_CMAKE_TOOLCHAIN_FILE = None
+  CMAKE_TOOLCHAIN_FILE = None
+  CMAKE_GENERATOR_aarch64-apple-darwin = None
+  CMAKE_GENERATOR_aarch64_apple_darwin = None
+  HOST_CMAKE_GENERATOR = None
+  CMAKE_GENERATOR = None
+  CMAKE_PREFIX_PATH_aarch64-apple-darwin = None
+  CMAKE_PREFIX_PATH_aarch64_apple_darwin = None
+  HOST_CMAKE_PREFIX_PATH = None
+  CMAKE_PREFIX_PATH = None
+  CMAKE_aarch64-apple-darwin = None
+  CMAKE_aarch64_apple_darwin = None
+  HOST_CMAKE = None
+  CMAKE = None
+
+  --- stderr
+  running: cd "/Users/hreff/Dev/no15/target/analyzer/aarch64-apple-darwin/debug/build/turbojpeg-sys-3fe21cd709a55c0f/out/build" && CMAKE_PREFIX_PATH="" DESTDIR="" LC_ALL="C" "cmake" "/Users/hreff/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/turbojpeg-sys-1.2.0/libjpeg-turbo" "-B" "/Users/hreff/Dev/no15/target/analyzer/aarch64-apple-darwin/debug/build/turbojpeg-sys-3fe21cd709a55c0f/out/build" "-DCMAKE_OSX_ARCHITECTURES=arm64" "-DCMAKE_INSTALL_DEFAULT_LIBDIR=lib" "-DCMAKE_INSTALL_PREFIX=/Users/hreff/Dev/no15/target/analyzer/aarch64-apple-darwin/debug/build/turbojpeg-sys-3fe21cd709a55c0f/out" "-DCMAKE_C_FLAGS= -ffunction-sections -fdata-sections -fPIC --target=arm64-apple-macosx -mmacosx-version-min=26.5 -w" "-DCMAKE_C_COMPILER=/usr/bin/cc" "-DCMAKE_CXX_FLAGS= -ffunction-sections -fdata-sections -fPIC --target=arm64-apple-macosx -mmacosx-version-min=26.5 -w" "-DCMAKE_CXX_COMPILER=/usr/bin/c++" "-DCMAKE_ASM_FLAGS= -ffunction-sections -fdata-sections -fPIC --target=arm64-apple-macosx -mmacosx-version-min=26.5 -w" "-DCMAKE_ASM_COMPILER=/usr/bin/cc" "-DCMAKE_BUILD_TYPE=Debug" "-DENABLE_SHARED=0" "-DENABLE_STATIC=1" "-DREQUIRE_SIMD=ON"
+
+  thread 'main' (2063438) panicked at /Users/hreff/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/cmake-0.1.58/src/lib.rs:1132:5:
+
+  failed to execute command: No such file or directory (os error 2)
+  is `cmake` not installed?
+
+  build script failed, must exit now
+  stack backtrace:
+     0: __rustc::rust_begin_unwind
+               at /rustc/59807616e1fa2540724bfbac14d7976d7e4a3860/library/std/src/panicking.rs:689:5
+     1: core::panicking::panic_fmt
+               at /rustc/59807616e1fa2540724bfbac14d7976d7e4a3860/library/core/src/panicking.rs:80:14
+     2: cmake::fail
+               at /Users/hreff/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/cmake-0.1.58/src/lib.rs:1132:5
+     3: cmake::run
+               at /Users/hreff/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/cmake-0.1.58/src/lib.rs:1096:13
+     4: cmake::Config::build
+               at /Users/hreff/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/cmake-0.1.58/src/lib.rs:828:13
+     5: build_script_build::build_vendor
+               at ./build.rs:180:26
+     6: build_script_build::build_or_find_library
+               at ./build.rs:81:17
+     7: build_script_build::main
+               at ./build.rs:12:19
+     8: core::ops::function::FnOnce::call_once
+               at /Users/hreff/.rustup/toolchains/stable-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/ops/function.rs:250:5
+  note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
