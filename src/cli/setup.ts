@@ -5,6 +5,8 @@
  * Generates the necessary files to use no15 with `bun now-build --compile`
  *
  * Usage: bunx now-setup [output-dir]
+ *
+ * @output_dir: --compile --outfile dist/app src/index.ts
  */
 
 import { copyFileSync, existsSync, mkdirSync, writeFileSync } from "node:fs";

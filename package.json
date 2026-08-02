@@ -13,10 +13,10 @@
 		"version": "napi version",
 		"build": "napi build --platform --release",
 		"build:debug": "napi build --platform",
-		"build:ts": "tsup src/index.ts src/bin/no15-build.ts --format cjs,esm --dts --clean",
+		"build:ts": "tsup src/index.ts src/bin/now-build.ts --format cjs,esm --dts --clean",
 		"build:all": "bun run build && bun run build:ts",
-		"test": "bun test test/local",
-		"test:local": "bun test test/local",
+		"test": "bun test test",
+		"test:local": "bun test ./test/parse-outfile.test.ts",
 		"clean": "rm -rf dist *.node npm",
 		"check": "ultracite check",
 		"fix": "ultracite fix"

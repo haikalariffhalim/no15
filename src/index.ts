@@ -16,7 +16,6 @@
 import { spawnSync } from "node:child_process";
 import { copyFileSync, existsSync, mkdirSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
-import { arch, platform } from "node:process";
 
 // Get platform info
 const OS = process.platform;
@@ -123,11 +122,11 @@ async function main() {
 		process.exit(0);
 	}
 
-	console.log("\n🖼️ now-build\n");
+	console.log("\n now-build\n");
 
 	// Get native module info
 	const { binaryName, packageName } = getTargetInfo();
-	console.log(`Platform: ${platform}-${arch}`);
+	console.log(`Platform: ${OS}-${ARCH}`);
 	console.log(`Native module: ${binaryName}\n`);
 
 	// Find the native binary
@@ -150,7 +149,7 @@ async function main() {
 	const outDir = dirname(outfile);
 
 	// Run bun build
-	console.log("\n📦 Building executable...\n");
+	console.log("\n Building executable...\n");
 	const result = spawnSync("bun", ["build", ...args], {
 		shell: true,
 		stdio: "inherit",

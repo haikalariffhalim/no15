@@ -18,6 +18,7 @@ for (let i = 0; i < args.length; i++) {
  (refer biome: [noIncrementDecrement](https://biomejs.dev/linter/rules/no-increment-decrement/))
 
 ```ts
+
 function parseOutfile(args: string[]): string | null {
 	for (let i = 0; i < args.length; i += 1) {
 		const arg = args[i];
@@ -117,6 +118,58 @@ function parseOutfile(args: string[]): string | null {
 
 	return null;
 }
+
+```sh
+
+{
+  name: "separate outfile argument",
+  args: ["--outfile", "dist/output.js"],
+  result: "dist/output.js",
+  expected: "dist/output.js",
+  passed: true
+}
+
+{
+  name: "equals outfile argument",
+  args: ["--outfile=dist/output.js"],
+  result: "dist/output.js",
+  expected: "dist/output.js",
+  passed: true
+}
+
+{
+  name: "outfile after other arguments",
+  args: ["--minify", "--outfile", "build/app.js"],
+  result: "build/app.js",
+  expected: "build/app.js",
+  passed: true
+}
+
+{
+  name: "outfile with a missing value",
+  args: ["--outfile"],
+  result: null,
+  expected: null,
+  passed: true
+}
+
+{
+  name: "no outfile argument",
+  args: ["--minify", "--sourcemap"],
+  result: null,
+  expected: null,
+  passed: true
+}
+
+{
+  name: "empty arguments",
+  args: [],
+  result: null,
+  expected: null,
+  passed: true
+}
+	
+````
 
 ````
 
@@ -219,7 +272,7 @@ describe("parseOutfile", () => {
   
   // we can choose to return value to be more strict 
   
-  function parseOutfile(args: string[]): string | null {
+function parseOutfile(args: string[]): string | null {
 	for (let i = 0; i < args.length; i += 1) {
 		const arg = args[i];
   
