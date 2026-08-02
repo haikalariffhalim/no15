@@ -1,4 +1,4 @@
-# democzo
+# no15
 
 Bun app that serves a **static replica** of a Claude-style marketing landing branded **OpenClaw** (hero, Cowork band, pricing, FAQ) via `Bun.serve` and HTML imports. For local demo only — not affiliated with Anthropic.
 

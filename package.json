@@ -42,13 +42,13 @@
 		}
 	},
 	"bin": {
-		"no15-build": "./dist/bin/no15-build.js"
+		"now-build": "./dist/bin/build.js"
 	},
 	"files": [
 		"dist"
 	],
 	"napi": {
-		"binaryName": "no15",
+		"binaryName": "no15-rs",
 		"packageName": "no15",
 		"targets": [
 			"x86_64-apple-darwin",

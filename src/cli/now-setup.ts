@@ -2,29 +2,30 @@
 /**
  * no15 Bun Executable Setup Helper
  *
- * Generates the necessary files to use no15 with `bun build --compile`
+ * Generates the necessary files to use no15 with `bun now-build --compile`
  *
- * Usage: bunx no15-bun-setup [output-dir]
+ * Usage: bunx now-setup [output-dir]
  */
 
-import { copyFileSync, existsSync, mkdirSync, writeFileSync } from "fs";
-import { dirname, join } from "path";
+import { copyFileSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { arch, platform } from "node:process";
 
-const platform = process.platform;
-const arch = process.arch;
+const OS = process.platform;
+const ARCH = process.arch;
 
 // Determine the correct package and binary
 let targetName: string;
 let packageSuffix: string;
 
-switch (platform) {
+switch (OS) {
 	case "darwin":
-		targetName = arch === "arm64" ? "darwin-arm64" : "darwin-x64";
+		targetName = ARCH === "arm64" ? "darwin-arm64" : "darwin-x64";
 		packageSuffix = targetName;
 		break;
 	case "linux": {
 		const isMusl = existsSync("/etc/alpine-release");
-		if (arch === "arm64") {
+		if (ARCH === "arm64") {
 			targetName = isMusl ? "linux-arm64-musl" : "linux-arm64-gnu";
 		} else {
 			targetName = isMusl ? "linux-x64-musl" : "linux-x64-gnu";
@@ -33,15 +34,15 @@ switch (platform) {
 		break;
 	}
 	case "win32":
-		targetName = arch === "arm64" ? "win32-arm64-msvc" : "win32-x64-msvc";
-		packageSuffix = arch === "arm64" ? "windows-arm64" : "windows-x64";
+		targetName = ARCH === "arm64" ? "win32-arm64-msvc" : "win32-x64-msvc";
+		packageSuffix = ARCH === "arm64" ? "windows-arm64" : "windows-x64";
 		break;
 	default:
-		console.error(`Unsupported platform: ${platform}-${arch}`);
+		console.error(`Unsupported platform: ${OS}-${ARCH}`);
 		process.exit(1);
 }
 
-const binaryName = `image-turbo.${targetName}.node`;
+const binaryName = `no15-rs.${targetName}.node`;
 const optionalPackageName = `no15-${packageSuffix}`;
 
 const outputDir = process.argv[2] || "dist";
@@ -101,7 +102,7 @@ const wrapperScript = `#!/bin/bash
 # Run your Bun executable with the correct native module path
 
 SCRIPT_DIR="$(cd "$(dirname "\${BASH_SOURCE[0]}")" && pwd)"
-export no15_NATIVE_PATH="\${SCRIPT_DIR}/${binaryName}"
+export NO15_NATIVE_PATH="\${SCRIPT_DIR}/${binaryName}"
 exec "\${SCRIPT_DIR}/\${1:-app}" "\${@:2}"
 `;
 

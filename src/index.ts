@@ -1,38 +1,39 @@
 #!/usr/bin/env bun
 
 /**
- * no15-build - Build Bun executables with native module support
+ * now-build- Build Bun executables with native module support
  *
  * This wrapper automatically handles copying the native module to the output directory.
  *
  * Usage:
- *   bunx no15-build --compile --outfile dist/app src/index.ts
+ *   bunx now-build --compile --outfile dist/app src/index.ts
  *
  * This is equivalent to running:
- *   bun build --compile --outfile dist/app src/index.ts
- *   cp node_modules/no15-<platform>/image-turbo.<platform>.node dist/
+ *   bun now-build --compile --outfile dist/app src/index.ts
+ *   cp node_modules/no15-<platform>/n015-rs.<platform>.node dist/
  */
 
-import { spawnSync } from "child_process";
-import { copyFileSync, existsSync, mkdirSync } from "fs";
-import { basename, dirname, join } from "path";
+import { spawnSync } from "node:child_process";
+import { copyFileSync, existsSync, mkdirSync } from "node:fs";
+import { basename, dirname, join } from "node:path";
+import { arch, platform } from "node:process";
 
 // Get platform info
-const platform = process.platform;
-const arch = process.arch;
+const OS = process.platform;
+const ARCH = process.arch;
 
 function getTargetInfo() {
 	let targetName: string;
 	let packageSuffix: string;
 
-	switch (platform) {
+	switch (OS) {
 		case "darwin":
-			targetName = arch === "arm64" ? "darwin-arm64" : "darwin-x64";
+			targetName = ARCH === "arm64" ? "darwin-arm64" : "darwin-x64";
 			packageSuffix = targetName;
 			break;
 		case "linux": {
 			const isMusl = existsSync("/etc/alpine-release");
-			if (arch === "arm64") {
+			if (ARCH === "arm64") {
 				targetName = isMusl ? "linux-arm64-musl" : "linux-arm64-gnu";
 			} else {
 				targetName = isMusl ? "linux-x64-musl" : "linux-x64-gnu";
@@ -42,15 +43,15 @@ function getTargetInfo() {
 		}
 		case "win32":
 			targetName =
-				arch === "arm64" ? "win32-arm64-msvc" : "win32-x64-msvc";
-			packageSuffix = arch === "arm64" ? "windows-arm64" : "windows-x64";
+				ARCH === "arm64" ? "win32-arm64-msvc" : "win32-x64-msvc";
+			packageSuffix = ARCH === "arm64" ? "windows-arm64" : "windows-x64";
 			break;
 		default:
-			throw new Error(`Unsupported platform: ${platform}-${arch}`);
+			throw new Error(`Unsupported platform: ${OS}-${ARCH}`);
 	}
 
 	return {
-		binaryName: `image-turbo.${targetName}.node`,
+		binaryName: `no15-rs.${targetName}.node`,
 		packageName: `no15-${packageSuffix}`,
 	};
 }
@@ -73,31 +74,45 @@ function findNativeBinary(
 }
 
 function parseOutfile(args: string[]): string | null {
-	for (let i = 0; i < args.length; i++) {
-		if (args[i] === "--outfile" && args[i + 1]) {
-			return args[i + 1];
+	for (let i = 0; i < args.length; i += 1) {
+		const arg = args[i];
+
+		if (arg === undefined) {
+			continue;
 		}
-		if (args[i].startsWith("--outfile=")) {
-			return args[i].substring("--outfile=".length);
+
+		if (arg === "--outfile") {
+			const value = args[i + 1];
+
+			if (value === undefined || value.startsWith("--")) {
+				return null;
+			}
+
+			return value;
+		}
+
+		if (arg.startsWith("--outfile=")) {
+			const value = arg.slice("--outfile=".length);
+
+			return value || null;
 		}
 	}
 	return null;
 }
 
 async function main() {
-	const args = process.argv.slice(2);
-
+	const args = await process.argv.slice(2);
 	// Show help
 	if (args.includes("--help") || args.includes("-h") || args.length === 0) {
 		console.log(`
-				no15-build - Build Bun executables with native module support
+				now-build - Build Bun executables with native module support
 
 				Usage:
-				  bunx no15-build [bun build options]
+				  bunx now-build [bun build options]
 
 				Examples:
-				  bunx no15-build --compile --outfile dist/app src/index.ts
-				  bunx no15-build --compile --minify --outfile dist/app src/index.ts
+				  bunx now-build --compile --outfile dist/app src/index.ts
+				  bunx now-build --compile --minify --outfile dist/app src/index.ts
 
 				This command:
 				  1. Runs 'bun build' with your options
@@ -108,7 +123,7 @@ async function main() {
 		process.exit(0);
 	}
 
-	console.log("\n🖼️  no15-build\n");
+	console.log("\n🖼️ now-build\n");
 
 	// Get native module info
 	const { binaryName, packageName } = getTargetInfo();
@@ -119,16 +134,16 @@ async function main() {
 	const sourceBinary = findNativeBinary(packageName, binaryName);
 	if (!sourceBinary) {
 		console.error(
-			"❌ Could not find native module. Make sure no15 is installed."
+			" Could not find native module. Make sure no15 is installed."
 		);
 		process.exit(1);
 	}
-	console.log(`✓ Found: ${sourceBinary}`);
+	console.log(`Found: ${sourceBinary}`);
 
 	// Get output directory from args
 	const outfile = parseOutfile(args);
 	if (!outfile) {
-		console.error("❌ Please specify --outfile");
+		console.error("Please specify --outfile");
 		process.exit(1);
 	}
 
@@ -142,7 +157,7 @@ async function main() {
 	});
 
 	if (result.status !== 0) {
-		console.error("\n❌ Build failed");
+		console.error("\n Build failed");
 		process.exit(result.status || 1);
 	}
 
@@ -154,19 +169,19 @@ async function main() {
 	// Copy native module
 	const destBinary = join(outDir, binaryName);
 	copyFileSync(sourceBinary, destBinary);
-	console.log(`\n✓ Copied native module to: ${destBinary}`);
+	console.log(`\n Copied native module to: ${destBinary}`);
 
-	console.log(`
-✅ Build complete!
+	console.log(
+		`Build complete!
 
-Output:
-  ${outDir}/
-  ├── ${basename(outfile)}
-  └── ${binaryName}
+		Output:
+		  ${outDir}/
+		  ├── ${basename(outfile)}
+		  └── ${binaryName}
 
-Run your app:
-  ./${outfile}
-`);
+		Run your app:
+		  ./${outfile}`
+	);
 }
 
 main().catch((e) => {
