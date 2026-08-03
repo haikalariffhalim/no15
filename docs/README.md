@@ -1,10 +1,5 @@
 <p align="center"><img src=".github/art/cover.jpg" alt="Social Card of this repo"></p>
 
-[![npm version][npm-version-src]][npm-version-href]
-[![GitHub Actions][github-actions-src]][github-actions-href]
-[![Commitizen friendly](https://img.shields.io/badge/commitizen-friendly-brightgreen.svg)](http://commitizen.github.io/cz-cli/)
-<!-- [![npm downloads][npm-downloads-src]][npm-downloads-href] -->
-<!-- [![Codecov][codecov-src]][codecov-href] -->
 
 
 # no15
@@ -12,11 +7,6 @@
 **High-performance image processing for Bun and Node.js**
 
 *Built with Rust and napi-rs for maximum speed*
-
-[![npm version](https://img.shields.io/npm/v/no15?style=flat-square&color=f97316)](https://www.npmjs.com/package/no15)
-[![downloads](https://img.shields.io/npm/dm/no15?style=flat-square&color=10b981)](https://www.npmjs.com/package/no15)
-[![CI](https://img.shields.io/github/actions/workflow/status/haikalariffhalim/no15/ci.yml?style=flat-square&label=CI)](https://github.com/haikalariffhalim/no15/actions)
-[![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 
 [Documentation](https://haikalariffhalim.github.io/no15/) · [API Reference](https://haikalariffhalim.github.io/no15/api/) · [Examples](https://haikalariffhalim.github.io/no15/examples/) · [Changelog](https://haikalariffhalim.github.io/no15/changelog)
 

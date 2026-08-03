@@ -1,40 +1,40 @@
 {
-  "hash": "996998db",
-  "configHash": "cdc1b324",
+  "hash": "061487f8",
+  "configHash": "943cf719",
   "lockfileHash": "e3b0c442",
-  "browserHash": "f3ae351f",
+  "browserHash": "d4c6ae53",
   "optimized": {
     "vue": {
-      "src": "../../../../node_modules/vue/dist/vue.runtime.esm-bundler.js",
+      "src": "../../../node_modules/vue/dist/vue.runtime.esm-bundler.js",
       "file": "vue.js",
-      "fileHash": "e21aab9c",
+      "fileHash": "d32c6225",
       "needsInterop": false
     },
     "vitepress > @vue/devtools-api": {
-      "src": "../../../../node_modules/@vue/devtools-api/dist/index.js",
+      "src": "../../../node_modules/@vue/devtools-api/dist/index.js",
       "file": "vitepress___@vue_devtools-api.js",
-      "fileHash": "b6845729",
+      "fileHash": "00d1938f",
       "needsInterop": false
     },
     "vitepress > @vueuse/core": {
-      "src": "../../../../node_modules/@vueuse/core/index.mjs",
+      "src": "../../../node_modules/@vueuse/core/index.mjs",
       "file": "vitepress___@vueuse_core.js",
-      "fileHash": "7a3e7916",
+      "fileHash": "2eb41ced",
       "needsInterop": false
     },
     "@theme/index": {
-      "src": "../../../../node_modules/vitepress/dist/client/theme-default/index.js",
+      "src": "../../../node_modules/vitepress/dist/client/theme-default/index.js",
       "file": "@theme_index.js",
-      "fileHash": "10f58353",
+      "fileHash": "ce6462a6",
       "needsInterop": false
     }
   },
   "chunks": {
-    "chunk-7FGLNWPC": {
-      "file": "chunk-7FGLNWPC.js"
+    "chunk-XZWY5LKJ": {
+      "file": "chunk-XZWY5LKJ.js"
     },
-    "chunk-M2MJ6DEL": {
-      "file": "chunk-M2MJ6DEL.js"
+    "chunk-LAHC5OPI": {
+      "file": "chunk-LAHC5OPI.js"
     }
   }
 }
