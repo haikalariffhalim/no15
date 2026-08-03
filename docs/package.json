@@ -1,15 +1,14 @@
 {
-  "name": "no15-docs",
-  "dependencies": {
-    "@stacksjs/bunpress": "^0.1.21"
-  },
-  "devDependencies": {
-    "@types/bun": "latest",
-    "typescript": "^5.9.0"
-  },
-  "scripts": {
-    "dev": "bunpress dev",
-    "build": "bunpress build",
-    "preview": "bunpress preview"
-  }
+	"name": "hreff-docs",
+	"version": "2.3.0",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"docs:dev": "vitepress dev",
+		"docs:build": "vitepress build",
+		"docs:preview": "vitepress preview"
+	},
+	"devDependencies": {
+		"vitepress": "^1.5.0"
+	}
 }

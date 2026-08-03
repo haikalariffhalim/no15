@@ -4,9 +4,9 @@ layout: home
 hero:
   name: no15
   text: A High-Performance Image Processing Toolkit
-  tagline: Native Rust library for Bun and Node.js. Up to 950x faster than alternatives.
+  tagline: Native Rust library with Bun.
   image:
-    src: /logo.svg
+    src: /logo.png
     alt: no15
   
   actions:
@@ -22,43 +22,35 @@ hero:
 
 features:
   
-    title: TurboJPEG with SIMD
+  - title: TurboJPEG with SIMD
     details: Uses libjpeg-turbo with SSE2/AVX2/NEON acceleration for 2-6x faster JPEG encoding and decoding than pure Rust implementations.
     link: /guide/performance
     linkText: Learn more
-
-    title: Native HEIC Support
+  - title: Native HEIC Support
     details: The only high-performance library with native HEIC/HEIF decoding via libheif. Read iPhone photos directly without conversion tools.
     link: /guide/heic
     linkText: Learn more
- 
-    title: Shrink-on-Decode
+  - title: Shrink-on-Decode
     details: Decodes JPEG, WebP, and HEIC images at reduced resolution when resizing. Processes fewer pixels for dramatically faster thumbnails.
     link: /guide/performance
     linkText: Learn more
-    
-  
-    title: Adaptive Algorithms
+  - title: Adaptive Algorithms
     details: Automatically selects optimal resize filters based on scale factor. Uses Box filter for large downscales, Lanczos3 for quality.
     link: /guide/resizing
     linkText: Learn more
-
-    title: Multi-Step Resize
+  - title: Multi-Step Resize
     details: For large scale reductions, uses progressive halving with Box filter before final pass. Matches libvips/sharp performance patterns.
     link: /guide/resizing
     linkText: Learn more
-  
-    title: Zero-Copy Cropping
+  - title: Zero-Copy Cropping
     details: Ultra-fast image cropping with aspect ratio and gravity support. Crop first, then resize - the pipeline is optimized for maximum performance.
     link: /api/crop
     linkText: Learn more
-
-    title: Blurhash & ThumbHash
+  - title: Blurhash & ThumbHash
     details: Built-in compact placeholder generation. Create tiny hash strings that decode to blurred preview images for progressive loading.
     link: /api/blurhash
     linkText: Learn more
- 
-    title: ML Tensor Conversion
+  - title: ML Tensor Conversion
     details: First JavaScript package with native SIMD-accelerated image-to-tensor conversion. Built-in ImageNet, CLIP normalization for PyTorch, TensorFlow, ONNX.
     link: /api/tensor
     linkText: Learn more
