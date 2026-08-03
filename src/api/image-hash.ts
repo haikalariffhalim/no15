@@ -2,9 +2,9 @@
  * Perceptual hashing API for image similarity detection
  */
 
-import type { ImageHashOptions, ImageHashResult, AsyncOptions } from "../types";
-import { native } from "../loader";
 import { withAbortSignal } from "../abort";
+import { native } from "../loader";
+import type { AsyncOptions, ImageHashOptions, ImageHashResult } from "../types";
 
 /**
  * Generate a perceptual hash from an image asynchronously
@@ -23,38 +23,47 @@ import { withAbortSignal } from "../abort";
  * ```
  */
 export async function imageHash(
-  input: Buffer,
-  options?: ImageHashOptions,
-  asyncOptions?: AsyncOptions
+	input: Buffer,
+	options?: ImageHashOptions,
+	asyncOptions?: AsyncOptions
 ): Promise<ImageHashResult> {
-  const result = await withAbortSignal<ImageHashResult>(
-    native.imageHash(input, options?.algorithm, options?.size, asyncOptions?.timeoutMs),
-    asyncOptions?.signal
-  );
-  return {
-    hash: result.hash,
-    width: result.width,
-    height: result.height,
-    hashSize: result.hashSize,
-    algorithm: result.algorithm,
-  };
+	const result = await withAbortSignal<ImageHashResult>(
+		native.imageHash(
+			input,
+			options?.algorithm,
+			options?.size,
+			asyncOptions?.timeoutMs
+		),
+		asyncOptions?.signal
+	);
+	return {
+		algorithm: result.algorithm,
+		hash: result.hash,
+		hashSize: result.hashSize,
+		height: result.height,
+		width: result.width,
+	};
 }
 
 /**
  * Generate a perceptual hash from an image synchronously
  */
 export function imageHashSync(
-  input: Buffer,
-  options?: ImageHashOptions
+	input: Buffer,
+	options?: ImageHashOptions
 ): ImageHashResult {
-  const result = native.imageHashSync(input, options?.algorithm, options?.size);
-  return {
-    hash: result.hash,
-    width: result.width,
-    height: result.height,
-    hashSize: result.hashSize,
-    algorithm: result.algorithm,
-  };
+	const result = native.imageHashSync(
+		input,
+		options?.algorithm,
+		options?.size
+	);
+	return {
+		algorithm: result.algorithm,
+		hash: result.hash,
+		hashSize: result.hashSize,
+		height: result.height,
+		width: result.width,
+	};
 }
 
 /**
@@ -66,19 +75,19 @@ export function imageHashSync(
  * @returns Promise resolving to hamming distance
  */
 export async function imageHashDistance(
-  hash1: string,
-  hash2: string,
-  asyncOptions?: AsyncOptions
+	hash1: string,
+	hash2: string,
+	asyncOptions?: AsyncOptions
 ): Promise<number> {
-  return withAbortSignal(
-    native.imageHashDistance(hash1, hash2, asyncOptions?.timeoutMs),
-    asyncOptions?.signal
-  );
+	return await withAbortSignal(
+		native.imageHashDistance(hash1, hash2, asyncOptions?.timeoutMs),
+		asyncOptions?.signal
+	);
 }
 
 /**
  * Calculate the hamming distance between two perceptual hashes synchronously
  */
 export function imageHashDistanceSync(hash1: string, hash2: string): number {
-  return native.imageHashDistanceSync(hash1, hash2);
+	return native.imageHashDistanceSync(hash1, hash2);
 }

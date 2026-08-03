@@ -1,5 +1,5 @@
 /**
- * imgkit Types
+ *  Types
  */
 
 /** Supported image formats */
@@ -44,32 +44,32 @@ export type CropGravity =
 
 /** Crop options */
 export interface CropOptions {
-	/** X coordinate of crop origin (left edge) */
-	x?: number;
-	/** Y coordinate of crop origin (top edge) */
-	y?: number;
-	/** Width of crop region */
-	width?: number;
-	/** Height of crop region */
-	height?: number;
 	/** Aspect ratio string (e.g., "16:9", "1:1", "4:3") */
 	aspectRatio?: string;
 	/** Gravity/anchor point for aspect ratio or dimension-based cropping */
 	gravity?: CropGravity;
+	/** Height of crop region */
+	height?: number;
+	/** Width of crop region */
+	width?: number;
+	/** X coordinate of crop origin (left edge) */
+	x?: number;
+	/** Y coordinate of crop origin (top edge) */
+	y?: number;
 }
 
 /** Resize options */
 export interface ResizeOptions {
-	/** Target width (optional if height is provided) */
-	width?: number;
-	/** Target height (optional if width is provided) */
-	height?: number;
+	/** Background color for padding [r, g, b, a] (default: transparent) */
+	background?: number[];
 	/** Resize filter/algorithm (default: lanczos3) */
 	filter?: ResizeFilter;
 	/** Fit mode (default: cover) */
 	fit?: FitMode;
-	/** Background color for padding [r, g, b, a] (default: transparent) */
-	background?: number[];
+	/** Target height (optional if width is provided) */
+	height?: number;
+	/** Target width (optional if height is provided) */
+	width?: number;
 }
 
 /** JPEG encode options */
@@ -86,10 +86,10 @@ export interface PngOptions {
 
 /** WebP encode options */
 export interface WebPOptions {
-	/** Quality 1-100 for lossy, ignored for lossless (default: 80) */
-	quality?: number;
 	/** Use lossless compression (default: false) */
 	lossless?: boolean;
+	/** Quality 1-100 for lossy, ignored for lossless (default: 80) */
+	quality?: number;
 }
 
 /** AVIF encode options */
@@ -102,6 +102,8 @@ export interface AvifOptions {
 
 /** Output format options */
 export interface OutputOptions {
+	/** AVIF options (if format is avif) */
+	avif?: AvifOptions;
 	/** Output format */
 	format: ImageFormat;
 	/** JPEG options (if format is jpeg) */
@@ -110,136 +112,134 @@ export interface OutputOptions {
 	png?: PngOptions;
 	/** WebP options (if format is webp) */
 	webp?: WebPOptions;
-	/** AVIF options (if format is avif) */
-	avif?: AvifOptions;
 }
 
 /** Image metadata (sharp-compatible) */
 export interface ImageMetadata {
-	/** Image width in pixels */
-	width: number;
-	/** Image height in pixels */
-	height: number;
-	/** Detected format (jpeg, png, webp, gif, bmp, ico, tiff) */
-	format: string;
-	/** File size in bytes */
-	size?: number;
-	/** Color space (srgb, rgb, grayscale) */
-	space: string;
-	/** Number of channels (1, 2, 3, or 4) */
-	channels: number;
-	/** Bit depth per sample (uchar = 8-bit, ushort = 16-bit) */
-	depth: string;
-	/** Whether the image has an alpha channel */
-	hasAlpha: boolean;
+	/** Background color (for GIF) */
+	background?: number[];
 	/** Bits per sample */
 	bitsPerSample: number;
-	/** Whether the image is progressive (JPEG) or interlaced (PNG) */
-	isProgressive: boolean;
-	/** Whether the image uses palette/indexed colors (PNG/GIF) */
-	isPalette: boolean;
+	/** Number of channels (1, 2, 3, or 4) */
+	channels: number;
+	/** Compression type used */
+	compression?: string;
+	/** Delay between frames in ms (for animated images) */
+	delay?: number[];
+	/** Density/DPI info */
+	density?: number;
+	/** Bit depth per sample (uchar = 8-bit, ushort = 16-bit) */
+	depth: string;
+	/** Detected format (jpeg, png, webp, gif, bmp, ico, tiff) */
+	format: string;
+	/** Whether the image has an alpha channel */
+	hasAlpha: boolean;
 	/** Whether the image has an embedded ICC profile */
 	hasProfile: boolean;
+	/** Image height in pixels */
+	height: number;
+	/** Whether the image uses palette/indexed colors (PNG/GIF) */
+	isPalette: boolean;
+	/** Whether the image is progressive (JPEG) or interlaced (PNG) */
+	isProgressive: boolean;
+	/** Loop count for animated images */
+	loopCount?: number;
 	/** EXIF orientation value (1-8, if present) */
 	orientation?: number;
 	/** Page/frame count for multi-page images (GIF, TIFF) */
 	pages?: number;
-	/** Loop count for animated images */
-	loopCount?: number;
-	/** Delay between frames in ms (for animated images) */
-	delay?: number[];
-	/** Background color (for GIF) */
-	background?: number[];
-	/** Compression type used */
-	compression?: string;
-	/** Density/DPI info */
-	density?: number;
+	/** File size in bytes */
+	size?: number;
+	/** Color space (srgb, rgb, grayscale) */
+	space: string;
+	/** Image width in pixels */
+	width: number;
 }
 
 /** Blurhash result */
 export interface BlurHashResult {
 	/** The blurhash string */
 	hash: string;
-	/** Original width */
-	width: number;
 	/** Original height */
 	height: number;
+	/** Original width */
+	width: number;
 }
 
 /** ThumbHash result */
 export interface ThumbHashResult {
-	/** The thumbhash bytes (typically ~25 bytes) */
-	hash: Buffer;
 	/** Base64 data URL for inline CSS/HTML usage */
 	dataUrl: string;
-	/** Original width */
-	width: number;
-	/** Original height */
-	height: number;
 	/** Whether image has alpha channel */
 	hasAlpha: boolean;
+	/** The thumbhash bytes (typically ~25 bytes) */
+	hash: Buffer;
+	/** Original height */
+	height: number;
+	/** Original width */
+	width: number;
 }
 
 /** Decoded thumbhash result (RGBA pixels) */
 export interface ThumbHashDecodeResult {
+	/** Decoded height */
+	height: number;
 	/** RGBA pixel data */
 	rgba: Buffer;
 	/** Decoded width */
 	width: number;
-	/** Decoded height */
-	height: number;
 }
 
 /** EXIF metadata options for writing */
 export interface ExifOptions {
-	/** Image description / caption / AI prompt */
-	imageDescription?: string;
 	/** Artist / creator name */
 	artist?: string;
 	/** Copyright notice */
 	copyright?: string;
-	/** Software used to create the image */
-	software?: string;
 	/** Date/time in EXIF format (YYYY:MM:DD HH:MM:SS) */
 	dateTime?: string;
 	/** Original date/time in EXIF format */
 	dateTimeOriginal?: string;
-	/** User comment (can contain JSON or other data) */
-	userComment?: string;
+	/** Image description / caption / AI prompt */
+	imageDescription?: string;
 	/** Camera/device make */
 	make?: string;
 	/** Camera/device model */
 	model?: string;
 	/** Orientation (1-8) */
 	orientation?: number;
+	/** Software used to create the image */
+	software?: string;
+	/** User comment (can contain JSON or other data) */
+	userComment?: string;
 }
 
 /** Transform options (all-in-one processing) */
 export interface TransformOptions {
+	/** Blur radius (0-100) */
+	blur?: number;
+	/** Brightness adjustment (-100 to 100) */
+	brightness?: number;
+	/** Contrast adjustment (-100 to 100) */
+	contrast?: number;
 	/** Crop options (applied before resize) */
 	crop?: CropOptions;
-	/** Resize options */
-	resize?: ResizeOptions;
-	/** Output options */
-	output?: OutputOptions;
-	/** Rotate degrees (90, 180, 270) */
-	rotate?: number;
+	/** EXIF metadata to write (for JPEG/WebP output) */
+	exif?: ExifOptions;
 	/** Flip horizontally */
 	flipH?: boolean;
 	/** Flip vertically */
 	flipV?: boolean;
 	/** Grayscale conversion */
 	grayscale?: boolean;
-	/** Blur radius (0-100) */
-	blur?: number;
+	/** Output options */
+	output?: OutputOptions;
+	/** Resize options */
+	resize?: ResizeOptions;
+	/** Rotate degrees (90, 180, 270) */
+	rotate?: number;
 	/** Sharpen amount (0-100) */
 	sharpen?: number;
-	/** Brightness adjustment (-100 to 100) */
-	brightness?: number;
-	/** Contrast adjustment (-100 to 100) */
-	contrast?: number;
-	/** EXIF metadata to write (for JPEG/WebP output) */
-	exif?: ExifOptions;
 }
 
 // ============================================
@@ -261,29 +261,29 @@ export type BlendMode =
 
 /** A single layer to composite onto the base image. */
 export interface CompositeLayer {
-	/** Encoded image bytes for this layer (JPEG, PNG, WebP, etc.) */
-	input: Buffer;
+	/** Blend mode (default: "over") */
+	blend?: BlendMode;
 	/**
 	 * Anchor point used when `left`/`top` are not provided (default: "center").
 	 * Use this for watermark-style placement (e.g. "southEast" for bottom-right).
 	 */
 	gravity?: CropGravity;
+	/** Encoded image bytes for this layer (JPEG, PNG, WebP, etc.) */
+	input: Buffer;
 	/** Absolute X position of the layer's top-left corner (overrides gravity) */
 	left?: number;
-	/** Absolute Y position of the layer's top-left corner (overrides gravity) */
-	top?: number;
 	/** Horizontal offset applied after gravity placement (or tile phase) */
 	offsetX?: number;
 	/** Vertical offset applied after gravity placement (or tile phase) */
 	offsetY?: number;
 	/** Layer opacity 0.0-1.0, multiplied into the layer's alpha (default: 1.0) */
 	opacity?: number;
-	/** Blend mode (default: "over") */
-	blend?: BlendMode;
-	/** Repeat the layer across the whole base image (watermark pattern, default: false) */
-	tile?: boolean;
 	/** Optional resize applied to the layer before compositing (e.g. to scale a logo) */
 	resize?: ResizeOptions;
+	/** Repeat the layer across the whole base image (watermark pattern, default: false) */
+	tile?: boolean;
+	/** Absolute Y position of the layer's top-left corner (overrides gravity) */
+	top?: number;
 }
 
 /** Options for compositing one or more layers onto a base image. */
@@ -296,69 +296,69 @@ export interface CompositeOptions {
 
 /** Native module options (internal) */
 export interface NapiCropOptions {
-	x?: number;
-	y?: number;
-	width?: number;
-	height?: number;
 	aspectRatio?: string;
 	gravity?: string;
+	height?: number;
+	width?: number;
+	x?: number;
+	y?: number;
 }
 
 export interface NapiResizeOptions {
-	width?: number;
-	height?: number;
+	background?: number[];
 	filter?: string;
 	fit?: string;
-	background?: number[];
+	height?: number;
+	width?: number;
 }
 
 export interface NapiOutputOptions {
+	avif?: AvifOptions;
 	format: string;
 	jpeg?: JpegOptions;
 	png?: PngOptions;
 	webp?: WebPOptions;
-	avif?: AvifOptions;
 }
 
 export interface NapiExifOptions {
-	imageDescription?: string;
 	artist?: string;
 	copyright?: string;
-	software?: string;
 	dateTime?: string;
 	dateTimeOriginal?: string;
-	userComment?: string;
+	imageDescription?: string;
 	make?: string;
 	model?: string;
 	orientation?: number;
+	software?: string;
+	userComment?: string;
 }
 
 export interface NapiTransformOptions {
+	blur?: number;
+	brightness?: number;
+	contrast?: number;
 	crop?: NapiCropOptions;
-	resize?: NapiResizeOptions;
-	output?: NapiOutputOptions;
-	rotate?: number;
+	exif?: NapiExifOptions;
 	flipH?: boolean;
 	flipV?: boolean;
 	grayscale?: boolean;
-	blur?: number;
+	output?: NapiOutputOptions;
+	resize?: NapiResizeOptions;
+	rotate?: number;
 	sharpen?: number;
-	brightness?: number;
-	contrast?: number;
-	exif?: NapiExifOptions;
 }
 
 export interface NapiCompositeLayer {
-	input: Buffer;
+	blend?: string;
 	gravity?: string;
+	input: Buffer;
 	left?: number;
-	top?: number;
 	offsetX?: number;
 	offsetY?: number;
 	opacity?: number;
-	blend?: string;
-	tile?: boolean;
 	resize?: NapiResizeOptions;
+	tile?: boolean;
+	top?: number;
 }
 
 export interface NapiCompositeOptions {
@@ -386,46 +386,46 @@ export type TensorNormalization =
 
 /** Tensor conversion options */
 export interface TensorOptions {
+	/** Add batch dimension (default: false) */
+	batch?: boolean;
 	/** Output data type (default: Float32) */
 	dtype?: TensorDtype;
+	/** Target height for resize before conversion */
+	height?: number;
 	/** Memory layout: 'Chw' for PyTorch/ONNX, 'Hwc' for TensorFlow (default: Chw) */
 	layout?: TensorLayout;
 	/** Normalization preset (default: None) */
 	normalization?: TensorNormalization;
 	/** Target width for resize before conversion */
 	width?: number;
-	/** Target height for resize before conversion */
-	height?: number;
-	/** Add batch dimension (default: false) */
-	batch?: boolean;
 }
 
 /** Tensor conversion result */
 export interface TensorResult {
-	/** Raw tensor data as bytes (use toFloat32Array() or toUint8Array() to convert) */
-	data: Buffer;
-	/** Shape array (e.g., [3, 224, 224] or [1, 3, 224, 224] with batch) */
-	shape: number[];
-	/** Data type used */
-	dtype: TensorDtype;
-	/** Memory layout used */
-	layout: TensorLayout;
-	/** Image width */
-	width: number;
-	/** Image height */
-	height: number;
 	/** Number of channels (always 3 for RGB) */
 	channels: number;
+	/** Raw tensor data as bytes (use toFloat32Array() or toUint8Array() to convert) */
+	data: Buffer;
+	/** Data type used */
+	dtype: TensorDtype;
+	/** Image height */
+	height: number;
+	/** Memory layout used */
+	layout: TensorLayout;
+	/** Shape array (e.g., [3, 224, 224] or [1, 3, 224, 224] with batch) */
+	shape: number[];
+	/** Image width */
+	width: number;
 }
 
 /** Native tensor options (internal) */
 export interface NapiTensorOptions {
+	batch?: boolean;
 	dtype?: string;
+	height?: number;
 	layout?: string;
 	normalization?: string;
 	width?: number;
-	height?: number;
-	batch?: boolean;
 }
 
 // ============================================
@@ -455,16 +455,16 @@ export interface ImageHashOptions {
 
 /** Perceptual hash result */
 export interface ImageHashResult {
-	/** The hash as a base64-encoded string */
-	hash: string;
-	/** Original image width */
-	width: number;
-	/** Original image height */
-	height: number;
-	/** Hash size used (8, 16, or 32) */
-	hashSize: number;
 	/** Algorithm used */
 	algorithm: string;
+	/** The hash as a base64-encoded string */
+	hash: string;
+	/** Hash size used (8, 16, or 32) */
+	hashSize: number;
+	/** Original image height */
+	height: number;
+	/** Original image width */
+	width: number;
 }
 
 // ============================================
@@ -483,42 +483,42 @@ export type AspectRatio =
 
 /** Boost region for smart crop (prioritize specific areas) */
 export interface SmartCropBoostRegion {
-	/** X coordinate of the region */
-	x: number;
-	/** Y coordinate of the region */
-	y: number;
-	/** Width of the region */
-	width: number;
 	/** Height of the region */
 	height: number;
 	/** Weight of the boost (0.0 - 1.0) */
 	weight: number;
+	/** Width of the region */
+	width: number;
+	/** X coordinate of the region */
+	x: number;
+	/** Y coordinate of the region */
+	y: number;
 }
 
 /** Smart crop options */
 export interface SmartCropOptions {
-	/** Target width */
-	width?: number;
-	/** Target height */
-	height?: number;
 	/** Aspect ratio string (e.g., "16:9", "1:1", "4:3") */
 	aspectRatio?: AspectRatio;
 	/** Boost regions (areas to prioritize) */
 	boost?: SmartCropBoostRegion[];
+	/** Target height */
+	height?: number;
+	/** Target width */
+	width?: number;
 }
 
 /** Smart crop analysis result (crop coordinates without actual cropping) */
 export interface SmartCropAnalysis {
-	/** X coordinate of the best crop */
-	x: number;
-	/** Y coordinate of the best crop */
-	y: number;
-	/** Width of the best crop */
-	width: number;
 	/** Height of the best crop */
 	height: number;
 	/** Score of the best crop (higher is better) */
 	score: number;
+	/** Width of the best crop */
+	width: number;
+	/** X coordinate of the best crop */
+	x: number;
+	/** Y coordinate of the best crop */
+	y: number;
 }
 
 // ============================================
@@ -527,14 +527,14 @@ export interface SmartCropAnalysis {
 
 /** A single dominant color */
 export interface DominantColor {
-	/** Red component (0-255) */
-	r: number;
-	/** Green component (0-255) */
-	g: number;
 	/** Blue component (0-255) */
 	b: number;
+	/** Green component (0-255) */
+	g: number;
 	/** Hex color string (e.g., "#FF5733") */
 	hex: string;
+	/** Red component (0-255) */
+	r: number;
 }
 
 /** Dominant colors extraction result */
@@ -554,26 +554,6 @@ export type ThumbnailFormat = "Jpeg" | "Png" | "Webp";
 
 /** Options for fast thumbnail generation */
 export interface ThumbnailOptions {
-	/** Target width (required) */
-	width: number;
-	/** Target height (optional, maintains aspect ratio if not set) */
-	height?: number;
-	/** Output format (default: same as input, or JPEG for best speed) */
-	format?: ThumbnailFormat;
-	/** JPEG/WebP quality 1-100 (default: 80, or 70 in fast mode) */
-	quality?: number;
-	/**
-	 * Enable shrink-on-load optimization (default: true)
-	 *
-	 * When true, decodes image at reduced resolution before resize.
-	 * This is 2-10x faster for large images being downscaled.
-	 *
-	 * - JPEG: Uses libjpeg-turbo scale factors (1/2, 1/4, 1/8)
-	 * - WebP: Uses libwebp native scaling during decode
-	 */
-	shrinkOnLoad?: boolean;
-	/** Resize filter (default: auto-select based on scale factor) */
-	filter?: ResizeFilter;
 	/**
 	 * Enable fast mode for maximum speed (default: false)
 	 *
@@ -587,35 +567,55 @@ export interface ThumbnailOptions {
 	 * Best for generating preview thumbnails where exact dimensions don't matter.
 	 */
 	fastMode?: boolean;
+	/** Resize filter (default: auto-select based on scale factor) */
+	filter?: ResizeFilter;
+	/** Output format (default: same as input, or JPEG for best speed) */
+	format?: ThumbnailFormat;
+	/** Target height (optional, maintains aspect ratio if not set) */
+	height?: number;
+	/** JPEG/WebP quality 1-100 (default: 80, or 70 in fast mode) */
+	quality?: number;
+	/**
+	 * Enable shrink-on-load optimization (default: true)
+	 *
+	 * When true, decodes image at reduced resolution before resize.
+	 * This is 2-10x faster for large images being downscaled.
+	 *
+	 * - JPEG: Uses libjpeg-turbo scale factors (1/2, 1/4, 1/8)
+	 * - WebP: Uses libwebp native scaling during decode
+	 */
+	shrinkOnLoad?: boolean;
+	/** Target width (required) */
+	width: number;
 }
 
 /** Fast thumbnail result with metadata */
 export interface ThumbnailResult {
 	/** The thumbnail image data */
 	data: Buffer;
-	/** Output width */
-	width: number;
-	/** Output height */
-	height: number;
 	/** Output format used */
 	format: string;
-	/** Whether shrink-on-load was used */
-	shrinkOnLoadUsed: boolean;
-	/** Original image width */
-	originalWidth: number;
+	/** Output height */
+	height: number;
 	/** Original image height */
 	originalHeight: number;
+	/** Original image width */
+	originalWidth: number;
+	/** Whether shrink-on-load was used */
+	shrinkOnLoadUsed: boolean;
+	/** Output width */
+	width: number;
 }
 
 /** Native thumbnail options (internal) */
 export interface NapiThumbnailOptions {
-	width: number;
-	height?: number;
+	fastMode?: boolean;
+	filter?: string;
 	format?: string;
+	height?: number;
 	quality?: number;
 	shrinkOnLoad?: boolean;
-	filter?: string;
-	fastMode?: boolean;
+	width: number;
 }
 
 // ============================================
@@ -624,8 +624,8 @@ export interface NapiThumbnailOptions {
 
 /** Options for async operations (timeout and cancellation) */
 export interface AsyncOptions {
-	/** Timeout in milliseconds. Operation rejects after this duration. */
-	timeoutMs?: number;
 	/** AbortSignal for cancellation. Operation rejects when signal is aborted. */
 	signal?: AbortSignal;
+	/** Timeout in milliseconds. Operation rejects after this duration. */
+	timeoutMs?: number;
 }

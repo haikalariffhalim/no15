@@ -2,10 +2,10 @@
  * Transform API functions
  */
 
-import type { TransformOptions, AsyncOptions } from "../types";
-import { native } from "../loader";
-import { toNapiTransformOptions } from "../converters";
 import { withAbortSignal } from "../abort";
+import { toNapiTransformOptions } from "../converters";
+import { native } from "../loader";
+import type { AsyncOptions, TransformOptions } from "../types";
 
 /**
  * Transform image with multiple operations asynchronously
@@ -26,22 +26,26 @@ import { withAbortSignal } from "../abort";
  * ```
  */
 export async function transform(
-  input: Buffer,
-  options: TransformOptions,
-  asyncOptions?: AsyncOptions
+	input: Buffer,
+	options: TransformOptions,
+	asyncOptions?: AsyncOptions
 ): Promise<Buffer> {
-  return withAbortSignal(
-    native.transform(input, toNapiTransformOptions(options), asyncOptions?.timeoutMs),
-    asyncOptions?.signal
-  );
+	return await withAbortSignal(
+		native.transform(
+			input,
+			toNapiTransformOptions(options),
+			asyncOptions?.timeoutMs
+		),
+		asyncOptions?.signal
+	);
 }
 
 /**
  * Transform image with multiple operations synchronously
  */
 export function transformSync(
-  input: Buffer,
-  options: TransformOptions
+	input: Buffer,
+	options: TransformOptions
 ): Buffer {
-  return native.transformSync(input, toNapiTransformOptions(options));
+	return native.transformSync(input, toNapiTransformOptions(options));
 }

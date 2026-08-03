@@ -2,10 +2,10 @@
  * Crop API functions
  */
 
-import { native } from "../loader";
-import { toNapiCropOptions } from "../converters";
-import type { CropOptions, AsyncOptions } from "../types";
 import { withAbortSignal } from "../abort";
+import { toNapiCropOptions } from "../converters";
+import { native } from "../loader";
+import type { AsyncOptions, CropOptions } from "../types";
 
 /**
  * Crop an image asynchronously
@@ -24,19 +24,19 @@ import { withAbortSignal } from "../abort";
  * ```
  */
 export async function crop(
-  input: Buffer,
-  options: CropOptions,
-  asyncOptions?: AsyncOptions
+	input: Buffer,
+	options: CropOptions,
+	asyncOptions?: AsyncOptions
 ): Promise<Buffer> {
-  return withAbortSignal(
-    native.crop(input, toNapiCropOptions(options), asyncOptions?.timeoutMs),
-    asyncOptions?.signal
-  );
+	return await withAbortSignal(
+		native.crop(input, toNapiCropOptions(options), asyncOptions?.timeoutMs),
+		asyncOptions?.signal
+	);
 }
 
 /**
  * Crop an image synchronously
  */
 export function cropSync(input: Buffer, options: CropOptions): Buffer {
-  return native.cropSync(input, toNapiCropOptions(options));
+	return native.cropSync(input, toNapiCropOptions(options));
 }

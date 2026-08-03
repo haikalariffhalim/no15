@@ -4,30 +4,30 @@
  * Optimized thumbnail generation with shrink-on-load support.
  */
 
-import { native } from "../loader";
-import type { ThumbnailOptions, ThumbnailResult, AsyncOptions } from "../types";
 import { withAbortSignal } from "../abort";
+import { native } from "../loader";
+import type { AsyncOptions, ThumbnailOptions, ThumbnailResult } from "../types";
 
 /**
  * Generate a fast thumbnail synchronously
  */
 export function thumbnailSync(
-  input: Buffer,
-  options: ThumbnailOptions
+	input: Buffer,
+	options: ThumbnailOptions
 ): ThumbnailResult {
-  const result = native.thumbnailSync(input, {
-    width: options.width,
-    height: options.height,
-    format: options.format,
-    quality: options.quality,
-    shrinkOnLoad: options.shrinkOnLoad,
-    filter: options.filter,
-    fastMode: options.fastMode,
-  });
-  return {
-    ...result,
-    data: Buffer.from(result.data),
-  };
+	const result = native.thumbnailSync(input, {
+		fastMode: options.fastMode,
+		filter: options.filter,
+		format: options.format,
+		height: options.height,
+		quality: options.quality,
+		shrinkOnLoad: options.shrinkOnLoad,
+		width: options.width,
+	});
+	return {
+		...result,
+		data: Buffer.from(result.data),
+	};
 }
 
 /**
@@ -39,44 +39,48 @@ export function thumbnailSync(
  * @returns Promise resolving to thumbnail result with image data and metadata
  */
 export async function thumbnail(
-  input: Buffer,
-  options: ThumbnailOptions,
-  asyncOptions?: AsyncOptions
+	input: Buffer,
+	options: ThumbnailOptions,
+	asyncOptions?: AsyncOptions
 ): Promise<ThumbnailResult> {
-  const result = await withAbortSignal<ThumbnailResult>(
-    native.thumbnail(input, {
-      width: options.width,
-      height: options.height,
-      format: options.format,
-      quality: options.quality,
-      shrinkOnLoad: options.shrinkOnLoad,
-      filter: options.filter,
-      fastMode: options.fastMode,
-    }, asyncOptions?.timeoutMs),
-    asyncOptions?.signal
-  );
-  return {
-    ...result,
-    data: Buffer.from(result.data),
-  };
+	const result = await withAbortSignal<ThumbnailResult>(
+		native.thumbnail(
+			input,
+			{
+				fastMode: options.fastMode,
+				filter: options.filter,
+				format: options.format,
+				height: options.height,
+				quality: options.quality,
+				shrinkOnLoad: options.shrinkOnLoad,
+				width: options.width,
+			},
+			asyncOptions?.timeoutMs
+		),
+		asyncOptions?.signal
+	);
+	return {
+		...result,
+		data: Buffer.from(result.data),
+	};
 }
 
 /**
  * Generate a fast thumbnail and return just the buffer synchronously
  */
 export function thumbnailBufferSync(
-  input: Buffer,
-  options: ThumbnailOptions
+	input: Buffer,
+	options: ThumbnailOptions
 ): Buffer {
-  return native.thumbnailBufferSync(input, {
-    width: options.width,
-    height: options.height,
-    format: options.format,
-    quality: options.quality,
-    shrinkOnLoad: options.shrinkOnLoad,
-    filter: options.filter,
-    fastMode: options.fastMode,
-  });
+	return native.thumbnailBufferSync(input, {
+		fastMode: options.fastMode,
+		filter: options.filter,
+		format: options.format,
+		height: options.height,
+		quality: options.quality,
+		shrinkOnLoad: options.shrinkOnLoad,
+		width: options.width,
+	});
 }
 
 /**
@@ -88,20 +92,24 @@ export function thumbnailBufferSync(
  * @returns Promise resolving to image buffer
  */
 export async function thumbnailBuffer(
-  input: Buffer,
-  options: ThumbnailOptions,
-  asyncOptions?: AsyncOptions
+	input: Buffer,
+	options: ThumbnailOptions,
+	asyncOptions?: AsyncOptions
 ): Promise<Buffer> {
-  return withAbortSignal(
-    native.thumbnailBuffer(input, {
-      width: options.width,
-      height: options.height,
-      format: options.format,
-      quality: options.quality,
-      shrinkOnLoad: options.shrinkOnLoad,
-      filter: options.filter,
-      fastMode: options.fastMode,
-    }, asyncOptions?.timeoutMs),
-    asyncOptions?.signal
-  );
+	return await withAbortSignal(
+		native.thumbnailBuffer(
+			input,
+			{
+				fastMode: options.fastMode,
+				filter: options.filter,
+				format: options.format,
+				height: options.height,
+				quality: options.quality,
+				shrinkOnLoad: options.shrinkOnLoad,
+				width: options.width,
+			},
+			asyncOptions?.timeoutMs
+		),
+		asyncOptions?.signal
+	);
 }

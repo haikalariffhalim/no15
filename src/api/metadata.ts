@@ -2,9 +2,9 @@
  * Metadata API functions
  */
 
-import type { ImageMetadata, AsyncOptions } from "../types";
-import { native } from "../loader";
 import { withAbortSignal } from "../abort";
+import { native } from "../loader";
+import type { AsyncOptions, ImageMetadata } from "../types";
 
 /**
  * Get image metadata asynchronously
@@ -27,18 +27,18 @@ import { withAbortSignal } from "../abort";
  * ```
  */
 export async function metadata(
-  input: Buffer,
-  asyncOptions?: AsyncOptions
+	input: Buffer,
+	asyncOptions?: AsyncOptions
 ): Promise<ImageMetadata> {
-  return withAbortSignal(
-    native.metadata(input, asyncOptions?.timeoutMs),
-    asyncOptions?.signal
-  );
+	return await withAbortSignal(
+		native.metadata(input, asyncOptions?.timeoutMs),
+		asyncOptions?.signal
+	);
 }
 
 /**
  * Get image metadata synchronously
  */
 export function metadataSync(input: Buffer): ImageMetadata {
-  return native.metadataSync(input);
+	return native.metadataSync(input);
 }

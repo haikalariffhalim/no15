@@ -2,9 +2,14 @@
  * Image encoding/format conversion API functions
  */
 
-import type { JpegOptions, PngOptions, WebPOptions, AsyncOptions } from "../types";
-import { native } from "../loader";
 import { withAbortSignal } from "../abort";
+import { native } from "../loader";
+import type {
+	AsyncOptions,
+	JpegOptions,
+	PngOptions,
+	WebPOptions,
+} from "../types";
 
 /**
  * Convert image to JPEG asynchronously
@@ -23,21 +28,21 @@ import { withAbortSignal } from "../abort";
  * ```
  */
 export async function toJpeg(
-  input: Buffer,
-  options?: JpegOptions,
-  asyncOptions?: AsyncOptions
+	input: Buffer,
+	options?: JpegOptions,
+	asyncOptions?: AsyncOptions
 ): Promise<Buffer> {
-  return withAbortSignal(
-    native.toJpeg(input, options, asyncOptions?.timeoutMs),
-    asyncOptions?.signal
-  );
+	return await withAbortSignal(
+		native.toJpeg(input, options, asyncOptions?.timeoutMs),
+		asyncOptions?.signal
+	);
 }
 
 /**
  * Convert image to JPEG synchronously
  */
 export function toJpegSync(input: Buffer, options?: JpegOptions): Buffer {
-  return native.toJpegSync(input, options);
+	return native.toJpegSync(input, options);
 }
 
 /**
@@ -49,21 +54,21 @@ export function toJpegSync(input: Buffer, options?: JpegOptions): Buffer {
  * @returns Promise resolving to PNG buffer
  */
 export async function toPng(
-  input: Buffer,
-  options?: PngOptions,
-  asyncOptions?: AsyncOptions
+	input: Buffer,
+	options?: PngOptions,
+	asyncOptions?: AsyncOptions
 ): Promise<Buffer> {
-  return withAbortSignal(
-    native.toPng(input, options, asyncOptions?.timeoutMs),
-    asyncOptions?.signal
-  );
+	return await withAbortSignal(
+		native.toPng(input, options, asyncOptions?.timeoutMs),
+		asyncOptions?.signal
+	);
 }
 
 /**
  * Convert image to PNG synchronously
  */
 export function toPngSync(input: Buffer, options?: PngOptions): Buffer {
-  return native.toPngSync(input, options);
+	return native.toPngSync(input, options);
 }
 
 /**
@@ -75,19 +80,19 @@ export function toPngSync(input: Buffer, options?: PngOptions): Buffer {
  * @returns Promise resolving to WebP buffer
  */
 export async function toWebp(
-  input: Buffer,
-  options?: WebPOptions,
-  asyncOptions?: AsyncOptions
+	input: Buffer,
+	options?: WebPOptions,
+	asyncOptions?: AsyncOptions
 ): Promise<Buffer> {
-  return withAbortSignal(
-    native.toWebp(input, options, asyncOptions?.timeoutMs),
-    asyncOptions?.signal
-  );
+	return await withAbortSignal(
+		native.toWebp(input, options, asyncOptions?.timeoutMs),
+		asyncOptions?.signal
+	);
 }
 
 /**
  * Convert image to WebP synchronously
  */
 export function toWebpSync(input: Buffer, options?: WebPOptions): Buffer {
-  return native.toWebpSync(input, options);
+	return native.toWebpSync(input, options);
 }

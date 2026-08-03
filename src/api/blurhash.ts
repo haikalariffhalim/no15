@@ -2,9 +2,9 @@
  * Blurhash API functions
  */
 
-import type { BlurHashResult, AsyncOptions } from "../types";
-import { native } from "../loader";
 import { withAbortSignal } from "../abort";
+import { native } from "../loader";
+import type { AsyncOptions, BlurHashResult } from "../types";
 
 /**
  * Generate blurhash from image asynchronously
@@ -24,24 +24,29 @@ import { withAbortSignal } from "../abort";
  * ```
  */
 export async function blurhash(
-  input: Buffer,
-  componentsX?: number,
-  componentsY?: number,
-  asyncOptions?: AsyncOptions
+	input: Buffer,
+	componentsX?: number,
+	componentsY?: number,
+	asyncOptions?: AsyncOptions
 ): Promise<BlurHashResult> {
-  return withAbortSignal(
-    native.blurhash(input, componentsX, componentsY, asyncOptions?.timeoutMs),
-    asyncOptions?.signal
-  );
+	return await withAbortSignal(
+		native.blurhash(
+			input,
+			componentsX,
+			componentsY,
+			asyncOptions?.timeoutMs
+		),
+		asyncOptions?.signal
+	);
 }
 
 /**
  * Generate blurhash from image synchronously
  */
 export function blurhashSync(
-  input: Buffer,
-  componentsX?: number,
-  componentsY?: number
+	input: Buffer,
+	componentsX?: number,
+	componentsY?: number
 ): BlurHashResult {
-  return native.blurhashSync(input, componentsX, componentsY);
+	return native.blurhashSync(input, componentsX, componentsY);
 }

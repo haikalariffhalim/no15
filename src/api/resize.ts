@@ -2,10 +2,10 @@
  * Resize API functions
  */
 
-import type { ResizeOptions, AsyncOptions } from "../types";
-import { native } from "../loader";
-import { toNapiResizeOptions } from "../converters";
 import { withAbortSignal } from "../abort";
+import { toNapiResizeOptions } from "../converters";
+import { native } from "../loader";
+import type { AsyncOptions, ResizeOptions } from "../types";
 
 /**
  * Resize image asynchronously
@@ -25,19 +25,23 @@ import { withAbortSignal } from "../abort";
  * ```
  */
 export async function resize(
-  input: Buffer,
-  options: ResizeOptions,
-  asyncOptions?: AsyncOptions
+	input: Buffer,
+	options: ResizeOptions,
+	asyncOptions?: AsyncOptions
 ): Promise<Buffer> {
-  return withAbortSignal(
-    native.resize(input, toNapiResizeOptions(options), asyncOptions?.timeoutMs),
-    asyncOptions?.signal
-  );
+	return await withAbortSignal(
+		native.resize(
+			input,
+			toNapiResizeOptions(options),
+			asyncOptions?.timeoutMs
+		),
+		asyncOptions?.signal
+	);
 }
 
 /**
  * Resize image synchronously
  */
 export function resizeSync(input: Buffer, options: ResizeOptions): Buffer {
-  return native.resizeSync(input, toNapiResizeOptions(options));
+	return native.resizeSync(input, toNapiResizeOptions(options));
 }

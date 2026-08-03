@@ -42,7 +42,7 @@
 		}
 	},
 	"bin": {
-		"now-build": "./dist/bin/build.js"
+		"build": "./dist/bin/build.js"
 	},
 	"files": [
 		"dist"

@@ -2,10 +2,10 @@
  * Composite API for overlaying / watermarking images
  */
 
-import type { CompositeOptions, AsyncOptions } from "../types";
-import { native } from "../loader";
 import { withAbortSignal } from "../abort";
 import { toNapiCompositeOptions } from "../converters";
+import { native } from "../loader";
+import type { AsyncOptions, CompositeOptions } from "../types";
 
 /**
  * Composite one or more layers onto a base image asynchronously.
@@ -29,14 +29,18 @@ import { toNapiCompositeOptions } from "../converters";
  * ```
  */
 export async function composite(
-  base: Buffer,
-  options: CompositeOptions,
-  asyncOptions?: AsyncOptions
+	base: Buffer,
+	options: CompositeOptions,
+	asyncOptions?: AsyncOptions
 ): Promise<Buffer> {
-  return withAbortSignal(
-    native.composite(base, toNapiCompositeOptions(options), asyncOptions?.timeoutMs),
-    asyncOptions?.signal
-  );
+	return await withAbortSignal(
+		native.composite(
+			base,
+			toNapiCompositeOptions(options),
+			asyncOptions?.timeoutMs
+		),
+		asyncOptions?.signal
+	);
 }
 
 /**
@@ -45,5 +49,5 @@ export async function composite(
  * See {@link composite} for details.
  */
 export function compositeSync(base: Buffer, options: CompositeOptions): Buffer {
-  return native.compositeSync(base, toNapiCompositeOptions(options));
+	return native.compositeSync(base, toNapiCompositeOptions(options));
 }

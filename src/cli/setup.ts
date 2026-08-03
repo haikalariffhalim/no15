@@ -4,30 +4,29 @@
  *
  * Generates the necessary files to use no15 with `bun now-build --compile`
  *
- * Usage: bunx now-setup [output-dir]
+ * Usage: bunx setup [output-dir]
  *
  * @output_dir: --compile --outfile dist/app src/index.ts
  */
 
 import { copyFileSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { arch, platform } from "node:process";
 
-const OS = process.platform;
-const ARCH = process.arch;
+const platform: string = process.platform;
+const arch: string = process.arch;
 
 // Determine the correct package and binary
 let targetName: string;
 let packageSuffix: string;
 
-switch (OS) {
+switch (platform) {
 	case "darwin":
-		targetName = ARCH === "arm64" ? "darwin-arm64" : "darwin-x64";
+		targetName = arch === "arm64" ? "darwin-arm64" : "darwin-x64";
 		packageSuffix = targetName;
 		break;
 	case "linux": {
 		const isMusl = existsSync("/etc/alpine-release");
-		if (ARCH === "arm64") {
+		if (arch === "arm64") {
 			targetName = isMusl ? "linux-arm64-musl" : "linux-arm64-gnu";
 		} else {
 			targetName = isMusl ? "linux-x64-musl" : "linux-x64-gnu";
@@ -36,11 +35,11 @@ switch (OS) {
 		break;
 	}
 	case "win32":
-		targetName = ARCH === "arm64" ? "win32-arm64-msvc" : "win32-x64-msvc";
-		packageSuffix = ARCH === "arm64" ? "windows-arm64" : "windows-x64";
+		targetName = arch === "arm64" ? "win32-arm64-msvc" : "win32-x64-msvc";
+		packageSuffix = arch === "arm64" ? "windows-arm64" : "windows-x64";
 		break;
 	default:
-		console.error(`Unsupported platform: ${OS}-${ARCH}`);
+		console.error(`Unsupported platform: ${platform}-${arch}`);
 		process.exit(1);
 }
 

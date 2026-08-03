@@ -18,21 +18,21 @@ import { copyFileSync, existsSync, mkdirSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
 
 // Get platform info
-const OS = process.platform;
-const ARCH = process.arch;
+const platform: string = process.platform;
+const arch: string = process.arch;
 
 function getTargetInfo() {
 	let targetName: string;
 	let packageSuffix: string;
 
-	switch (OS) {
+	switch (platform) {
 		case "darwin":
-			targetName = ARCH === "arm64" ? "darwin-arm64" : "darwin-x64";
+			targetName = arch === "arm64" ? "darwin-arm64" : "darwin-x64";
 			packageSuffix = targetName;
 			break;
 		case "linux": {
 			const isMusl = existsSync("/etc/alpine-release");
-			if (ARCH === "arm64") {
+			if (arch === "arm64") {
 				targetName = isMusl ? "linux-arm64-musl" : "linux-arm64-gnu";
 			} else {
 				targetName = isMusl ? "linux-x64-musl" : "linux-x64-gnu";
@@ -42,13 +42,13 @@ function getTargetInfo() {
 		}
 		case "win32":
 			targetName =
-				ARCH === "arm64" ? "win32-arm64-msvc" : "win32-x64-msvc";
-			packageSuffix = ARCH === "arm64" ? "windows-arm64" : "windows-x64";
+				arch === "arm64" ? "win32-arm64-msvc" : "win32-x64-msvc";
+			packageSuffix = arch === "arm64" ? "windows-arm64" : "windows-x64";
 			break;
 		default:
-			throw new Error(`Unsupported platform: ${OS}-${ARCH}`);
+			throw new Error(`Unsupported platform: ${platform}-${arch}`);
 	}
-	console.log(`Platform: ${OS}-${ARCH}`);
+	console.log(`Platform: ${platform}-${arch}`);
 	return {
 		binaryName: `no15-rs.${targetName}.node`,
 		packageName: `no15-${packageSuffix}`,
@@ -127,7 +127,7 @@ async function main() {
 
 	// Get native module info
 	const { binaryName, packageName } = getTargetInfo();
-	console.log(`Platform: ${OS}-${ARCH}`);
+	console.log(`Platform: ${platform}-${arch}`);
 	console.log(`Native module: ${binaryName}\n`);
 
 	// Find the native binary

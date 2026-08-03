@@ -2,9 +2,13 @@
  * Smart Crop API for content-aware image cropping
  */
 
-import type { SmartCropOptions, SmartCropAnalysis, AsyncOptions } from "../types";
-import { native } from "../loader";
 import { withAbortSignal } from "../abort";
+import { native } from "../loader";
+import type {
+	AsyncOptions,
+	SmartCropAnalysis,
+	SmartCropOptions,
+} from "../types";
 
 /**
  * Smart crop an image using content-aware detection asynchronously
@@ -15,34 +19,38 @@ import { withAbortSignal } from "../abort";
  * @returns Promise resolving to cropped image buffer (PNG format)
  */
 export async function smartCrop(
-  input: Buffer,
-  options: SmartCropOptions,
-  asyncOptions?: AsyncOptions
+	input: Buffer,
+	options: SmartCropOptions,
+	asyncOptions?: AsyncOptions
 ): Promise<Buffer> {
-  return withAbortSignal(
-    native.smartCrop(input, {
-      width: options.width,
-      height: options.height,
-      aspectRatio: options.aspectRatio,
-      boost: options.boost,
-    }, asyncOptions?.timeoutMs),
-    asyncOptions?.signal
-  );
+	return await withAbortSignal(
+		native.smartCrop(
+			input,
+			{
+				aspectRatio: options.aspectRatio,
+				boost: options.boost,
+				height: options.height,
+				width: options.width,
+			},
+			asyncOptions?.timeoutMs
+		),
+		asyncOptions?.signal
+	);
 }
 
 /**
  * Smart crop an image using content-aware detection synchronously
  */
 export function smartCropSync(
-  input: Buffer,
-  options: SmartCropOptions
+	input: Buffer,
+	options: SmartCropOptions
 ): Buffer {
-  return native.smartCropSync(input, {
-    width: options.width,
-    height: options.height,
-    aspectRatio: options.aspectRatio,
-    boost: options.boost,
-  });
+	return native.smartCropSync(input, {
+		aspectRatio: options.aspectRatio,
+		boost: options.boost,
+		height: options.height,
+		width: options.width,
+	});
 }
 
 /**
@@ -54,46 +62,50 @@ export function smartCropSync(
  * @returns Promise resolving to SmartCropAnalysis with crop coordinates and score
  */
 export async function smartCropAnalyze(
-  input: Buffer,
-  options: SmartCropOptions,
-  asyncOptions?: AsyncOptions
+	input: Buffer,
+	options: SmartCropOptions,
+	asyncOptions?: AsyncOptions
 ): Promise<SmartCropAnalysis> {
-  const result = await withAbortSignal<SmartCropAnalysis>(
-    native.smartCropAnalyze(input, {
-      width: options.width,
-      height: options.height,
-      aspectRatio: options.aspectRatio,
-      boost: options.boost,
-    }, asyncOptions?.timeoutMs),
-    asyncOptions?.signal
-  );
-  return {
-    x: result.x,
-    y: result.y,
-    width: result.width,
-    height: result.height,
-    score: result.score,
-  };
+	const result = await withAbortSignal<SmartCropAnalysis>(
+		native.smartCropAnalyze(
+			input,
+			{
+				aspectRatio: options.aspectRatio,
+				boost: options.boost,
+				height: options.height,
+				width: options.width,
+			},
+			asyncOptions?.timeoutMs
+		),
+		asyncOptions?.signal
+	);
+	return {
+		height: result.height,
+		score: result.score,
+		width: result.width,
+		x: result.x,
+		y: result.y,
+	};
 }
 
 /**
  * Analyze an image and find the best crop region synchronously
  */
 export function smartCropAnalyzeSync(
-  input: Buffer,
-  options: SmartCropOptions
+	input: Buffer,
+	options: SmartCropOptions
 ): SmartCropAnalysis {
-  const result = native.smartCropAnalyzeSync(input, {
-    width: options.width,
-    height: options.height,
-    aspectRatio: options.aspectRatio,
-    boost: options.boost,
-  });
-  return {
-    x: result.x,
-    y: result.y,
-    width: result.width,
-    height: result.height,
-    score: result.score,
-  };
+	const result = native.smartCropAnalyzeSync(input, {
+		aspectRatio: options.aspectRatio,
+		boost: options.boost,
+		height: options.height,
+		width: options.width,
+	});
+	return {
+		height: result.height,
+		score: result.score,
+		width: result.width,
+		x: result.x,
+		y: result.y,
+	};
 }

@@ -4,42 +4,49 @@
  * Re-exports all API functions from individual modules.
  */
 
-export { metadata, metadataSync } from "./metadata";
-export { resize, resizeSync } from "./resize";
-export { crop, cropSync } from "./crop";
-export { toJpeg, toJpegSync, toPng, toPngSync, toWebp, toWebpSync } from "./encode";
-export { transform, transformSync } from "./transform";
 export { blurhash, blurhashSync } from "./blurhash";
+export { composite, compositeSync } from "./composite";
+export { crop, cropSync } from "./crop";
 export {
-  thumbhash,
-  thumbhashSync,
-  thumbhashToRgba,
-  thumbhashToRgbaSync,
-  thumbhashToDataUrl,
-} from "./thumbhash";
-export { writeExif, writeExifSync, stripExif, stripExifSync } from "./exif";
-export { toTensor, toTensorSync } from "./tensor";
-export type { EnhancedTensorResult } from "./tensor";
-export {
-  imageHash,
-  imageHashSync,
-  imageHashDistance,
-  imageHashDistanceSync,
-} from "./image-hash";
-export {
-  smartCrop,
-  smartCropSync,
-  smartCropAnalyze,
-  smartCropAnalyzeSync,
-} from "./smart-crop";
-export {
-  dominantColors,
-  dominantColorsSync,
+	dominantColors,
+	dominantColorsSync,
 } from "./dominant-colors";
 export {
-  thumbnail,
-  thumbnailSync,
-  thumbnailBuffer,
-  thumbnailBufferSync,
+	toJpeg,
+	toJpegSync,
+	toPng,
+	toPngSync,
+	toWebp,
+	toWebpSync,
+} from "./encode";
+export { stripExif, stripExifSync, writeExif, writeExifSync } from "./exif";
+export {
+	imageHash,
+	imageHashDistance,
+	imageHashDistanceSync,
+	imageHashSync,
+} from "./image-hash";
+export { metadata, metadataSync } from "./metadata";
+export { resize, resizeSync } from "./resize";
+export {
+	smartCrop,
+	smartCropAnalyze,
+	smartCropAnalyzeSync,
+	smartCropSync,
+} from "./smart-crop";
+export type { EnhancedTensorResult } from "./tensor";
+export { toTensor, toTensorSync } from "./tensor";
+export {
+	thumbhash,
+	thumbhashSync,
+	thumbhashToDataUrl,
+	thumbhashToRgba,
+	thumbhashToRgbaSync,
+} from "./thumbhash";
+export {
+	thumbnail,
+	thumbnailBuffer,
+	thumbnailBufferSync,
+	thumbnailSync,
 } from "./thumbnail";
-export { composite, compositeSync } from "./composite";
+export { transform, transformSync } from "./transform";
