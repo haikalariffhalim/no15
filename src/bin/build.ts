@@ -105,14 +105,14 @@ async function main() {
 	// Show help
 	if (args.includes("--help") || args.includes("-h") || args.length === 0) {
 		console.log(`
-				now-build - Build Bun executables with native module support
+				build - Build Bun executables with native module support
 
 				Usage:
-				  bunx now-build [bun build options]
+				  bunx build [bun build options]
 
 				Examples:
-				  bunx now-build --compile --outfile dist/app src/index.ts
-				  bunx now-build --compile --minify --outfile dist/app src/index.ts
+				  bunx build --compile --outfile dist/app src/index.ts
+				  bunx build --compile --minify --outfile dist/app src/index.ts
 
 				This command:
 				  1. Runs 'bun build' with your options
@@ -123,7 +123,7 @@ async function main() {
 		process.exit(0);
 	}
 
-	console.log("\n now-build\n");
+	console.log("\n build\n");
 
 	// Get native module info
 	const { binaryName, packageName } = getTargetInfo();

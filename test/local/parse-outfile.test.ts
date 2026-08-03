@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { parseOutfile } from "../test/parse-outfile";
+import { parseOutfile } from "../parse-outfile";
 
 describe("parseOutfile", () => {
 	test("handles --outfile value", () => {

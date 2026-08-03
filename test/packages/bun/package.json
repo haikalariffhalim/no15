@@ -1,0 +1,16 @@
+{
+	"name": "no15-bun-test",
+	"version": "1.0.0",
+	"description": "Complete test suite for no15 using Bun",
+	"type": "module",
+	"scripts": {
+		"test": "bun test",
+		"test:run": "bun run test.ts"
+	},
+	"dependencies": {
+		"no15": "latest"
+	},
+	"devDependencies": {
+		"@types/bun": "latest"
+	}
+}
