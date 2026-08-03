@@ -1,0 +1,1 @@
+{"rustc":2179919275645516985,"features":"","declared_features":"","target":0,"profile":0,"path":0,"deps":[[13869114390706723416,"build_script_build",false,13361763569105267327]],"local":[{"RerunIfChanged":{"output":"aarch64-apple-darwin/release/build/crossbeam-epoch-5c04d99b2de56097/output","paths":["build.rs"]}}],"rustflags":[],"config":0,"compile_kind":0}
