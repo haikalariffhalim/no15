@@ -1,0 +1,93 @@
+{
+	"lockfileVersion": 1,
+	"configVersion": 1,
+	"workspaces": {
+		"": {
+			"name": "no15-examples",
+			"dependencies": {
+				"no15": "latest",
+			},
+		},
+	},
+	"packages": {
+		"no15": [
+			"no15@1.2.0",
+			"",
+			{
+				"optionalDependencies": {
+					"no15-darwin-arm64": "1.2.0",
+					"no15-darwin-x64": "1.2.0",
+					"no15-linux-arm64-gnu": "1.2.0",
+					"no15-linux-x64-gnu": "1.2.0",
+					"no15-linux-x64-musl": "1.2.0",
+					"no15-win32-arm64-msvc": "1.2.0",
+					"no15-win32-x64-msvc": "1.2.0"
+				}
+			},
+			"sha512-UW1+XM8lSiwoV1y3XtRz02ruIaUXvV8OdbIljAs/WeQvD1pkm8VZrPKAZPTG6Cccv1yxsV1CW0dN7iLAe4zY+Q=="
+		],
+		"no15-darwin-arm64": [
+			"no15-darwin-arm64@1.2.0",
+			"",
+			{
+				"os": "darwin",
+				"cpu": "arm64"
+			},
+			"sha512-OUzwHnkFA6kJ46d3VYz2pMFnKn1cjO0bZGx/qnnfMCPRzXlq8IyfHxOCMeGJiNkUflny2HpjIY2d7jOaR9kFnw=="
+		],
+		"no15-darwin-x64": [
+			"no15-darwin-x64@1.2.0",
+			"",
+			{
+				"os": "darwin",
+				"cpu": "x64"
+			},
+			"sha512-sSOBDPgbKSLMwAzUrZUhYQxm0rBIQiJtt0qvV8Slr1LOK1yzHU3KpgqKpP7rdmewpYPp0THpZ5aJPWFdnKl6uA=="
+		],
+		"no15-linux-arm64-gnu": [
+			"no15-linux-arm64-gnu@1.2.0",
+			"",
+			{
+				"os": "linux",
+				"cpu": "none"
+			},
+			"sha512-KOAO8CmcurQt0QDda5wZaRV+n3ucf/B28sgMaX9IOQmCgsFSjCf7kmeOCFAKDi4vjzb/usnt+NddrNpgnDkUuQ=="
+		],
+		"no15-linux-x64-gnu": [
+			"no15-linux-x64-gnu@1.2.0",
+			"",
+			{
+				"os": "linux",
+				"cpu": "none"
+			},
+			"sha512-4Lyq40cakUbDQ5erm003zWP4vUXIexBJ4ScEQxitAyPlB1wCiRajs5QZGArSGARF/8RdHDy+5X1GzBRniXoaGA=="
+		],
+		"no15-linux-x64-musl": [
+			"no15-linux-x64-musl@1.2.0",
+			"",
+			{
+				"os": "linux",
+				"cpu": "none"
+			},
+			"sha512-12VAKSfjo07FAsO9IWBKxtQ37G+cS+Qe5VG7EsRY++S8Dp6i9NbuBaI5PqAvjS+7Bw7051lM73ibOLeCFsayPw=="
+		],
+		"no15-win32-arm64-msvc": [
+			"no15-win32-arm64-msvc@1.2.0",
+			"",
+			{
+				"os": "win32",
+				"cpu": "none"
+			},
+			"sha512-pIKwDSNihIlljMIhLZ88rQRINZJ+cDqLcMGt626Shd9jOZ4Ks+/oSGLlBghdidge+54FL+vGWpQilC2vZMprPg=="
+		],
+		"no15-win32-x64-msvc": [
+			"no15-win32-x64-msvc@1.2.0",
+			"",
+			{
+				"os": "win32",
+				"cpu": "none"
+			},
+			"sha512-xCAhI9DWfcCTEH8/hxaPSQkPpmtUpKMUgjdOWOGFkdjPU3PJ3NqbdMjmYA4t/TKAe260FYgb/hIQgiwIP6yqJw=="
+		],
+	}
+}
