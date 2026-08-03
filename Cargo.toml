@@ -62,11 +62,16 @@ img-parts = "0.3"
 # HEIC/HEIF support via libheif
 # Uses embedded-libheif to statically link libheif (no system dependency needed)
 # This avoids dylib version mismatches (e.g. libheif.1.dylib vs libheif.19.dylib)
-libheif-rs = { version = "2.5", default-features = false, features = ["v1_17", "embedded-libheif"], optional = true }
+libheif-rs = {
+	version = "2.7",
+	default-features = false,
+	features = ["v1_21"],
+	optional = true
+}
 
 [features]
 default = []
-heic = ["libheif-rs"]
+heic = ["dep:libheif-rs"]
 
 [build-dependencies]
 napi-build = "2.3.1"

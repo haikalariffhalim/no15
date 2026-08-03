@@ -17,7 +17,7 @@ use crate::metadata;
 
 pub use generic::decode_with_image_crate_safe;
 pub use heic::decode_heic_with_target;
-pub use jpeg::{decode_jpeg_fast, decode_jpeg_with_shrink_mode};
+pub use jpeg::{decode_jpeg_fast, decode_jpeg_with_shrink, decode_jpeg_with_shrink_mode};
 pub use webp::{decode_webp_fast, decode_webp_with_target};
 
 // Re-export metadata functions for backward compatibility

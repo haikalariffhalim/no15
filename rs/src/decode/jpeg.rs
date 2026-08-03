@@ -11,7 +11,8 @@ use crate::error::ImageError;
 /// This decodes JPEG at reduced resolution - THE key optimization
 /// Much faster than mozjpeg because turbojpeg uses SIMD (SSE2/AVX2/NEON)
 /// Scale factors: 1/8, 1/4, 3/8, 1/2, 5/8, 3/4, 7/8, 1/1
-fn decode_jpeg_with_shrink(
+#[allow(unused_imports)]
+pub fn decode_jpeg_with_shrink(
     data: &[u8],
     target_width: Option<u32>,
     target_height: Option<u32>,
@@ -86,7 +87,8 @@ pub fn decode_jpeg_with_shrink_mode(
 /// Calculate optimal JPEG scale factor for shrink-on-load
 /// Returns (numerator, denominator) for turbojpeg ScalingFactor
 /// Uses same logic as sharp/libvips for optimal quality
-fn calculate_jpeg_scale_factor(
+#[allow(unused_imports)]
+pub fn calculate_jpeg_scale_factor(
     src_width: u32,
     src_height: u32,
     target_width: Option<u32>,
