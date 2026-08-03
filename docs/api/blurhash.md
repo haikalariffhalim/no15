@@ -41,7 +41,7 @@ interface BlurhashResult {
 ### Basic Usage
 
 ```typescript
-import { blurhash } from 'imgkit';
+import { blurhash } from 'no15';
 
 const result = await blurhash(buffer);
 console.log(result);
@@ -67,7 +67,7 @@ const simple = await blurhash(buffer, 2, 2);
 ### Sync Version
 
 ```typescript
-import { blurhashSync } from 'imgkit';
+import { blurhashSync } from 'no15';
 
 const result = blurhashSync(buffer, 4, 3);
 console.log(result.hash);
@@ -77,7 +77,7 @@ console.log(result.hash);
 
 ```typescript
 // Generate blurhash from thumbnail for speed
-import { transform, blurhash } from 'imgkit';
+import { transform, blurhash } from 'no15';
 
 const thumb = await transform(buffer, {
   resize: { width: 100 },
@@ -181,7 +181,7 @@ const result = await blurhash(thumb);
 - Components must be between 1 and 9
 - Higher components = more detail but longer hash
 - Generate from thumbnails for better performance
-- imgkit is the only high-performance library with built-in blurhash
+- no15 is the only high-performance library with built-in blurhash
 
 ## See Also
 

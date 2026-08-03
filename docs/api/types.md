@@ -1,6 +1,6 @@
 # Types
 
-TypeScript type definitions for imgkit.
+TypeScript type definitions for no15.
 
 ## ImageMetadata
 
@@ -213,7 +213,7 @@ import type {
   OutputOptions,
   BlurhashResult,
   ExifOptions
-} from 'imgkit';
+} from 'no15';
 
 // Function signatures
 declare function metadata(input: Buffer): Promise<ImageMetadata>;
@@ -261,7 +261,7 @@ import {
   transform,
   type TransformOptions,
   type ImageMetadata
-} from 'imgkit';
+} from 'no15';
 
 const options: TransformOptions = {
   resize: { width: 800, fit: 'cover' },

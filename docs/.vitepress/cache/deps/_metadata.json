@@ -1,40 +1,52 @@
 {
-  "hash": "061487f8",
-  "configHash": "943cf719",
+  "hash": "99644bf7",
+  "configHash": "6d5197fc",
   "lockfileHash": "e3b0c442",
-  "browserHash": "d4c6ae53",
+  "browserHash": "904ebe8a",
   "optimized": {
     "vue": {
-      "src": "../../../node_modules/vue/dist/vue.runtime.esm-bundler.js",
+      "src": "../../../../node_modules/vue/dist/vue.runtime.esm-bundler.js",
       "file": "vue.js",
-      "fileHash": "d32c6225",
+      "fileHash": "d91664b4",
       "needsInterop": false
     },
     "vitepress > @vue/devtools-api": {
-      "src": "../../../node_modules/@vue/devtools-api/dist/index.js",
+      "src": "../../../../node_modules/@vue/devtools-api/dist/index.js",
       "file": "vitepress___@vue_devtools-api.js",
-      "fileHash": "00d1938f",
+      "fileHash": "7ec77636",
       "needsInterop": false
     },
     "vitepress > @vueuse/core": {
-      "src": "../../../node_modules/@vueuse/core/index.mjs",
+      "src": "../../../../node_modules/@vueuse/core/index.mjs",
       "file": "vitepress___@vueuse_core.js",
-      "fileHash": "2eb41ced",
+      "fileHash": "f13a024b",
       "needsInterop": false
     },
-    "@theme/index": {
-      "src": "../../../node_modules/vitepress/dist/client/theme-default/index.js",
-      "file": "@theme_index.js",
-      "fileHash": "ce6462a6",
+    "vitepress > @vueuse/integrations/useFocusTrap": {
+      "src": "../../../../node_modules/@vueuse/integrations/useFocusTrap.mjs",
+      "file": "vitepress___@vueuse_integrations_useFocusTrap.js",
+      "fileHash": "9187433a",
+      "needsInterop": false
+    },
+    "vitepress > mark.js/src/vanilla.js": {
+      "src": "../../../../node_modules/mark.js/src/vanilla.js",
+      "file": "vitepress___mark__js_src_vanilla__js.js",
+      "fileHash": "a0b88bfc",
+      "needsInterop": false
+    },
+    "vitepress > minisearch": {
+      "src": "../../../../node_modules/minisearch/dist/es/index.js",
+      "file": "vitepress___minisearch.js",
+      "fileHash": "6d9d9420",
       "needsInterop": false
     }
   },
   "chunks": {
-    "chunk-XZWY5LKJ": {
-      "file": "chunk-XZWY5LKJ.js"
+    "chunk-7FGLNWPC": {
+      "file": "chunk-7FGLNWPC.js"
     },
-    "chunk-LAHC5OPI": {
-      "file": "chunk-LAHC5OPI.js"
+    "chunk-M2MJ6DEL": {
+      "file": "chunk-M2MJ6DEL.js"
     }
   }
 }

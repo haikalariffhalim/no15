@@ -12,13 +12,13 @@ Machine learning models require images in a specific tensor format:
 
 Traditional approaches require multiple steps:
 ```typescript
-// Without imgkit (slow, multiple libraries)
+// Without no15 (slow, multiple libraries)
 const sharp = require('sharp');
 const pixels = await sharp(buffer).resize(224, 224).raw().toBuffer();
 // Then manually normalize, reshape, convert to Float32...
 ```
 
-With `imgkit`:
+With `no15`:
 ```typescript
 // Single call, SIMD-optimized, ready for ML
 const tensor = await toTensor(buffer, {
@@ -140,7 +140,7 @@ Memory: [R0, G0, B0, R1, G1, B1, ...]
 ### PyTorch / ONNX Runtime
 
 ```typescript
-import { toTensor } from 'imgkit';
+import { toTensor } from 'no15';
 import * as ort from 'onnxruntime-node';
 
 const imageBuffer = await Bun.file('image.jpg').arrayBuffer();
@@ -166,7 +166,7 @@ const results = await session.run({ input: ortTensor });
 ### TensorFlow.js
 
 ```typescript
-import { toTensor } from 'imgkit';
+import { toTensor } from 'no15';
 import * as tf from '@tensorflow/tfjs-node';
 
 const tensor = await toTensor(imageBuffer, {
@@ -190,7 +190,7 @@ const predictions = model.predict(tfTensor);
 ### CLIP Model Preprocessing
 
 ```typescript
-import { toTensor } from 'imgkit';
+import { toTensor } from 'no15';
 
 // CLIP models use specific normalization
 const tensor = await toTensor(imageBuffer, {
@@ -208,7 +208,7 @@ const tensor = await toTensor(imageBuffer, {
 ### Batch Processing
 
 ```typescript
-import { toTensorSync } from 'imgkit';
+import { toTensorSync } from 'no15';
 
 const images = ['img1.jpg', 'img2.jpg', 'img3.jpg'];
 const tensors = [];

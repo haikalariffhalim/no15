@@ -1,6 +1,6 @@
 # API Reference
 
-Complete API documentation for imgkit.
+Complete API documentation for no15.
 
 ## Functions Overview
 
@@ -60,7 +60,7 @@ import {
   imageHash,
   imageHashDistance,
   version
-} from 'imgkit';
+} from 'no15';
 
 // Check version
 console.log(version()); // "1.8.0"

@@ -83,7 +83,7 @@ interface ImageMetadata {
 ### Basic Usage
 
 ```typescript
-import { metadata } from 'imgkit';
+import { metadata } from 'no15';
 
 const buffer = Buffer.from(await Bun.file('photo.jpg').arrayBuffer());
 const info = await metadata(buffer);
@@ -107,7 +107,7 @@ console.log(info);
 ### Sync Version
 
 ```typescript
-import { metadataSync } from 'imgkit';
+import { metadataSync } from 'no15';
 
 const info = metadataSync(buffer);
 console.log(`${info.width}x${info.height} ${info.format}`);

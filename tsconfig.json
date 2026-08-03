@@ -1,10 +1,10 @@
 {
 	"compilerOptions": {
 		// Environment setup & latest features
-		"target": "ES2024",
+		"target": "ES2022",
 		"module": "ESNext",
 		"lib": [
-			"ES2024"
+			"ES2022"
 		],
 		"esModuleInterop": true,
 		"forceConsistentCasingInFileNames": true,

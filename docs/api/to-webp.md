@@ -34,7 +34,7 @@ interface WebpOptions {
 ### Basic Conversion
 
 ```typescript
-import { toWebp } from 'imgkit';
+import { toWebp } from 'no15';
 
 const webp = await toWebp(buffer);
 await Bun.write('output.webp', webp);
@@ -63,7 +63,7 @@ const lossless = await toWebp(buffer, { lossless: true });
 ### Sync Version
 
 ```typescript
-import { toWebpSync } from 'imgkit';
+import { toWebpSync } from 'no15';
 
 const webp = toWebpSync(buffer, { quality: 85 });
 ```

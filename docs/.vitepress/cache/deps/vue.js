@@ -170,7 +170,7 @@ import {
   withMemo,
   withModifiers,
   withScopeId
-} from "./chunk-LAHC5OPI.js";
+} from "./chunk-M2MJ6DEL.js";
 export {
   BaseTransition,
   BaseTransitionPropsValidators,

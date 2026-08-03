@@ -8,20 +8,18 @@ hero:
   image:
     src: /logo.png
     alt: no15
-  
   actions:
-    - theme: brand
-      text: Get Started
-    - link: /guide/
-      theme: alt
-    - text: API Reference
-      link: /api/
-      theme: alt
-    - text: GitHub
-      link: https://github.com/haikalariffhalim/no15.git
+  - theme: brand
+    text: Get Started
+  - link: /guide/
+    theme: alt
+  - text: API Reference
+    link: /api/
+    theme: alt
+  - text: GitHub
+    link: https://github.com/haikalariffhalim/no15.git
 
 features:
-  
   - title: TurboJPEG with SIMD
     details: Uses libjpeg-turbo with SSE2/AVX2/NEON acceleration for 2-6x faster JPEG encoding and decoding than pure Rust implementations.
     link: /guide/performance

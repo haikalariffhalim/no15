@@ -41,7 +41,7 @@ function thumbnailSync(input: Buffer, options: ThumbnailOptions): ThumbnailResul
 #### Example
 
 ```typescript
-import { thumbnail } from 'imgkit';
+import { thumbnail } from 'no15';
 
 const buffer = Buffer.from(await Bun.file('photo.jpg').arrayBuffer());
 
@@ -80,7 +80,7 @@ Same as `thumbnail()`.
 #### Example
 
 ```typescript
-import { thumbnailBuffer } from 'imgkit';
+import { thumbnailBuffer } from 'no15';
 
 const buffer = Buffer.from(await Bun.file('photo.jpg').arrayBuffer());
 
@@ -226,7 +226,7 @@ const thumb = await thumbnail(buffer, {
 ### Web Thumbnails
 
 ```typescript
-import { thumbnailBuffer } from 'imgkit';
+import { thumbnailBuffer } from 'no15';
 
 async function generateThumbnail(upload: Buffer) {
   return thumbnailBuffer(upload, {
@@ -240,7 +240,7 @@ async function generateThumbnail(upload: Buffer) {
 ### Multiple Sizes
 
 ```typescript
-import { thumbnail } from 'imgkit';
+import { thumbnail } from 'no15';
 
 async function generateSizes(buffer: Buffer) {
   const sizes = [64, 128, 256, 512];
@@ -256,7 +256,7 @@ async function generateSizes(buffer: Buffer) {
 ### High-Throughput Processing
 
 ```typescript
-import { thumbnailBuffer } from 'imgkit';
+import { thumbnailBuffer } from 'no15';
 
 async function processBatch(images: Buffer[]) {
   // Process all images concurrently with fast mode
@@ -271,7 +271,7 @@ async function processBatch(images: Buffer[]) {
 ### API Endpoint
 
 ```typescript
-import { thumbnailBuffer } from 'imgkit';
+import { thumbnailBuffer } from 'no15';
 
 Bun.serve({
   port: 3000,
