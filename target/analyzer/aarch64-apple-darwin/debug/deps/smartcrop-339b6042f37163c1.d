@@ -1,0 +1,11 @@
+/Users/hreff/Dev/no15/target/analyzer/aarch64-apple-darwin/debug/deps/smartcrop-339b6042f37163c1.d: /Users/hreff/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/smartcrop2-0.4.0/src/lib.rs /Users/hreff/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/smartcrop2-0.4.0/src/image.rs /Users/hreff/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/smartcrop2-0.4.0/src/array2d.rs /Users/hreff/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/smartcrop2-0.4.0/src/bordercrop.rs /Users/hreff/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/smartcrop2-0.4.0/src/math.rs /Users/hreff/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/smartcrop2-0.4.0/src/smartcrop.rs /Users/hreff/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/smartcrop2-0.4.0/src/../README.md
+
+/Users/hreff/Dev/no15/target/analyzer/aarch64-apple-darwin/debug/deps/libsmartcrop-339b6042f37163c1.rmeta: /Users/hreff/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/smartcrop2-0.4.0/src/lib.rs /Users/hreff/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/smartcrop2-0.4.0/src/image.rs /Users/hreff/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/smartcrop2-0.4.0/src/array2d.rs /Users/hreff/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/smartcrop2-0.4.0/src/bordercrop.rs /Users/hreff/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/smartcrop2-0.4.0/src/math.rs /Users/hreff/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/smartcrop2-0.4.0/src/smartcrop.rs /Users/hreff/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/smartcrop2-0.4.0/src/../README.md
+
+/Users/hreff/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/smartcrop2-0.4.0/src/lib.rs:
+/Users/hreff/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/smartcrop2-0.4.0/src/image.rs:
+/Users/hreff/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/smartcrop2-0.4.0/src/array2d.rs:
+/Users/hreff/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/smartcrop2-0.4.0/src/bordercrop.rs:
+/Users/hreff/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/smartcrop2-0.4.0/src/math.rs:
+/Users/hreff/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/smartcrop2-0.4.0/src/smartcrop.rs:
+/Users/hreff/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/smartcrop2-0.4.0/src/../README.md:

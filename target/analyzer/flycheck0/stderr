@@ -1,0 +1,641 @@
+   0.209260042s  INFO prepare_target{force=false package_id=no15-rs v0.1.0 (/Users/hreff/Dev/no15) target="no15_rs"}: cargo::core::compiler::fingerprint: fingerprint error for no15-rs v0.1.0 (/Users/hreff/Dev/no15)/Check { test: false }/TargetInner { name_inferred: true, ..: lib_target("no15_rs", ["cdylib"], "/Users/hreff/Dev/no15/rs/src/lib.rs", Edition2024) }
+   0.209288333s  INFO prepare_target{force=false package_id=no15-rs v0.1.0 (/Users/hreff/Dev/no15) target="no15_rs"}: cargo::core::compiler::fingerprint:     err: failed to read `/Users/hreff/Dev/no15/target/analyzer/aarch64-apple-darwin/debug/.fingerprint/no15-rs-519178154ba5e9e9/lib-no15_rs`
+
+Caused by:
+    No such file or directory (os error 2)
+
+Stack backtrace:
+   0: <std::backtrace::Backtrace>::create
+   1: cargo_util::paths::read_bytes
+   2: cargo_util::paths::read
+   3: cargo::core::compiler::fingerprint::_compare_old_fingerprint
+   4: cargo::core::compiler::fingerprint::prepare_target
+   5: cargo::core::compiler::compile
+   6: <cargo::core::compiler::build_runner::BuildRunner>::compile
+   7: cargo::ops::cargo_compile::compile_ws
+   8: cargo::ops::cargo_compile::compile_with_exec
+   9: cargo::ops::cargo_compile::compile
+  10: cargo::commands::check::exec
+  11: <cargo::cli::Exec>::exec
+  12: cargo::main
+  13: std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>
+  14: std::rt::lang_start::<()>::{closure#0}
+  15: std::rt::lang_start_internal
+  16: _main
+   0.228452958s  INFO prepare_target{force=false package_id=libheif-rs v2.7.0 target="libheif_rs"}: cargo::core::compiler::fingerprint: fingerprint error for libheif-rs v2.7.0/Check { test: false }/TargetInner { ..: lib_target("libheif_rs", ["lib"], "/Users/hreff/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/libheif-rs-2.7.0/src/lib.rs", Edition2021) }
+   0.228465250s  INFO prepare_target{force=false package_id=libheif-rs v2.7.0 target="libheif_rs"}: cargo::core::compiler::fingerprint:     err: failed to read `/Users/hreff/Dev/no15/target/analyzer/aarch64-apple-darwin/debug/.fingerprint/libheif-rs-4f9c2a89e983d506/lib-libheif_rs`
+
+Caused by:
+    No such file or directory (os error 2)
+
+Stack backtrace:
+   0: <std::backtrace::Backtrace>::create
+   1: cargo_util::paths::read_bytes
+   2: cargo_util::paths::read
+   3: cargo::core::compiler::fingerprint::_compare_old_fingerprint
+   4: cargo::core::compiler::fingerprint::prepare_target
+   5: cargo::core::compiler::compile
+   6: cargo::core::compiler::compile
+   7: <cargo::core::compiler::build_runner::BuildRunner>::compile
+   8: cargo::ops::cargo_compile::compile_ws
+   9: cargo::ops::cargo_compile::compile_with_exec
+  10: cargo::ops::cargo_compile::compile
+  11: cargo::commands::check::exec
+  12: <cargo::cli::Exec>::exec
+  13: cargo::main
+  14: std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>
+  15: std::rt::lang_start::<()>::{closure#0}
+  16: std::rt::lang_start_internal
+  17: _main
+   0.229842375s  INFO prepare_target{force=false package_id=libheif-sys v5.3.0+1.23.0 target="libheif_sys"}: cargo::core::compiler::fingerprint: fingerprint error for libheif-sys v5.3.0+1.23.0/Check { test: false }/TargetInner { ..: lib_target("libheif_sys", ["lib"], "/Users/hreff/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/libheif-sys-5.3.0+1.23.0/src/lib.rs", Edition2021) }
+   0.229849625s  INFO prepare_target{force=false package_id=libheif-sys v5.3.0+1.23.0 target="libheif_sys"}: cargo::core::compiler::fingerprint:     err: failed to read `/Users/hreff/Dev/no15/target/analyzer/aarch64-apple-darwin/debug/.fingerprint/libheif-sys-a523b1921f69ffda/lib-libheif_sys`
+
+Caused by:
+    No such file or directory (os error 2)
+
+Stack backtrace:
+   0: <std::backtrace::Backtrace>::create
+   1: cargo_util::paths::read_bytes
+   2: cargo_util::paths::read
+   3: cargo::core::compiler::fingerprint::_compare_old_fingerprint
+   4: cargo::core::compiler::fingerprint::prepare_target
+   5: cargo::core::compiler::compile
+   6: cargo::core::compiler::compile
+   7: cargo::core::compiler::compile
+   8: <cargo::core::compiler::build_runner::BuildRunner>::compile
+   9: cargo::ops::cargo_compile::compile_ws
+  10: cargo::ops::cargo_compile::compile_with_exec
+  11: cargo::ops::cargo_compile::compile
+  12: cargo::commands::check::exec
+  13: <cargo::cli::Exec>::exec
+  14: cargo::main
+  15: std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>
+  16: std::rt::lang_start::<()>::{closure#0}
+  17: std::rt::lang_start_internal
+  18: _main
+   0.230198417s  INFO prepare_target{force=false package_id=libheif-sys v5.3.0+1.23.0 target="build-script-build"}: cargo::core::compiler::fingerprint: fingerprint error for libheif-sys v5.3.0+1.23.0/RunCustomBuild/TargetInner { ..: custom_build_target("build-script-build", "/Users/hreff/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/libheif-sys-5.3.0+1.23.0/build.rs", Edition2021) }
+   0.230207208s  INFO prepare_target{force=false package_id=libheif-sys v5.3.0+1.23.0 target="build-script-build"}: cargo::core::compiler::fingerprint:     err: failed to read `/Users/hreff/Dev/no15/target/analyzer/aarch64-apple-darwin/debug/.fingerprint/libheif-sys-e5f343f13acfb2ab/run-build-script-build-script-build`
+
+Caused by:
+    No such file or directory (os error 2)
+
+Stack backtrace:
+   0: <std::backtrace::Backtrace>::create
+   1: cargo_util::paths::read_bytes
+   2: cargo_util::paths::read
+   3: cargo::core::compiler::fingerprint::_compare_old_fingerprint
+   4: cargo::core::compiler::fingerprint::prepare_target
+   5: cargo::core::compiler::custom_build::build_work
+   6: cargo::core::compiler::compile
+   7: cargo::core::compiler::compile
+   8: cargo::core::compiler::compile
+   9: cargo::core::compiler::compile
+  10: <cargo::core::compiler::build_runner::BuildRunner>::compile
+  11: cargo::ops::cargo_compile::compile_ws
+  12: cargo::ops::cargo_compile::compile_with_exec
+  13: cargo::ops::cargo_compile::compile
+  14: cargo::commands::check::exec
+  15: <cargo::cli::Exec>::exec
+  16: cargo::main
+  17: std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>
+  18: std::rt::lang_start::<()>::{closure#0}
+  19: std::rt::lang_start_internal
+  20: _main
+   0.250001500s  INFO prepare_target{force=false package_id=no15-rs v0.1.0 (/Users/hreff/Dev/no15) target="no15_rs"}: cargo::core::compiler::fingerprint: fingerprint error for no15-rs v0.1.0 (/Users/hreff/Dev/no15)/Check { test: true }/TargetInner { name_inferred: true, ..: lib_target("no15_rs", ["cdylib"], "/Users/hreff/Dev/no15/rs/src/lib.rs", Edition2024) }
+   0.250010500s  INFO prepare_target{force=false package_id=no15-rs v0.1.0 (/Users/hreff/Dev/no15) target="no15_rs"}: cargo::core::compiler::fingerprint:     err: failed to read `/Users/hreff/Dev/no15/target/analyzer/aarch64-apple-darwin/debug/.fingerprint/no15-rs-3de1a9f3fcf7ea3c/test-lib-no15_rs`
+
+Caused by:
+    No such file or directory (os error 2)
+
+Stack backtrace:
+   0: <std::backtrace::Backtrace>::create
+   1: cargo_util::paths::read_bytes
+   2: cargo_util::paths::read
+   3: cargo::core::compiler::fingerprint::_compare_old_fingerprint
+   4: cargo::core::compiler::fingerprint::prepare_target
+   5: cargo::core::compiler::compile
+   6: <cargo::core::compiler::build_runner::BuildRunner>::compile
+   7: cargo::ops::cargo_compile::compile_ws
+   8: cargo::ops::cargo_compile::compile_with_exec
+   9: cargo::ops::cargo_compile::compile
+  10: cargo::commands::check::exec
+  11: <cargo::cli::Exec>::exec
+  12: cargo::main
+  13: std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>
+  14: std::rt::lang_start::<()>::{closure#0}
+  15: std::rt::lang_start_internal
+  16: _main
+   Compiling libheif-sys v5.3.0+1.23.0
+error: failed to run custom build command for `libheif-sys v5.3.0+1.23.0`
+
+Caused by:
+  process didn't exit successfully: `/Users/hreff/Dev/no15/target/analyzer/debug/build/libheif-sys-4b0ab047efb61825/build-script-build` (exit status: 1)
+  --- stdout
+  cargo:rerun-if-changed=build.rs
+  cargo:rerun-if-changed=wrapper.h
+  cargo:rerun-if-changed=/Users/hreff/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/libheif-sys-5.3.0+1.23.0/Cargo.toml
+  CMAKE_TOOLCHAIN_FILE_aarch64-apple-darwin = None
+  CMAKE_TOOLCHAIN_FILE_aarch64_apple_darwin = None
+  HOST_CMAKE_TOOLCHAIN_FILE = None
+  CMAKE_TOOLCHAIN_FILE = None
+  CMAKE_GENERATOR_aarch64-apple-darwin = None
+  CMAKE_GENERATOR_aarch64_apple_darwin = None
+  HOST_CMAKE_GENERATOR = None
+  CMAKE_GENERATOR = None
+  CMAKE_PREFIX_PATH_aarch64-apple-darwin = None
+  CMAKE_PREFIX_PATH_aarch64_apple_darwin = None
+  HOST_CMAKE_PREFIX_PATH = None
+  CMAKE_PREFIX_PATH = None
+  CMAKE_aarch64-apple-darwin = None
+  CMAKE_aarch64_apple_darwin = None
+  HOST_CMAKE = None
+  CMAKE = None
+  -- Could NOT find LIBDE265 (missing: LIBDE265_INCLUDE_DIRS LIBDE265_LIBRARIES) 
+  -- Could NOT find X265 (missing: X265_INCLUDE_DIR X265_LIBRARIES) 
+  -- Could NOT find kvazaar (missing: KVAZAAR_INCLUDE_DIR KVAZAAR_LIBRARIES) 
+  -- Could NOT find UVG266 (missing: UVG266_INCLUDE_DIR UVG266_LIBRARIES) 
+  -- Could NOT find X264 (missing: X264_INCLUDE_DIR X264_LIBRARIES) 
+  -- Could NOT find OpenH264 (missing: OpenH264_INCLUDE_DIR OpenH264_LIBRARIES) 
+  -- Could NOT find DAV1D (missing: DAV1D_INCLUDE_DIR DAV1D_LIBRARIES) 
+  -- Could NOT find AOM (missing: AOM_INCLUDE_DIR AOM_LIBRARY) 
+  -- Could NOT find SvtEnc (missing: SvtEnc_INCLUDE_DIR SvtEnc_LIBRARIES) 
+  -- Could NOT find RAV1E (missing: RAV1E_INCLUDE_DIR RAV1E_LIBRARIES) 
+  -- Could NOT find JPEG (missing: JPEG_LIBRARY JPEG_INCLUDE_DIR) 
+  -- Could NOT find OPENJPH (missing: OPENJPH_INCLUDE_DIR OPENJPH_LIBRARY) 
+  -- Could NOT find libsharpyuv (missing: LIBSHARPYUV_INCLUDE_DIR LIBSHARPYUV_LIBRARIES) 
+  -- Configuring done (1.3s)
+  -- Generating done (0.1s)
+  -- Build files have been written to: /Users/hreff/Dev/no15/target/analyzer/aarch64-apple-darwin/debug/build/libheif-sys-e5f343f13acfb2ab/out/libheif_build/build
+  [100%] Built target heif
+  Install the project...
+  -- Install configuration: "Debug"
+  -- Up-to-date: /Users/hreff/Dev/no15/target/analyzer/aarch64-apple-darwin/debug/build/libheif-sys-e5f343f13acfb2ab/out/libheif_build/lib/pkgconfig/libheif.pc
+  -- Installing: /Users/hreff/Dev/no15/target/analyzer/aarch64-apple-darwin/debug/build/libheif-sys-e5f343f13acfb2ab/out/libheif_build/lib/libheif.a
+  -- Up-to-date: /Users/hreff/Dev/no15/target/analyzer/aarch64-apple-darwin/debug/build/libheif-sys-e5f343f13acfb2ab/out/libheif_build/include/libheif/heif.h
+  -- Up-to-date: /Users/hreff/Dev/no15/target/analyzer/aarch64-apple-darwin/debug/build/libheif-sys-e5f343f13acfb2ab/out/libheif_build/include/libheif/heif_export.h
+  -- Up-to-date: /Users/hreff/Dev/no15/target/analyzer/aarch64-apple-darwin/debug/build/libheif-sys-e5f343f13acfb2ab/out/libheif_build/include/libheif/heif_library.h
+  -- Up-to-date: /Users/hreff/Dev/no15/target/analyzer/aarch64-apple-darwin/debug/build/libheif-sys-e5f343f13acfb2ab/out/libheif_build/include/libheif/heif_image.h
+  -- Up-to-date: /Users/hreff/Dev/no15/target/analyzer/aarch64-apple-darwin/debug/build/libheif-sys-e5f343f13acfb2ab/out/libheif_build/include/libheif/heif_color.h
+  -- Up-to-date: /Users/hreff/Dev/no15/target/analyzer/aarch64-apple-darwin/debug/build/libheif-sys-e5f343f13acfb2ab/out/libheif_build/include/libheif/heif_error.h
+  -- Up-to-date: /Users/hreff/Dev/no15/target/analyzer/aarch64-apple-darwin/debug/build/libheif-sys-e5f343f13acfb2ab/out/libheif_build/include/libheif/heif_plugin.h
+  -- Up-to-date: /Users/hreff/Dev/no15/target/analyzer/aarch64-apple-darwin/debug/build/libheif-sys-e5f343f13acfb2ab/out/libheif_build/include/libheif/heif_properties.h
+  -- Up-to-date: /Users/hreff/Dev/no15/target/analyzer/aarch64-apple-darwin/debug/build/libheif-sys-e5f343f13acfb2ab/out/libheif_build/include/libheif/heif_regions.h
+  -- Up-to-date: /Users/hreff/Dev/no15/target/analyzer/aarch64-apple-darwin/debug/build/libheif-sys-e5f343f13acfb2ab/out/libheif_build/include/libheif/heif_items.h
+  -- Up-to-date: /Users/hreff/Dev/no15/target/analyzer/aarch64-apple-darwin/debug/build/libheif-sys-e5f343f13acfb2ab/out/libheif_build/include/libheif/heif_sequences.h
+  -- Up-to-date: /Users/hreff/Dev/no15/target/analyzer/aarch64-apple-darwin/debug/build/libheif-sys-e5f343f13acfb2ab/out/libheif_build/include/libheif/heif_tai_timestamps.h
+  -- Up-to-date: /Users/hreff/Dev/no15/target/analyzer/aarch64-apple-darwin/debug/build/libheif-sys-e5f343f13acfb2ab/out/libheif_build/include/libheif/heif_brands.h
+  -- Up-to-date: /Users/hreff/Dev/no15/target/analyzer/aarch64-apple-darwin/debug/build/libheif-sys-e5f343f13acfb2ab/out/libheif_build/include/libheif/heif_metadata.h
+  -- Up-to-date: /Users/hreff/Dev/no15/target/analyzer/aarch64-apple-darwin/debug/build/libheif-sys-e5f343f13acfb2ab/out/libheif_build/include/libheif/heif_aux_images.h
+  -- Up-to-date: /Users/hreff/Dev/no15/target/analyzer/aarch64-apple-darwin/debug/build/libheif-sys-e5f343f13acfb2ab/out/libheif_build/include/libheif/heif_entity_groups.h
+  -- Up-to-date: /Users/hreff/Dev/no15/target/analyzer/aarch64-apple-darwin/debug/build/libheif-sys-e5f343f13acfb2ab/out/libheif_build/include/libheif/heif_security.h
+  -- Up-to-date: /Users/hreff/Dev/no15/target/analyzer/aarch64-apple-darwin/debug/build/libheif-sys-e5f343f13acfb2ab/out/libheif_build/include/libheif/heif_encoding.h
+  -- Up-to-date: /Users/hreff/Dev/no15/target/analyzer/aarch64-apple-darwin/debug/build/libheif-sys-e5f343f13acfb2ab/out/libheif_build/include/libheif/heif_decoding.h
+  -- Up-to-date: /Users/hreff/Dev/no15/target/analyzer/aarch64-apple-darwin/debug/build/libheif-sys-e5f343f13acfb2ab/out/libheif_build/include/libheif/heif_image_handle.h
+  -- Up-to-date: /Users/hreff/Dev/no15/target/analyzer/aarch64-apple-darwin/debug/build/libheif-sys-e5f343f13acfb2ab/out/libheif_build/include/libheif/heif_context.h
+  -- Up-to-date: /Users/hreff/Dev/no15/target/analyzer/aarch64-apple-darwin/debug/build/libheif-sys-e5f343f13acfb2ab/out/libheif_build/include/libheif/heif_tiling.h
+  -- Up-to-date: /Users/hreff/Dev/no15/target/analyzer/aarch64-apple-darwin/debug/build/libheif-sys-e5f343f13acfb2ab/out/libheif_build/include/libheif/heif_components.h
+  -- Up-to-date: /Users/hreff/Dev/no15/target/analyzer/aarch64-apple-darwin/debug/build/libheif-sys-e5f343f13acfb2ab/out/libheif_build/include/libheif/heif_uncompressed.h
+  -- Up-to-date: /Users/hreff/Dev/no15/target/analyzer/aarch64-apple-darwin/debug/build/libheif-sys-e5f343f13acfb2ab/out/libheif_build/include/libheif/heif_text.h
+  -- Up-to-date: /Users/hreff/Dev/no15/target/analyzer/aarch64-apple-darwin/debug/build/libheif-sys-e5f343f13acfb2ab/out/libheif_build/include/libheif/heif_omaf.h
+  -- Up-to-date: /Users/hreff/Dev/no15/target/analyzer/aarch64-apple-darwin/debug/build/libheif-sys-e5f343f13acfb2ab/out/libheif_build/include/libheif/heif_cxx.h
+  -- Up-to-date: /Users/hreff/Dev/no15/target/analyzer/aarch64-apple-darwin/debug/build/libheif-sys-e5f343f13acfb2ab/out/libheif_build/include/libheif/heif_version.h
+  -- Up-to-date: /Users/hreff/Dev/no15/target/analyzer/aarch64-apple-darwin/debug/build/libheif-sys-e5f343f13acfb2ab/out/libheif_build/lib/cmake/libheif/libheif-config.cmake
+  -- Up-to-date: /Users/hreff/Dev/no15/target/analyzer/aarch64-apple-darwin/debug/build/libheif-sys-e5f343f13acfb2ab/out/libheif_build/lib/cmake/libheif/libheif-config-debug.cmake
+  -- Up-to-date: /Users/hreff/Dev/no15/target/analyzer/aarch64-apple-darwin/debug/build/libheif-sys-e5f343f13acfb2ab/out/libheif_build/lib/cmake/libheif/libheif-config-version.cmake
+  cargo:root=/Users/hreff/Dev/no15/target/analyzer/aarch64-apple-darwin/debug/build/libheif-sys-e5f343f13acfb2ab/out/libheif_build
+  cargo:rerun-if-env-changed=LIBHEIF_NO_PKG_CONFIG
+  cargo:rerun-if-env-changed=PKG_CONFIG_aarch64-apple-darwin
+  cargo:rerun-if-env-changed=PKG_CONFIG_aarch64_apple_darwin
+  cargo:rerun-if-env-changed=HOST_PKG_CONFIG
+  cargo:rerun-if-env-changed=PKG_CONFIG
+  cargo:rerun-if-env-changed=PKG_CONFIG_PATH_aarch64-apple-darwin
+  cargo:rerun-if-env-changed=PKG_CONFIG_PATH_aarch64_apple_darwin
+  cargo:rerun-if-env-changed=HOST_PKG_CONFIG_PATH
+  cargo:rerun-if-env-changed=PKG_CONFIG_PATH
+  cargo:rerun-if-env-changed=PKG_CONFIG_LIBDIR_aarch64-apple-darwin
+  cargo:rerun-if-env-changed=PKG_CONFIG_LIBDIR_aarch64_apple_darwin
+  cargo:rerun-if-env-changed=HOST_PKG_CONFIG_LIBDIR
+  cargo:rerun-if-env-changed=PKG_CONFIG_LIBDIR
+  cargo:rerun-if-env-changed=PKG_CONFIG_SYSROOT_DIR_aarch64-apple-darwin
+  cargo:rerun-if-env-changed=PKG_CONFIG_SYSROOT_DIR_aarch64_apple_darwin
+  cargo:rerun-if-env-changed=HOST_PKG_CONFIG_SYSROOT_DIR
+  cargo:rerun-if-env-changed=PKG_CONFIG_SYSROOT_DIR
+  cargo:rerun-if-env-changed=PKG_CONFIG_PATH_aarch64-apple-darwin
+  cargo:rerun-if-env-changed=PKG_CONFIG_PATH_aarch64_apple_darwin
+  cargo:rerun-if-env-changed=HOST_PKG_CONFIG_PATH
+  cargo:rerun-if-env-changed=PKG_CONFIG_PATH
+  cargo:rerun-if-env-changed=PKG_CONFIG_LIBDIR_aarch64-apple-darwin
+  cargo:rerun-if-env-changed=PKG_CONFIG_LIBDIR_aarch64_apple_darwin
+  cargo:rerun-if-env-changed=HOST_PKG_CONFIG_LIBDIR
+  cargo:rerun-if-env-changed=PKG_CONFIG_LIBDIR
+  cargo:rerun-if-env-changed=PKG_CONFIG_SYSROOT_DIR_aarch64-apple-darwin
+  cargo:rerun-if-env-changed=PKG_CONFIG_SYSROOT_DIR_aarch64_apple_darwin
+  cargo:rerun-if-env-changed=HOST_PKG_CONFIG_SYSROOT_DIR
+  cargo:rerun-if-env-changed=PKG_CONFIG_SYSROOT_DIR
+  cargo:error=Failed to build libheif: Could not run `PKG_CONFIG_PATH=/Users/hreff/Dev/no15/target/analyzer/aarch64-apple-darwin/debug/build/libheif-sys-e5f343f13acfb2ab/out/libheif_build/lib/pkgconfig PKG_CONFIG_ALLOW_SYSTEM_CFLAGS=1 pkg-config --static --libs --cflags libheif 'libheif >= 1.17'`
+  The pkg-config command could not be found.
+
+  Most likely, you need to install a pkg-config package for your OS.
+  Try `brew install pkgconf` if you have Homebrew.
+
+  If you've already installed it, ensure the pkg-config command is one of the
+  directories in the PATH environment variable.
+
+  If you did not expect this build to link to a pre-installed system library,
+  then check documentation of the libheif-sys crate for an option to
+  build the library from source, or disable features or dependencies
+  that require pkg-config.
+
+  --- stderr
+  running: cd "/Users/hreff/Dev/no15/target/analyzer/aarch64-apple-darwin/debug/build/libheif-sys-e5f343f13acfb2ab/out/libheif_build/build" && CMAKE_PREFIX_PATH="" LC_ALL="C" "cmake" "/Users/hreff/Dev/no15/target/analyzer/aarch64-apple-darwin/debug/build/libheif-sys-e5f343f13acfb2ab/out/libheif" "-B" "/Users/hreff/Dev/no15/target/analyzer/aarch64-apple-darwin/debug/build/libheif-sys-e5f343f13acfb2ab/out/libheif_build/build" "-DCMAKE_OSX_ARCHITECTURES=arm64" "-DCMAKE_INSTALL_LIBDIR=lib" "-DBUILD_SHARED_LIBS=OFF" "-DBUILD_TESTING=OFF" "-DWITH_GDK_PIXBUF=OFF" "-DWITH_EXAMPLES=OFF" "-DWITH_EXAMPLE_HEIF_THUMB=OFF" "-DWITH_EXAMPLE_HEIF_VIEW=OFF" "-DENABLE_EXPERIMENTAL_FEATURES=OFF" "-DENABLE_PLUGIN_LOADING=OFF" "-DBUILD_DOCUMENTATION=OFF" "-DWITH_REDUCED_VISIBILITY=ON" "-DWITH_LIBSHARPYUV=ON" "-DWITH_AOM_DECODER=ON" "-DWITH_AOM_DECODER_PLUGIN=OFF" "-DWITH_AOM_ENCODER=ON" "-DWITH_AOM_ENCODER_PLUGIN=OFF" "-DWITH_DAV1D=ON" "-DWITH_DAV1D_PLUGIN=OFF" "-DWITH_LIBDE265=ON" "-DWITH_LIBDE265_PLUGIN=OFF" "-DWITH_RAV1E=ON" "-DWITH_RAV1E_PLUGIN=OFF" "-DWITH_SvtEnc=ON" "-DWITH_SvtEnc_PLUGIN=OFF" "-DWITH_X264=ON" "-DWITH_X264_PLUGIN=OFF" "-DWITH_X265=ON" "-DWITH_X265_PLUGIN=OFF" "-DWITH_JPEG_DECODER=ON" "-DWITH_JPEG_DECODER_PLUGIN=OFF" "-DWITH_JPEG_ENCODER=ON" "-DWITH_JPEG_ENCODER_PLUGIN=OFF" "-DWITH_KVAZAAR=ON" "-DWITH_KVAZAAR_PLUGIN=OFF" "-DWITH_OPENJPH_ENCODER=ON" "-DWITH_OPENJPH_ENCODER_PLUGIN=OFF" "-DWITH_OpenJPEG_DECODER=ON" "-DWITH_OpenJPEG_DECODER_PLUGIN=OFF" "-DWITH_OpenJPEG_ENCODER=ON" "-DWITH_OpenJPEG_ENCODER_PLUGIN=OFF" "-DWITH_OPEN_JPH_ENCODER=ON" "-DWITH_OPEN_JPH_ENCODER_PLUGIN=OFF" "-DWITH_FFMPEG_DECODER=OFF" "-DWITH_FFMPEG_DECODER_PLUGIN=OFF" "-DWITH_OpenH264_DECODER=ON" "-DWITH_OpenH264_DECODER_PLUGIN=OFF" "-DWITH_UVG266=ON" "-DWITH_UVG266_PLUGIN=OFF" "-DWITH_VVDEC=ON" "-DWITH_VVDEC_PLUGIN=OFF" "-DWITH_VVENC=ON" "-DWITH_VVENC_PLUGIN=OFF" "-DCMAKE_INSTALL_PREFIX=/Users/hreff/Dev/no15/target/analyzer/aarch64-apple-darwin/debug/build/libheif-sys-e5f343f13acfb2ab/out/libheif_build" "-DCMAKE_C_FLAGS= -ffunction-sections -fdata-sections -fPIC --target=arm64-apple-macosx -mmacosx-version-min=26.5 -w" "-DCMAKE_C_COMPILER=/usr/bin/cc" "-DCMAKE_CXX_FLAGS= -ffunction-sections -fdata-sections -fPIC --target=arm64-apple-macosx -mmacosx-version-min=26.5 -w" "-DCMAKE_CXX_COMPILER=/usr/bin/c++" "-DCMAKE_ASM_FLAGS= -ffunction-sections -fdata-sections -fPIC --target=arm64-apple-macosx -mmacosx-version-min=26.5 -w" "-DCMAKE_ASM_COMPILER=/usr/bin/cc" "-DCMAKE_BUILD_TYPE=Debug"
+  CMake Warning at cmake/modules/LibFindMacros.cmake:267 (message):
+    WARNING: MISSING PACKAGE
+
+    We could not find development headers for LIBDE265.  Do you have the
+    necessary dev package installed? This package is NOT REQUIRED and you may
+    ignore this warning but by doing so you may miss some functionality of
+    libheif.
+
+    Relevant CMake configuration variables:
+
+      LIBDE265_INCLUDE_DIR-NOTFOUND=
+      LIBDE265_INCLUDE_DIR=<not found>
+      LIBDE265_LIBRARY-NOTFOUND=
+      LIBDE265_LIBRARY=<not found>
+
+    You may use CMake GUI, cmake -D or ccmake to modify the values.  Delete
+    CMakeCache.txt to discard all values and force full re-detection if
+    necessary.
+
+  Call Stack (most recent call first):
+    cmake/modules/FindLIBDE265.cmake:17 (libfind_process)
+    CMakeLists.txt:128 (find_package)
+
+
+  CMake Warning at cmake/modules/LibFindMacros.cmake:267 (message):
+    WARNING: MISSING PACKAGE
+
+    We could not find development headers for X265.  Do you have the necessary
+    dev package installed? This package is NOT REQUIRED and you may ignore this
+    warning but by doing so you may miss some functionality of libheif.
+
+    Relevant CMake configuration variables:
+
+      X265_INCLUDE_DIR=<not found>
+      X265_LIBRARY=<not found>
+
+    You may use CMake GUI, cmake -D or ccmake to modify the values.  Delete
+    CMakeCache.txt to discard all values and force full re-detection if
+    necessary.
+
+  Call Stack (most recent call first):
+    cmake/modules/FindX265.cmake:17 (libfind_process)
+    CMakeLists.txt:135 (find_package)
+
+
+  CMake Warning at cmake/modules/LibFindMacros.cmake:267 (message):
+    WARNING: MISSING PACKAGE
+
+    We could not find development headers for KVAZAAR.  Do you have the
+    necessary dev package installed? This package is NOT REQUIRED and you may
+    ignore this warning but by doing so you may miss some functionality of
+    libheif.
+
+    Relevant CMake configuration variables:
+
+      KVAZAAR_INCLUDE_DIR=<not found>
+      KVAZAAR_LIBRARY=<not found>
+
+    You may use CMake GUI, cmake -D or ccmake to modify the values.  Delete
+    CMakeCache.txt to discard all values and force full re-detection if
+    necessary.
+
+  Call Stack (most recent call first):
+    cmake/modules/Findkvazaar.cmake:20 (libfind_process)
+    CMakeLists.txt:142 (find_package)
+
+
+  CMake Warning at cmake/modules/LibFindMacros.cmake:267 (message):
+    WARNING: MISSING PACKAGE
+
+    We could not find development headers for UVG266.  Do you have the
+    necessary dev package installed? This package is NOT REQUIRED and you may
+    ignore this warning but by doing so you may miss some functionality of
+    libheif.
+
+    Relevant CMake configuration variables:
+
+      UVG266_INCLUDE_DIR=<not found>
+      UVG266_LIBRARY=<not found>
+
+    You may use CMake GUI, cmake -D or ccmake to modify the values.  Delete
+    CMakeCache.txt to discard all values and force full re-detection if
+    necessary.
+
+  Call Stack (most recent call first):
+    cmake/modules/FindUVG266.cmake:17 (libfind_process)
+    CMakeLists.txt:159 (find_package)
+
+
+  CMake Warning at CMakeLists.txt:173 (find_package):
+    By not providing "Findvvdec.cmake" in CMAKE_MODULE_PATH this project has
+    asked CMake to find a package configuration file provided by "vvdec", but
+    CMake did not find one.
+
+    Could not find a package configuration file provided by "vvdec" (requested
+    version 3.0.0) with any of the following names:
+
+      vvdec.cps
+      vvdecConfig.cmake
+      vvdec-config.cmake
+
+    Add the installation prefix of "vvdec" to CMAKE_PREFIX_PATH or set
+    "vvdec_DIR" to a directory containing one of the above files.  If "vvdec"
+    provides a separate development package or SDK, be sure it has been
+    installed.
+
+
+  CMake Warning at CMakeLists.txt:185 (find_package):
+    By not providing "Findvvenc.cmake" in CMAKE_MODULE_PATH this project has
+    asked CMake to find a package configuration file provided by "vvenc", but
+    CMake did not find one.
+
+    Could not find a package configuration file provided by "vvenc" (requested
+    version 1.12.0) with any of the following names:
+
+      vvenc.cps
+      vvencConfig.cmake
+      vvenc-config.cmake
+
+    Add the installation prefix of "vvenc" to CMAKE_PREFIX_PATH or set
+    "vvenc_DIR" to a directory containing one of the above files.  If "vvenc"
+    provides a separate development package or SDK, be sure it has been
+    installed.
+
+
+  CMake Warning at cmake/modules/LibFindMacros.cmake:267 (message):
+    WARNING: MISSING PACKAGE
+
+    We could not find development headers for X264.  Do you have the necessary
+    dev package installed? This package is NOT REQUIRED and you may ignore this
+    warning but by doing so you may miss some functionality of libheif.
+
+    Relevant CMake configuration variables:
+
+      X264_INCLUDE_DIR=<not found>
+      X264_LIBRARY=<not found>
+
+    You may use CMake GUI, cmake -D or ccmake to modify the values.  Delete
+    CMakeCache.txt to discard all values and force full re-detection if
+    necessary.
+
+  Call Stack (most recent call first):
+    cmake/modules/FindX264.cmake:17 (libfind_process)
+    CMakeLists.txt:195 (find_package)
+
+
+  CMake Warning at cmake/modules/LibFindMacros.cmake:267 (message):
+    WARNING: MISSING PACKAGE
+
+    We could not find development headers for OpenH264.  Do you have the
+    necessary dev package installed? This package is NOT REQUIRED and you may
+    ignore this warning but by doing so you may miss some functionality of
+    libheif.
+
+    Relevant CMake configuration variables:
+
+      OpenH264_INCLUDE_DIR=<not found>
+      OpenH264_LIBRARY=<not found>
+
+    You may use CMake GUI, cmake -D or ccmake to modify the values.  Delete
+    CMakeCache.txt to discard all values and force full re-detection if
+    necessary.
+
+  Call Stack (most recent call first):
+    cmake/modules/FindOpenH264.cmake:19 (libfind_process)
+    CMakeLists.txt:203 (find_package)
+
+
+  CMake Warning at cmake/modules/LibFindMacros.cmake:267 (message):
+    WARNING: MISSING PACKAGE
+
+    We could not find development headers for DAV1D.  Do you have the necessary
+    dev package installed? This package is NOT REQUIRED and you may ignore this
+    warning but by doing so you may miss some functionality of libheif.
+
+    Relevant CMake configuration variables:
+
+      DAV1D_INCLUDE_DIR=<not found>
+      DAV1D_LIBRARY=<not found>
+
+    You may use CMake GUI, cmake -D or ccmake to modify the values.  Delete
+    CMakeCache.txt to discard all values and force full re-detection if
+    necessary.
+
+  Call Stack (most recent call first):
+    cmake/modules/FindDAV1D.cmake:17 (libfind_process)
+    CMakeLists.txt:221 (find_package)
+
+
+  CMake Warning at cmake/modules/LibFindMacros.cmake:267 (message):
+    WARNING: MISSING PACKAGE
+
+    We could not find development headers for AOM.  Do you have the necessary
+    dev package installed? This package is NOT REQUIRED and you may ignore this
+    warning but by doing so you may miss some functionality of libheif.
+
+    Relevant CMake configuration variables:
+
+      AOM_INCLUDE_DIR=<not found>
+      AOM_LIBRARY=<not found>
+
+    You may use CMake GUI, cmake -D or ccmake to modify the values.  Delete
+    CMakeCache.txt to discard all values and force full re-detection if
+    necessary.
+
+  Call Stack (most recent call first):
+    cmake/modules/FindAOM.cmake:25 (libfind_process)
+    CMakeLists.txt:229 (find_package)
+
+
+  CMake Warning at cmake/modules/LibFindMacros.cmake:267 (message):
+    WARNING: MISSING PACKAGE
+
+    We could not find development headers for SvtEnc.  Do you have the
+    necessary dev package installed? This package is NOT REQUIRED and you may
+    ignore this warning but by doing so you may miss some functionality of
+    libheif.
+
+    Relevant CMake configuration variables:
+
+      SvtEnc_INCLUDE_DIR=<not found>
+      SvtEnc_LIBRARY=<not found>
+
+    You may use CMake GUI, cmake -D or ccmake to modify the values.  Delete
+    CMakeCache.txt to discard all values and force full re-detection if
+    necessary.
+
+  Call Stack (most recent call first):
+    cmake/modules/FindSvtEnc.cmake:17 (libfind_process)
+    CMakeLists.txt:244 (find_package)
+
+
+  CMake Warning at cmake/modules/LibFindMacros.cmake:267 (message):
+    WARNING: MISSING PACKAGE
+
+    We could not find development headers for RAV1E.  Do you have the necessary
+    dev package installed? This package is NOT REQUIRED and you may ignore this
+    warning but by doing so you may miss some functionality of libheif.
+
+    Relevant CMake configuration variables:
+
+      RAV1E_INCLUDE_DIR=<not found>
+      RAV1E_LIBRARY=<not found>
+
+    You may use CMake GUI, cmake -D or ccmake to modify the values.  Delete
+    CMakeCache.txt to discard all values and force full re-detection if
+    necessary.
+
+  Call Stack (most recent call first):
+    cmake/modules/FindRAV1E.cmake:17 (libfind_process)
+    CMakeLists.txt:251 (find_package)
+
+
+  CMake Warning at CMakeLists.txt:267 (find_package):
+    By not providing "FindOpenJPEG.cmake" in CMAKE_MODULE_PATH this project has
+    asked CMake to find a package configuration file provided by "OpenJPEG",
+    but CMake did not find one.
+
+    Could not find a package configuration file provided by "OpenJPEG"
+    (requested version 2) with any of the following names:
+
+      OpenJPEG.cps
+      openjpeg.cps
+      OpenJPEGConfig.cmake
+      openjpeg-config.cmake
+
+    Add the installation prefix of "OpenJPEG" to CMAKE_PREFIX_PATH or set
+    "OpenJPEG_DIR" to a directory containing one of the above files.  If
+    "OpenJPEG" provides a separate development package or SDK, be sure it has
+    been installed.
+
+
+  CMake Warning at CMakeLists.txt:271 (find_package):
+    By not providing "FindOpenJPEG.cmake" in CMAKE_MODULE_PATH this project has
+    asked CMake to find a package configuration file provided by "OpenJPEG",
+    but CMake did not find one.
+
+    Could not find a package configuration file provided by "OpenJPEG" with any
+    of the following names:
+
+      OpenJPEG.cps
+      openjpeg.cps
+      OpenJPEGConfig.cmake
+      openjpeg-config.cmake
+
+    Add the installation prefix of "OpenJPEG" to CMAKE_PREFIX_PATH or set
+    "OpenJPEG_DIR" to a directory containing one of the above files.  If
+    "OpenJPEG" provides a separate development package or SDK, be sure it has
+    been installed.
+
+
+  CMake Warning at cmake/modules/LibFindMacros.cmake:267 (message):
+    WARNING: MISSING PACKAGE
+
+    We could not find development headers for OPENJPH.  Do you have the
+    necessary dev package installed? This package is NOT REQUIRED and you may
+    ignore this warning but by doing so you may miss some functionality of
+    libheif.
+
+    Relevant CMake configuration variables:
+
+      OPENJPH_INCLUDE_DIR=<not found>
+      OPENJPH_LIBRARY=<not found>
+
+    You may use CMake GUI, cmake -D or ccmake to modify the values.  Delete
+    CMakeCache.txt to discard all values and force full re-detection if
+    necessary.
+
+  Call Stack (most recent call first):
+    cmake/modules/FindOPENJPH.cmake:42 (libfind_process)
+    CMakeLists.txt:292 (find_package)
+
+
+
+  === Summary of compiled codecs ===
+  libde265 HEVC decoder                 : - not found
+  FFMPEG HEVC decoder (HW acc)          : - disabled
+  WebCodecs HEVC decoder (experimental) : - disabled
+  x265 HEVC encoder                     : - not found
+  Kvazaar HEVC encoder                  : - not found
+  AOM AV1 decoder                       : - not found
+  AOM AV1 encoder                       : - not found
+  Dav1d AV1 decoder                     : - not found
+  SVT AV1 encoder                       : - not found
+  Rav1e AV1 encoder                     : - not found
+  JPEG decoder                          : - not found
+  JPEG encoder                          : - not found
+  x264 AVC encoder                      : - not found
+  OpenH264 decoder                      : - not found
+  OpenJPEG J2K decoder                  : - not found
+  OpenJPEG J2K encoder                  : - not found
+  OpenJPH HT-J2K encoder                : - not found
+  uvg266 VVC encoder                    : - disabled
+  vvenc VVC encoder                     : - not found
+  vvdec VVC decoder                     : - not found
+
+  === Supported formats ===
+  format        decoding   encoding
+  AVC             NO         NO 
+  AVIF            NO         NO 
+  HEIC            NO         NO 
+  JPEG            NO         NO 
+  JPEG2000        NO         NO 
+  JPEG2000-HT     NO         NO 
+  Uncompressed    NO         NO 
+  VVC             NO         NO 
+
+  CMake Warning at cmake/modules/LibFindMacros.cmake:267 (message):
+    WARNING: MISSING PACKAGE
+
+    We could not find development headers for LIBSHARPYUV.  Do you have the
+    necessary dev package installed? This package is NOT REQUIRED and you may
+    ignore this warning but by doing so you may miss some functionality of
+    libheif.
+
+    Relevant CMake configuration variables:
+
+      LIBSHARPYUV_INCLUDE_DIR=<not found>
+      LIBSHARPYUV_LIBRARY=<not found>
+
+    You may use CMake GUI, cmake -D or ccmake to modify the values.  Delete
+    CMakeCache.txt to discard all values and force full re-detection if
+    necessary.
+
+  Call Stack (most recent call first):
+    cmake/modules/Findlibsharpyuv.cmake:18 (libfind_process)
+    CMakeLists.txt:428 (find_package)
+
+
+  libsharpyuv: disabled
+  Not compiling 'x265' backend
+  Not compiling 'libde265' backend
+  Not compiling 'dav1d' backend
+  Not compiling 'aomdec' backend
+  Not compiling 'aomenc' backend
+  Not compiling 'svtenc' backend
+  Not compiling 'rav1e' backend
+  Not compiling 'jpegdec' backend
+  Not compiling 'jpegenc' backend
+  Not compiling 'j2kdec' backend
+  Not compiling 'j2kenc' backend
+  Not compiling 'kvazaar' backend
+  Not compiling 'ffmpegdec' backend
+  Not compiling 'jphenc' backend
+  Not compiling 'uvg266' backend
+  Not compiling 'vvdec' backend
+  Not compiling 'vvenc' backend
+  Not compiling 'x264' backend
+  Not compiling 'openh264dec' backend
+  Not compiling 'libsharpyuv'
+  running: cd "/Users/hreff/Dev/no15/target/analyzer/aarch64-apple-darwin/debug/build/libheif-sys-e5f343f13acfb2ab/out/libheif_build/build" && LC_ALL="C" "cmake" "--build" "/Users/hreff/Dev/no15/target/analyzer/aarch64-apple-darwin/debug/build/libheif-sys-e5f343f13acfb2ab/out/libheif_build/build" "--target" "install" "--config" "Debug" "--parallel" "8"
