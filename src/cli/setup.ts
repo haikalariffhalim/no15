@@ -2,7 +2,7 @@
 /**
  * no15 Bun Executable Setup Helper
  *
- * Generates the necessary files to use no15 with `bun now-build --compile`
+ * Generates the necessary files to use no15 with `bun build --compile`
  *
  * Usage: bunx setup [output-dir]
  *

@@ -1,7 +1,7 @@
 #!/usr/bin/env bun
 
 /**
- * run-build - Run and execute builds with native module support
+ * build - Run and execute builds with native module support
  *
  * This wrapper automatically handles copying the native module to the output directory.
  *

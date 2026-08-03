@@ -13,7 +13,7 @@
 		"version": "napi version",
 		"build": "napi build --platform --release",
 		"build:debug": "napi build --platform",
-		"build:ts": "tsup src/index.ts src/bin/now-build.ts --format cjs,esm --dts --clean",
+		"build:ts": "tsup src/index.ts src/bin/build.ts --format cjs,esm --dts --clean",
 		"build:all": "bun run build && bun run build:ts",
 		"test": "bun test test",
 		"test:local": "bun test ./test/parse-outfile.test.ts",
@@ -42,7 +42,7 @@
 		}
 	},
 	"bin": {
-		"build": "./dist/bin/build.js"
+		"build": "./dist/bin/build.mjs"
 	},
 	"files": [
 		"dist"
