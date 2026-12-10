@@ -1,52 +1,52 @@
 {
-  "hash": "99644bf7",
-  "configHash": "6d5197fc",
+  "hash": "1a9bc82c",
+  "configHash": "6ff8abb3",
   "lockfileHash": "e3b0c442",
-  "browserHash": "904ebe8a",
+  "browserHash": "1b7b46c8",
   "optimized": {
     "vue": {
-      "src": "../../../../node_modules/vue/dist/vue.runtime.esm-bundler.js",
+      "src": "../../../node_modules/vue/dist/vue.runtime.esm-bundler.js",
       "file": "vue.js",
-      "fileHash": "d91664b4",
+      "fileHash": "0f78a1d9",
       "needsInterop": false
     },
     "vitepress > @vue/devtools-api": {
-      "src": "../../../../node_modules/@vue/devtools-api/dist/index.js",
+      "src": "../../../node_modules/@vue/devtools-api/dist/index.js",
       "file": "vitepress___@vue_devtools-api.js",
-      "fileHash": "7ec77636",
+      "fileHash": "661ad3f5",
       "needsInterop": false
     },
     "vitepress > @vueuse/core": {
-      "src": "../../../../node_modules/@vueuse/core/index.mjs",
+      "src": "../../../node_modules/@vueuse/core/index.mjs",
       "file": "vitepress___@vueuse_core.js",
-      "fileHash": "f13a024b",
+      "fileHash": "94c7fb65",
       "needsInterop": false
     },
     "vitepress > @vueuse/integrations/useFocusTrap": {
-      "src": "../../../../node_modules/@vueuse/integrations/useFocusTrap.mjs",
+      "src": "../../../node_modules/@vueuse/integrations/useFocusTrap.mjs",
       "file": "vitepress___@vueuse_integrations_useFocusTrap.js",
-      "fileHash": "9187433a",
+      "fileHash": "efbc6d98",
       "needsInterop": false
     },
     "vitepress > mark.js/src/vanilla.js": {
-      "src": "../../../../node_modules/mark.js/src/vanilla.js",
+      "src": "../../../node_modules/mark.js/src/vanilla.js",
       "file": "vitepress___mark__js_src_vanilla__js.js",
-      "fileHash": "a0b88bfc",
+      "fileHash": "ec84620a",
       "needsInterop": false
     },
     "vitepress > minisearch": {
-      "src": "../../../../node_modules/minisearch/dist/es/index.js",
+      "src": "../../../node_modules/minisearch/dist/es/index.js",
       "file": "vitepress___minisearch.js",
-      "fileHash": "6d9d9420",
+      "fileHash": "a47e3f1b",
       "needsInterop": false
     }
   },
   "chunks": {
-    "chunk-7FGLNWPC": {
-      "file": "chunk-7FGLNWPC.js"
+    "chunk-XZWY5LKJ": {
+      "file": "chunk-XZWY5LKJ.js"
     },
-    "chunk-M2MJ6DEL": {
-      "file": "chunk-M2MJ6DEL.js"
+    "chunk-LAHC5OPI": {
+      "file": "chunk-LAHC5OPI.js"
     }
   }
 }
