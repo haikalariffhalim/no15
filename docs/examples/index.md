@@ -4,11 +4,11 @@ Practical examples showing how to use no15 in real applications.
 
 ## Runnable Examples
 
-The repository includes complete, runnable examples in the [`examples/`](https://github.com/nexus-aissam/no15/tree/main/examples) folder:
+The repository includes complete, runnable examples in the [`examples/`](https://github.com/haikalariffhalim/no15/tree/main/examples) folder:
 
 ```bash
 # Clone and run examples
-git clone https://github.com/nexus-aissam/no15
+git clone git@github.com:haikalariffhalim/no15.git
 cd no15/examples
 
 # Install dependencies

@@ -73,7 +73,7 @@ const out = await composite(photo, {
 
 ## Full runnable example
 
-See [`examples/composite.ts`](https://github.com/nexus-aissam/no15/blob/main/examples/composite.ts) in the repo:
+See [`examples/composite.ts`](https://github.com/haikalariffhalim/no15/blob/main/examples/composite.ts) in the repo:
 
 ```bash
 bun run examples/composite.ts

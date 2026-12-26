@@ -65,7 +65,7 @@ If you need to build from source (requires Rust 1.70+):
 
 ```bash
 # Clone the repository
-git clone https://github.com/nexus-aissam/no15.git
+git clone git@github.com:haikalariffhalim/no15.git
 cd no15
 
 # Install dependencies

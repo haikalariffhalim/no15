@@ -252,7 +252,7 @@ rust/src/
 
 ## Contributing
 
-See the [GitHub repository](https://github.com/nexus-aissam/no15) for:
+See the [GitHub repository](https://github.com/haikalariffhalim/no15) for:
 - Build instructions
 - Development setup
 - Pull request guidelines

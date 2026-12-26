@@ -240,7 +240,7 @@ console.log(`Transform took ${duration.toFixed(2)}ms`);
 
 ```bash
 # Clone the repo and run benchmarks
-git clone https://github.com/nexus-aissam/no15
+git clone git@github.com:haikalariffhalim/no15.git
 cd no15
 bun run benchmarks/final_comparison.ts
 ```
