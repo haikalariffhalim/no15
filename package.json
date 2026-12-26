@@ -1,6 +1,7 @@
 {
 	"name": "no15",
 	"author": "Haikal Ariff <haikalariffhalim@gmail.com>",
+	"version": "0.1.0",
 	"description": "High-performance image processing with Bun and Rust - resize, convert, compress with HEIC, WebP, AVIF, PNG, JPEG support",
 	"repository": {
 		"type": "git",
@@ -23,7 +24,6 @@
 	},
 	"main": "./dist/index.js",
 	"module": "./dist/index.mjs",
-	"private": true,
 	"types": "./dist/index.d.ts",
 	"packageManager": "bun@1.3.11",
 	"engines": {
@@ -45,7 +45,8 @@
 		"build": "./dist/bin/build.mjs"
 	},
 	"files": [
-		"dist"
+		"dist",
+		"no15-rs.darwin-arm64.node"
 	],
 	"napi": {
 		"binaryName": "no15-rs",
