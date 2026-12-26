@@ -1,7 +1,7 @@
 import { defineConfig } from "vitepress";
 
 export default defineConfig({
-	base: "/no15/",
+	base: process.env.VERCEL ? "/" : "/no15/",
 	cleanUrls: true,
 	description: "High-performa",
 
