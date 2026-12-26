@@ -1,5 +1,5 @@
 {
-	"name": "no15",
+	"name": "@haikalariffhalim/no15",
 	"author": "Haikal Ariff <haikalariffhalim@gmail.com>",
 	"version": "0.1.0",
 	"description": "High-performance image processing with Bun and Rust - resize, convert, compress with HEIC, WebP, AVIF, PNG, JPEG support",
@@ -48,6 +48,9 @@
 		"dist",
 		"no15-rs.darwin-arm64.node"
 	],
+	"publishConfig": {
+		"access": "public"
+	},
 	"napi": {
 		"binaryName": "no15-rs",
 		"packageName": "no15",
