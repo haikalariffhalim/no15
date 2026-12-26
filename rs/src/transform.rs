@@ -99,7 +99,7 @@ pub fn transform_image(input: &[u8], options: &TransformOptions) -> Result<Buffe
   }
 
   // Encode output
-  let output = if let Some(ref output_opts) = options.output {
+  let mut output = if let Some(ref output_opts) = options.output {
     encode::encode_to_format(
       &img,
       &output_opts.format,
@@ -111,6 +111,33 @@ pub fn transform_image(input: &[u8], options: &TransformOptions) -> Result<Buffe
     // Default to PNG
     encode::encode_png(&img, None)?
   };
+
+  // Write EXIF metadata when requested (JPEG and WebP output only)
+  if let Some(ref exif) = options.exif {
+    let exif_opts = crate::metadata_write::ExifWriteOptions {
+      image_description: exif.image_description.clone(),
+      artist: exif.artist.clone(),
+      copyright: exif.copyright.clone(),
+      software: exif.software.clone(),
+      date_time: exif.date_time.clone(),
+      date_time_original: exif.date_time_original.clone(),
+      user_comment: exif.user_comment.clone(),
+      make: exif.make.clone(),
+      model: exif.model.clone(),
+      orientation: exif.orientation,
+    };
+    if !exif_opts.is_empty() {
+      match options.output.as_ref().map(|o| &o.format) {
+        Some(crate::ImageFormat::Jpeg) => {
+          output = crate::metadata_write::write_jpeg_exif(&output, &exif_opts)?;
+        }
+        Some(crate::ImageFormat::WebP) => {
+          output = crate::metadata_write::write_webp_exif(&output, &exif_opts)?;
+        }
+        _ => {}
+      }
+    }
+  }
 
   Ok(Buffer::from(output))
 }

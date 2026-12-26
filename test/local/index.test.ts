@@ -371,6 +371,7 @@ describe("no15", () => {
 	describe("transform", () => {
 		it("should resize and convert format (async)", async () => {
 			const result = await transform(testImage, {
+				output: { format: "webp" },
 				resize: { width: 300 },
 			});
 
@@ -381,6 +382,7 @@ describe("no15", () => {
 
 		it("should resize and convert format (sync)", () => {
 			const result = transformSync(testImage, {
+				output: { format: "jpeg" },
 				resize: { width: 300 },
 			});
 
@@ -412,6 +414,7 @@ describe("no15", () => {
 			// Crop to 1:1 aspect ratio first, then resize
 			const result = await transform(testImage, {
 				crop: { aspectRatio: "1:1" },
+				output: { format: "webp" },
 				resize: { width: 200 },
 			});
 
@@ -513,6 +516,7 @@ describe("no15", () => {
 		it("should use HWC layout for TensorFlow", async () => {
 			const tensor = await toTensor(testImage, {
 				height: 224,
+				layout: "Hwc",
 
 				width: 224,
 			});
@@ -522,6 +526,7 @@ describe("no15", () => {
 
 		it("should support Uint8 dtype", async () => {
 			const tensor = await toTensor(testImage, {
+				dtype: "Uint8",
 				height: 100,
 				width: 100,
 			});
@@ -533,10 +538,11 @@ describe("no15", () => {
 		it("should convert to Float32Array", async () => {
 			const tensor = await toTensor(testImage, {
 				height: 64,
+				normalization: "ZeroOne",
 				width: 64,
 			});
 
-			const float32 = tensor.data.length.toString();
+			const float32 = tensor.toFloat32Array();
 			expect(float32).toBeInstanceOf(Float32Array);
 			expect(float32.length).toBe(3 * 64 * 64);
 			// ZeroOne normalization: values should be between 0 and 1
@@ -546,11 +552,12 @@ describe("no15", () => {
 
 		it("should convert to Uint8Array", async () => {
 			const tensor = await toTensor(testImage, {
+				dtype: "Uint8",
 				height: 64,
 				width: 64,
 			});
 
-			const uint8 = tensor.data.length.toString();
+			const uint8 = tensor.toUint8Array();
 			expect(uint8).toBeInstanceOf(Uint8Array);
 			expect(uint8.length).toBe(3 * 64 * 64);
 		});
@@ -558,11 +565,11 @@ describe("no15", () => {
 		it("should apply CLIP normalization", async () => {
 			const tensor = await toTensor(testImage, {
 				height: 224,
-
+				normalization: "Clip",
 				width: 224,
 			});
 
-			const float32 = tensor.data.length.toString();
+			const float32 = tensor.toFloat32Array();
 			// CLIP normalized values can be negative (after subtracting mean)
 			expect(float32.length).toBe(3 * 224 * 224);
 		});
@@ -602,6 +609,7 @@ describe("no15", () => {
 
 		it("should transform WebP with resize and output WebP", async () => {
 			const result = await transform(webpImage, {
+				output: { format: "webp" },
 				resize: { width: 200 },
 			});
 
@@ -614,11 +622,13 @@ describe("no15", () => {
 		it("should handle large downscale with shrink-on-load", async () => {
 			// Create a larger WebP image for testing aggressive downscale
 			const largeWebp = await transform(testImage, {
+				output: { format: "webp" },
 				resize: { height: 1200, width: 1600 },
 			});
 
 			// Downscale to small thumbnail (8x reduction)
 			const thumbnail = await transform(largeWebp, {
+				output: { format: "webp" },
 				resize: { width: 200 },
 			});
 

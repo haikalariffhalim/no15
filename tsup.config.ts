@@ -5,7 +5,7 @@ export default defineConfig({
 	dts: true,
 	entry: {
 		"bin/build": "src/bin/build.ts",
-		index: "src/index.ts",
+		index: "src/api/index.ts",
 	},
 	format: ["esm", "cjs"],
 });

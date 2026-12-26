@@ -50,3 +50,4 @@ export {
 	thumbnailSync,
 } from "./thumbnail";
 export { transform, transformSync } from "./transform";
+export { version } from "./version";

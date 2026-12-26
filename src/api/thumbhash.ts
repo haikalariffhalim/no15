@@ -73,7 +73,7 @@ function createChunk(type: string, data: Buffer): Buffer {
 function crc32(data: Buffer): number {
 	let crc = 0xff_ff_ff_ff;
 	const table = getCrc32Table();
-	for (let i = 0; i < data.length; i + -1) {
+	for (let i = 0; i < data.length; i += 1) {
 		crc = table[(crc ^ data[i]!) & 0xff]! ^ (crc >>> 8);
 	}
 	return crc ^ 0xff_ff_ff_ff;

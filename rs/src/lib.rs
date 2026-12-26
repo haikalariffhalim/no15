@@ -162,6 +162,14 @@ pub fn thumbhash_sync(input: Buffer) -> Result<ThumbHashResult> {
     // OPTIMIZATION: Use shrink-on-load to decode at target size
     // This is 3x faster than decode-then-resize for large images
     let img = decode::decode_image_with_target(&input, Some(thumb_w), Some(thumb_h))?;
+    // Formats without shrink-on-load decode at full size, so enforce the
+    // 100x100 limit required by the ThumbHash algorithm.
+    let (decoded_w, decoded_h) = image::GenericImageView::dimensions(&img);
+    let img = if decoded_w > 100 || decoded_h > 100 {
+        img.resize(thumb_w, thumb_h, image::imageops::FilterType::Triangle)
+    } else {
+        img
+    };
     let (actual_w, actual_h) = image::GenericImageView::dimensions(&img);
 
     let rgba = img.to_rgba8();
@@ -404,6 +412,14 @@ pub async fn thumbhash(input: Buffer, timeout_ms: Option<u32>) -> Result<ThumbHa
         };
 
         let img = decode::decode_image_with_target(&input, Some(thumb_w), Some(thumb_h))?;
+        // Formats without shrink-on-load decode at full size, so enforce the
+        // 100x100 limit required by the ThumbHash algorithm.
+        let (decoded_w, decoded_h) = image::GenericImageView::dimensions(&img);
+        let img = if decoded_w > 100 || decoded_h > 100 {
+            img.resize(thumb_w, thumb_h, image::imageops::FilterType::Triangle)
+        } else {
+            img
+        };
         let (actual_w, actual_h) = image::GenericImageView::dimensions(&img);
 
         let rgba = img.to_rgba8();

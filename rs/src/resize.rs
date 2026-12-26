@@ -52,22 +52,28 @@ fn calculate_dimensions(
     (Some(w), Some(h)) => {
       match fit_mode {
         FitMode::Fill => Ok((w, h)),
-        FitMode::Cover | FitMode::Contain => {
+        FitMode::Cover => {
           let src_ratio = src_width as f64 / src_height as f64;
           let target_ratio = w as f64 / h as f64;
 
-          let (new_w, new_h) = if matches!(fit_mode, FitMode::Cover) {
-            if src_ratio > target_ratio {
-              (w, (w as f64 / src_ratio).round() as u32)
-            } else {
-              ((h as f64 * src_ratio).round() as u32, h)
-            }
+          // Cover: scale so both dimensions reach the target, then crop.
+          let (new_w, new_h) = if src_ratio > target_ratio {
+            ((h as f64 * src_ratio).round() as u32, h)
           } else {
-            if src_ratio > target_ratio {
-              (w, (w as f64 / src_ratio).round() as u32)
-            } else {
-              ((h as f64 * src_ratio).round() as u32, h)
-            }
+            (w, (w as f64 / src_ratio).round() as u32)
+          };
+
+          Ok((new_w.max(w).max(1), new_h.max(h).max(1)))
+        }
+        FitMode::Contain => {
+          let src_ratio = src_width as f64 / src_height as f64;
+          let target_ratio = w as f64 / h as f64;
+
+          // Contain: scale so the image fits inside the target.
+          let (new_w, new_h) = if src_ratio > target_ratio {
+            (w, (w as f64 / src_ratio).round() as u32)
+          } else {
+            ((h as f64 * src_ratio).round() as u32, h)
           };
 
           Ok((new_w.max(1), new_h.max(1)))
@@ -116,6 +122,7 @@ fn calculate_dimensions(
 /// For large downscales, uses multi-step resize for better performance
 pub fn resize_image(img: DynamicImage, options: &ResizeOptions) -> Result<DynamicImage, ImageError> {
   let (src_width, src_height) = img.dimensions();
+  let fit_mode = options.fit.clone().unwrap_or(FitMode::Cover);
 
   let (dst_width, dst_height) = calculate_dimensions(
     src_width,
@@ -128,32 +135,46 @@ pub fn resize_image(img: DynamicImage, options: &ResizeOptions) -> Result<Dynami
   // OPTIMIZATION: Skip resize if image already at target dimensions
   // This happens when shrink-on-load (JPEG/WebP/HEIC) already decoded to target size
   // No clone needed since we own the image!
-  if src_width == dst_width && src_height == dst_height {
-    return Ok(img);
-  }
-
-  // Calculate scale factor for adaptive algorithm selection
-  let scale_factor = (dst_width as f64 / src_width as f64)
-    .min(dst_height as f64 / src_height as f64);
-
-  // Check if image has alpha channel
-  let has_alpha = img.color().has_alpha();
-
-  // For significant downscales (< 75%), use multi-step resize
-  // This mimics libvips/sharp behavior and is much faster than single-step
-  // Sharp uses shrink-on-load for JPEG, we compensate with faster multi-step
-  if scale_factor < 0.75 && options.filter.is_none() {
-    return resize_multi_step(img, src_width, src_height, dst_width, dst_height, has_alpha);
-  }
-
-  let algorithm = get_resize_algorithm(&options.filter, scale_factor);
-  let resize_options = FrResizeOptions::new().resize_alg(algorithm);
-
-  if has_alpha {
-    resize_rgba(&img, src_width, src_height, dst_width, dst_height, &resize_options)
+  let resized = if src_width == dst_width && src_height == dst_height {
+    img
   } else {
-    resize_rgb(&img, src_width, src_height, dst_width, dst_height, &resize_options)
+    // Calculate scale factor for adaptive algorithm selection
+    let scale_factor = (dst_width as f64 / src_width as f64)
+      .min(dst_height as f64 / src_height as f64);
+
+    // Check if image has alpha channel
+    let has_alpha = img.color().has_alpha();
+
+    // For significant downscales (< 75%), use multi-step resize
+    // This mimics libvips/sharp behavior and is much faster than single-step
+    // Sharp uses shrink-on-load for JPEG, we compensate with faster multi-step
+    if scale_factor < 0.75 && options.filter.is_none() {
+      resize_multi_step(img, src_width, src_height, dst_width, dst_height, has_alpha)?
+    } else {
+      let algorithm = get_resize_algorithm(&options.filter, scale_factor);
+      let resize_options = FrResizeOptions::new().resize_alg(algorithm);
+
+      if has_alpha {
+        resize_rgba(&img, src_width, src_height, dst_width, dst_height, &resize_options)?
+      } else {
+        resize_rgb(&img, src_width, src_height, dst_width, dst_height, &resize_options)?
+      }
+    }
+  };
+
+  // Cover with both dimensions: crop the overflow to the exact target size.
+  if matches!(fit_mode, FitMode::Cover) {
+    if let (Some(w), Some(h)) = (options.width, options.height) {
+      let (resized_w, resized_h) = resized.dimensions();
+      if resized_w > w || resized_h > h {
+        let x = resized_w.saturating_sub(w) / 2;
+        let y = resized_h.saturating_sub(h) / 2;
+        return Ok(resized.crop_imm(x, y, w, h));
+      }
+    }
   }
+
+  Ok(resized)
 }
 
 /// Multi-step resize for large scale reductions (takes ownership to avoid clone)

@@ -116,7 +116,7 @@ describe("composite", () => {
 		for (const blend of modes) {
 			it(`supports the "${blend}" blend mode`, async () => {
 				const out = await composite(base, {
-					layers: [{ input: logo }],
+					layers: [{ blend, input: logo }],
 				});
 				expect(out.length).toBeGreaterThan(0);
 				const meta = await metadata(out);
@@ -192,6 +192,7 @@ describe("composite", () => {
 		it("can output JPEG", async () => {
 			const out = await composite(base, {
 				layers: [{ input: logo }],
+				output: { format: "jpeg" },
 			});
 
 			const meta = await metadata(out);
@@ -202,6 +203,7 @@ describe("composite", () => {
 		it("can output WebP", async () => {
 			const out = await composite(base, {
 				layers: [{ input: logo }],
+				output: { format: "webp" },
 			});
 
 			const meta = await metadata(out);
