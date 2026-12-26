@@ -5,9 +5,6 @@ hero:
   name: no15
   text: A High-Performance Image Processing Toolkit
   tagline: Native Rust library with Bun.
-  image:
-    src: /logo.png
-    alt: no15
   actions:
   - theme: brand
     text: Get Started
@@ -55,12 +52,6 @@ features:
 ---
 
 <div class="vp-doc" style="padding: 0 24px;">
-
-<p align="center">
-
-![hallm-no15 tools showcase: resize, crop, watermark, blur and color palette](/cover.png){.showcase}
-
-</p>
 
 ## Why use no15? ..nothing much actually. yet another image processing that i want to use myself
 
