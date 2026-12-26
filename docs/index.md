@@ -56,6 +56,12 @@ features:
 
 <div class="vp-doc" style="padding: 0 24px;">
 
+<p align="center">
+
+![hallm-no15 tools showcase: resize, crop, watermark, blur and color palette](/cover.png){.showcase}
+
+</p>
+
 ## Why use no15? ..nothing much actually. yet another image processing that i want to use myself
 
 Built from the ground up for **maximum performance**, no15 uses native Rust with carefully optimized codepaths for each operation.

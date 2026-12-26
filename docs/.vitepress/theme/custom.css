@@ -205,6 +205,18 @@ tr:hover td {
 	font-weight: 600 !important;
 }
 
+/* Homepage showcase image */
+.vp-doc img.showcase {
+	width: 100%;
+	height: auto;
+	border-radius: 12px;
+	box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
+}
+
+.dark .vp-doc img.showcase {
+	box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+}
+
 /* Homepage custom sections */
 .vp-doc h2 {
 	border-top: none !important;
