@@ -173,10 +173,12 @@ main().catch(console.error);
 
 ## Running the Example
 
+Save the code above as `cropping.ts` in the `examples` folder. Then run:
+
 ```bash
 cd examples
-bun install
-bun run crop
+bun add hallm-no15
+bun run cropping.ts
 ```
 
 ## Output

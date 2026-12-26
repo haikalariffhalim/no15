@@ -11,14 +11,15 @@ The repository includes complete, runnable examples in the [`examples/`](https:/
 git clone git@github.com:haikalariffhalim/no15.git
 cd no15/examples
 
-# Install dependencies
-bun install
+# Install the package
+bun add hallm-no15
 
 # Run examples
-bun run basic    # Basic usage demo
-bun run heic     # HEIC conversion
-bun run api      # HTTP API server
-bun run batch    # Batch processing
+bun run basic       # Basic usage demo
+bun run heic        # HEIC conversion
+bun run api         # HTTP API server
+bun run batch       # Batch processing
+bun run composite   # Composite & watermark
 ```
 
 ## Example Files
@@ -26,13 +27,12 @@ bun run batch    # Batch processing
 | File | Description |
 |------|-------------|
 | [basic-usage.ts](/examples/basic-usage) | Core functionality demo |
-| [cropping.ts](/examples/cropping) | Cropping modes and social media presets |
 | [heic-conversion.ts](/examples/heic-conversion) | HEIC/HEIF conversion |
 | [api-endpoint.ts](/examples/api-endpoint) | HTTP image processing server |
 | [batch-processing.ts](/examples/batch-processing) | Parallel batch processing |
-| [exif-metadata.ts](/examples/exif-metadata) | EXIF metadata writing for AI images |
-| [thumbhash.ts](/examples/thumbhash) | ThumbHash placeholder generation |
-| [tensor.ts](/examples/tensor) | ML tensor conversion for PyTorch/TensorFlow |
+| [composite.ts](/examples/composite) | Composite, overlay and watermark |
+
+More guides: [cropping](/examples/cropping), [EXIF metadata](/examples/exif-metadata), [thumbhash](/examples/thumbhash), [tensor](/examples/tensor).
 
 ## Quick Examples
 

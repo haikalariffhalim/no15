@@ -134,7 +134,7 @@ main().catch(console.error);
 
 ```bash
 cd examples
-bun install
+bun add hallm-no15
 
 # With your own HEIC file
 bun run heic ~/Pictures/IMG_1234.HEIC

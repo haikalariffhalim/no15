@@ -5,8 +5,12 @@ Standalone examples using the `hallm-no15` npm package.
 ## Setup
 
 ```bash
-cd test/examples
-bun install
+# Clone and enter the examples folder
+git clone git@github.com:haikalariffhalim/no15.git
+cd no15/examples
+
+# Install the package
+bun add hallm-no15
 ```
 
 ## Examples
@@ -43,6 +47,13 @@ Process multiple images in parallel.
 mkdir input
 # Add images to input folder
 bun run batch ./input ./output
+```
+
+### Composite & Watermark
+Overlay images with blend modes and watermarks.
+
+```bash
+bun run composite
 ```
 
 ## API Quick Reference

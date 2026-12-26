@@ -76,7 +76,9 @@ const out = await composite(photo, {
 See [`examples/composite.ts`](https://github.com/haikalariffhalim/no15/blob/main/examples/composite.ts) in the repo:
 
 ```bash
-bun run examples/composite.ts
+cd examples
+bun add hallm-no15
+bun run composite
 # → output/composite-watermark.jpg, composite-tiled.jpg, composite-multiply.jpg, composite-stacked.png
 ```
 

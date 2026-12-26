@@ -6,9 +6,10 @@
 		"basic": "bun run basic-usage.ts",
 		"heic": "bun run heic-conversion.ts",
 		"api": "bun run api-endpoint.ts",
-		"batch": "bun run batch-processing.ts"
+		"batch": "bun run batch-processing.ts",
+		"composite": "bun run composite.ts"
 	},
 	"dependencies": {
-		"no15": "latest"
+		"hallm-no15": "latest"
 	}
 }

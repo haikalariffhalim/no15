@@ -209,7 +209,7 @@ batchProcess(inputDir, outputDir, options);
 
 ```bash
 cd examples
-bun install
+bun add hallm-no15
 
 # Basic usage
 bun run batch ./photos ./output

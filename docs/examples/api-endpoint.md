@@ -195,7 +195,7 @@ console.log('  curl -X POST -F "file=@image.jpg" http://localhost:3000/resize?wi
 
 ```bash
 cd examples
-bun install
+bun add hallm-no15
 bun run api
 ```
 
