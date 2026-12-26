@@ -1,5 +1,27 @@
 # Changelog
 
+## [0.1.2] - 2026-12-27
+
+### Changed
+
+- Bumped package and Rust crate version to `0.1.2`
+- Native binary now reports `0.1.2`, matching the package version
+- Updated CLI setup message to use `hallm-no15`
+- Updated docs install commands, npm link, and examples to use `hallm-no15`
+- Fixed GitHub repository URLs in docs and changed clone commands to SSH
+- Fixed Vercel docs config and made the docs base path root on Vercel
+
+## [0.1.1] - 2026-12-26
+
+### Changed
+
+- Renamed npm package from `no15` to `hallm-no15`
+
+### Fixed
+
+- Fixed Node.js CommonJS native binding loading with `__dirname` fallback
+- Updated README npm links for `hallm-no15`
+
 ## [0.1.5 ] - 2026-08-03
 
 ### details
