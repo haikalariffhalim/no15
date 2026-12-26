@@ -111,7 +111,7 @@ no15 is the **only** high-performance image library with native HEIC support:
 ## Quick Start
 
 ```bash
-bun add no15
+bun add hallm-no15
 ```
 
 ```typescript
@@ -182,7 +182,7 @@ Prebuilt binaries are available for all major platforms:
 ## Links
 
 <div style="display: flex; gap: 16px; margin-top: 16px;">
-  <a href="https://www.npmjs.com/package/no15" target="_blank" style="display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; background: #cb3837; color: white; border-radius: 6px; text-decoration: none; font-weight: 500;">
+  <a href="https://www.npmjs.com/package/hallm-no15" target="_blank" style="display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; background: #cb3837; color: white; border-radius: 6px; text-decoration: none; font-weight: 500;">
     <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M0 0v16h16V0H0zm13 13H8v-2H5v2H3V3h10v10z"/><path d="M5 5h3v6H5V5z"/></svg>
     npm
   </a>

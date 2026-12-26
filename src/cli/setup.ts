@@ -81,7 +81,7 @@ if (!sourceBinary) {
 		console.error(p);
 	}
 
-	console.error("\nMake sure no15 is installed: bun add no15");
+	console.error("\nMake sure hallm-no15 is installed: bun add hallm-no15");
 	process.exit(1);
 }
 

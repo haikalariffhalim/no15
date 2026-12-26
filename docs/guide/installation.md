@@ -5,19 +5,19 @@
 ::: code-group
 
 ```bash [bun]
-bun add no15
+bun add hallm-no15
 ```
 
 ```bash [npm]
-npm install no15
+npm install hallm-no15
 ```
 
 ```bash [yarn]
-yarn add no15
+yarn add hallm-no15
 ```
 
 ```bash [pnpm]
-pnpm add no15
+pnpm add hallm-no15
 ```
 
 :::
