@@ -89,7 +89,7 @@ export default defineConfig({
 					{
 						items: [
 							{
-								link: "https://www.npmjs.com/package/no15",
+								link: "https://www.npmjs.com/package/hallm-no15",
 								text: "npm",
 							},
 							{
@@ -262,7 +262,7 @@ export default defineConfig({
 				icon: "github",
 				link: "https://github.com/haikalariffhalim/no15.git",
 			},
-			{ icon: "npm", link: "https://www.npmjs.com/package/no15" },
+			{ icon: "npm", link: "https://www.npmjs.com/package/hallm-no15" },
 		],
 	},
 	title: "no15",

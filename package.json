@@ -1,5 +1,5 @@
 {
-	"name": "@haikalariffhalim/no15",
+	"name": "hallm-no15",
 	"author": "Haikal Ariff <haikalariffhalim@gmail.com>",
 	"version": "0.1.0",
 	"description": "High-performance image processing with Bun and Rust - resize, convert, compress with HEIC, WebP, AVIF, PNG, JPEG support",

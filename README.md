@@ -48,16 +48,16 @@
 ## Installation
 
 ```bash
-bun add @haikalariffhalim/no15       # Bun
-npm install @haikalariffhalim/no15   # npm
-yarn add @haikalariffhalim/no15      # Yarn
-pnpm add @haikalariffhalim/no15      # pnpm
+bun add hallm-no15       # Bun
+npm install hallm-no15   # npm
+yarn add hallm-no15      # Yarn
+pnpm add hallm-no15      # pnpm
 ```
 
 ## Quick Start
 
 ```typescript
-import { resize, metadata, smartCrop, composite, transform, thumbhash, toTensor } from '@haikalariffhalim/no15';
+import { resize, metadata, smartCrop, composite, transform, thumbhash, toTensor } from 'hallm-no15';
 
 const buf = Buffer.from(await Bun.file('photo.jpg').arrayBuffer());
 const logo = Buffer.from(await Bun.file('logo.png').arrayBuffer());
