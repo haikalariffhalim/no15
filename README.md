@@ -128,7 +128,7 @@ bun install && bun run build && bun run build:ts && bun test
 
 <p align="center">
   <a href="https://haikalariffhalim.github.io/no15/"><img src="https://img.shields.io/badge/Documentation-f97316?style=for-the-badge&logo=readthedocs&logoColor=white" alt="Documentation" /></a>
-  <a href="https://www.npmjs.com/package/no15"><img src="https://img.shields.io/badge/npm-cb3837?style=for-the-badge&logo=npm&logoColor=white" alt="npm" /></a>
+  <a href="https://www.npmjs.com/package/hallm-no15"><img src="https://img.shields.io/badge/npm-cb3837?style=for-the-badge&logo=npm&logoColor=white" alt="npm" /></a>
   <a href="https://github.com/haikalariffhalim/no15"><img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" /></a>
   <a href="https://github.com/haikalariffhalim/no15/issues"><img src="https://img.shields.io/badge/Issues-6366f1?style=for-the-badge&logo=github&logoColor=white" alt="Issues" /></a>
 </p>
