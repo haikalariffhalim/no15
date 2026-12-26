@@ -7,7 +7,7 @@ Fast thumbnail generation with shrink-on-load optimization.
 ### Simple Thumbnail
 
 ```typescript
-import { thumbnailBuffer } from 'no15';
+import { thumbnailBuffer } from 'hallm-no15';
 
 const buffer = Buffer.from(await Bun.file('photo.jpg').arrayBuffer());
 
@@ -19,7 +19,7 @@ await Bun.write('thumb.jpg', thumb);
 ### With Metadata
 
 ```typescript
-import { thumbnail } from 'no15';
+import { thumbnail } from 'hallm-no15';
 
 const buffer = Buffer.from(await Bun.file('photo.jpg').arrayBuffer());
 
@@ -120,7 +120,7 @@ const thumb = await thumbnailBuffer(buffer, {
 ### Generate Size Variants
 
 ```typescript
-import { thumbnail } from 'no15';
+import { thumbnail } from 'hallm-no15';
 
 async function generateSizes(buffer: Buffer) {
   const sizes = [
@@ -160,7 +160,7 @@ for (const { name, data, width, height } of sizes) {
 ### Process Multiple Images
 
 ```typescript
-import { thumbnailBuffer } from 'no15';
+import { thumbnailBuffer } from 'hallm-no15';
 
 async function processBatch(files: string[]) {
   const results = await Promise.all(
@@ -190,7 +190,7 @@ for (const { file, thumb } of thumbs) {
 ### With Concurrency Control
 
 ```typescript
-import { thumbnailBuffer } from 'no15';
+import { thumbnailBuffer } from 'hallm-no15';
 
 async function processWithLimit(files: string[], concurrency = 10) {
   const results: Buffer[] = [];
@@ -217,7 +217,7 @@ async function processWithLimit(files: string[], concurrency = 10) {
 ### Image Resize Service
 
 ```typescript
-import { thumbnailBuffer } from 'no15';
+import { thumbnailBuffer } from 'hallm-no15';
 
 Bun.serve({
   port: 3000s
@@ -274,7 +274,7 @@ Bun.serve({
 ### Benchmark Script
 
 ```typescript
-import { thumbnail } from 'no15';
+import { thumbnail } from 'hallm-no15';
 
 const buffer = Buffer.from(await Bun.file('large-photo.jpg').arrayBuffer());
 
@@ -319,7 +319,7 @@ const thumb = await thumbnail(buffer, { width: 200 });
 ### Sync
 
 ```typescript
-import { thumbnailSync } from 'no15';
+import { thumbnailSync } from 'hallm-no15';
 
 // Blocking, use for scripts or when needed
 const result = thumbnailSync(buffer, { width: 200 });
@@ -330,7 +330,7 @@ const result = thumbnailSync(buffer, { width: 200 });
 ## Error Handling
 
 ```typescript
-import { thumbnailBuffer } from 'no15';
+import { thumbnailBuffer } from 'hallm-no15';
 
 async function safeThumbnail(buffer: Buffer, width: number) {
   try {

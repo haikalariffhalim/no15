@@ -213,7 +213,7 @@ import type {
   OutputOptions,
   BlurhashResult,
   ExifOptions
-} from 'no15';
+} from 'hallm-no15';
 
 // Function signatures
 declare function metadata(input: Buffer): Promise<ImageMetadata>;
@@ -261,7 +261,7 @@ import {
   transform,
   type TransformOptions,
   type ImageMetadata
-} from 'no15';
+} from 'hallm-no15';
 
 const options: TransformOptions = {
   resize: { width: 800, fit: 'cover' },

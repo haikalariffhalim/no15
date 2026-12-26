@@ -19,7 +19,7 @@ import {
   transform,
   blurhash,
   version
-} from 'no15';
+} from 'hallm-no15';
 
 async function main() {
   console.log(`no15 v${version()}\n`);

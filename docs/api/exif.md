@@ -58,7 +58,7 @@ Returns a `Buffer` containing the image with embedded EXIF metadata.
 ### Example: Basic Usage
 
 ```typescript
-import { writeExif, toJpeg } from 'no15';
+import { writeExif, toJpeg } from 'hallm-no15';
 
 const imageBuffer = Buffer.from(await Bun.file('photo.jpg').arrayBuffer());
 
@@ -75,7 +75,7 @@ await Bun.write('photo-with-exif.jpg', withExif);
 ### Example: AI-Generated Image Metadata
 
 ```typescript
-import { writeExif, toWebp } from 'no15';
+import { writeExif, toWebp } from 'hallm-no15';
 
 // Convert to WebP first
 const webpBuffer = await toWebp(imageBuffer, { quality: 90 });
@@ -102,7 +102,7 @@ await Bun.write('ai-generated.webp', withMetadata);
 ### Example: Sync Version
 
 ```typescript
-import { writeExifSync } from 'no15';
+import { writeExifSync } from 'hallm-no15';
 
 const withExif = writeExifSync(imageBuffer, {
   imageDescription: 'Product photo',
@@ -136,7 +136,7 @@ Returns a `Buffer` containing the image without EXIF metadata.
 ### Example: Strip EXIF for Privacy
 
 ```typescript
-import { stripExif } from 'no15';
+import { stripExif } from 'hallm-no15';
 
 // Remove location and camera data before sharing
 const imageBuffer = Buffer.from(await Bun.file('photo.jpg').arrayBuffer());
@@ -148,7 +148,7 @@ await Bun.write('photo-clean.jpg', stripped);
 ### Example: Sync Version
 
 ```typescript
-import { stripExifSync } from 'no15';
+import { stripExifSync } from 'hallm-no15';
 
 const stripped = stripExifSync(imageBuffer);
 ```
@@ -160,7 +160,7 @@ const stripped = stripExifSync(imageBuffer);
 You can also add EXIF metadata during image transformation:
 
 ```typescript
-import { transform } from 'no15';
+import { transform } from 'hallm-no15';
 
 const result = await transform(imageBuffer, {
   resize: { width: 1920, height: 1080 },
@@ -246,7 +246,7 @@ const safeToShare = await stripExif(userUpload);
 ### 4. Batch Processing
 
 ```typescript
-import { writeExif } from 'no15';
+import { writeExif } from 'hallm-no15';
 
 const files = ['img1.jpg', 'img2.jpg', 'img3.jpg'];
 

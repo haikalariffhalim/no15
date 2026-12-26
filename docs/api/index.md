@@ -60,7 +60,7 @@ import {
   imageHash,
   imageHashDistance,
   version
-} from 'no15';
+} from 'hallm-no15';
 
 // Check version
 console.log(version()); // "1.8.0"

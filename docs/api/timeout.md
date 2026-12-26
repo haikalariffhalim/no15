@@ -20,7 +20,7 @@ Every async function accepts `AsyncOptions` as its **last parameter**. Sync func
 Set `timeoutMs` to reject the promise if the operation exceeds the specified duration.
 
 ```typescript
-import { resize, toWebp, metadata } from 'no15';
+import { resize, toWebp, metadata } from 'hallm-no15';
 
 // Reject after 5 seconds
 const resized = await resize(buffer, { width: 800 }, { timeoutMs: 5000 });
@@ -51,7 +51,7 @@ Use an `AbortSignal` to cancel operations from your code.
 ### AbortController
 
 ```typescript
-import { transform } from 'no15';
+import { transform } from 'hallm-no15';
 
 const controller = new AbortController();
 
@@ -75,7 +75,7 @@ try {
 Use the built-in `AbortSignal.timeout()` for a signal-based timeout:
 
 ```typescript
-import { resize } from 'no15';
+import { resize } from 'hallm-no15';
 
 // Rejects with TimeoutError after 3 seconds
 const result = await resize(buffer, { width: 800 }, {
@@ -156,7 +156,7 @@ All async functions support `AsyncOptions`:
 ### HTTP Server with Request Timeout
 
 ```typescript
-import { resize, toWebp } from 'no15';
+import { resize, toWebp } from 'hallm-no15';
 
 Bun.serve({
   async fetch(req) {
@@ -188,7 +188,7 @@ Bun.serve({
 ### Batch Processing with Global Timeout
 
 ```typescript
-import { thumbnail } from 'no15';
+import { thumbnail } from 'hallm-no15';
 
 const signal = AbortSignal.timeout(30000); // 30s for entire batch
 

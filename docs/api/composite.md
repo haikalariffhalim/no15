@@ -38,7 +38,7 @@ function compositeSync(base: Buffer, options: CompositeOptions): Buffer
 #### Example
 
 ```typescript
-import { composite } from 'no15';
+import { composite } from 'hallm-no15';
 
 const photo = Buffer.from(await Bun.file('photo.jpg').arrayBuffer());
 const logo  = Buffer.from(await Bun.file('logo.png').arrayBuffer());

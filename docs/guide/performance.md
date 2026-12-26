@@ -250,7 +250,7 @@ bun run benchmarks/final_comparison.ts
 ### Recommended Settings
 
 ```typescript
-import { transform } from 'no15';
+import { transform } from 'hallm-no15';
 
 // Use async API
 // Limit concurrent operations

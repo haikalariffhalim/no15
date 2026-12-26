@@ -41,7 +41,7 @@ interface BlurhashResult {
 ### Basic Usage
 
 ```typescript
-import { blurhash } from 'no15';
+import { blurhash } from 'hallm-no15';
 
 const result = await blurhash(buffer);
 console.log(result);
@@ -67,7 +67,7 @@ const simple = await blurhash(buffer, 2, 2);
 ### Sync Version
 
 ```typescript
-import { blurhashSync } from 'no15';
+import { blurhashSync } from 'hallm-no15';
 
 const result = blurhashSync(buffer, 4, 3);
 console.log(result.hash);
@@ -77,7 +77,7 @@ console.log(result.hash);
 
 ```typescript
 // Generate blurhash from thumbnail for speed
-import { transform, blurhash } from 'no15';
+import { transform, blurhash } from 'hallm-no15';
 
 const thumb = await transform(buffer, {
   resize: { width: 100 },

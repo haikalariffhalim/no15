@@ -16,7 +16,7 @@ import {
   transform,
   metadata,
   version
-} from 'no15';
+} from 'hallm-no15';
 
 async function main() {
   console.log(`no15 v${version()}\n`);
@@ -223,7 +223,7 @@ Sync crop (4:3): 1440x1080
 ### Social Media Image Preparation
 
 ```typescript
-import { transform } from 'no15';
+import { transform } from 'hallm-no15';
 
 // Prepare images for multiple platforms from a single source
 async function prepareSocialMedia(input: Buffer) {
@@ -271,7 +271,7 @@ async function prepareSocialMedia(input: Buffer) {
 ### AI Training Data Preparation
 
 ```typescript
-import { crop, transform } from 'no15';
+import { crop, transform } from 'hallm-no15';
 
 // Prepare images for AI/ML training
 async function prepareTrainingData(input: Buffer) {
@@ -315,7 +315,7 @@ async function augmentWithCrops(input: Buffer) {
 ### E-commerce Product Images
 
 ```typescript
-import { transform, crop } from 'no15';
+import { transform, crop } from 'hallm-no15';
 
 // Generate multiple product image sizes
 async function generateProductImages(input: Buffer) {
@@ -357,7 +357,7 @@ async function generateProductImages(input: Buffer) {
 ### Face/Region Extraction
 
 ```typescript
-import { crop, transform } from 'no15';
+import { crop, transform } from 'hallm-no15';
 
 // Extract detected face region (coordinates from face detection API)
 async function extractFace(

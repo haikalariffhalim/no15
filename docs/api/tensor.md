@@ -140,7 +140,7 @@ Memory: [R0, G0, B0, R1, G1, B1, ...]
 ### PyTorch / ONNX Runtime
 
 ```typescript
-import { toTensor } from 'no15';
+import { toTensor } from 'hallm-no15';
 import * as ort from 'onnxruntime-node';
 
 const imageBuffer = await Bun.file('image.jpg').arrayBuffer();
@@ -166,7 +166,7 @@ const results = await session.run({ input: ortTensor });
 ### TensorFlow.js
 
 ```typescript
-import { toTensor } from 'no15';
+import { toTensor } from 'hallm-no15';
 import * as tf from '@tensorflow/tfjs-node';
 
 const tensor = await toTensor(imageBuffer, {
@@ -190,7 +190,7 @@ const predictions = model.predict(tfTensor);
 ### CLIP Model Preprocessing
 
 ```typescript
-import { toTensor } from 'no15';
+import { toTensor } from 'hallm-no15';
 
 // CLIP models use specific normalization
 const tensor = await toTensor(imageBuffer, {
@@ -208,7 +208,7 @@ const tensor = await toTensor(imageBuffer, {
 ### Batch Processing
 
 ```typescript
-import { toTensorSync } from 'no15';
+import { toTensorSync } from 'hallm-no15';
 
 const images = ['img1.jpg', 'img2.jpg', 'img3.jpg'];
 const tensors = [];

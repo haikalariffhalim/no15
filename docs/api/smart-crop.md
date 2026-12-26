@@ -31,7 +31,7 @@ function smartCropSync(input: Buffer, options: SmartCropOptions): Buffer
 #### Example
 
 ```typescript
-import { smartCrop } from 'no15';
+import { smartCrop } from 'hallm-no15';
 
 const buffer = Buffer.from(await Bun.file('photo.jpg').arrayBuffer());
 
@@ -78,7 +78,7 @@ function smartCropAnalyzeSync(input: Buffer, options: SmartCropOptions): SmartCr
 #### Example
 
 ```typescript
-import { smartCropAnalyze, crop } from 'no15';
+import { smartCropAnalyze, crop } from 'hallm-no15';
 
 const buffer = Buffer.from(await Bun.file('photo.jpg').arrayBuffer());
 

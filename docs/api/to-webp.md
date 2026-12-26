@@ -34,7 +34,7 @@ interface WebpOptions {
 ### Basic Conversion
 
 ```typescript
-import { toWebp } from 'no15';
+import { toWebp } from 'hallm-no15';
 
 const webp = await toWebp(buffer);
 await Bun.write('output.webp', webp);
@@ -63,7 +63,7 @@ const lossless = await toWebp(buffer, { lossless: true });
 ### Sync Version
 
 ```typescript
-import { toWebpSync } from 'no15';
+import { toWebpSync } from 'hallm-no15';
 
 const webp = toWebpSync(buffer, { quality: 85 });
 ```

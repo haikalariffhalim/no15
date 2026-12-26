@@ -24,7 +24,7 @@ Use async functions for:
 - **Production code** - Better resource utilization
 
 ```typescript
-import { transform } from 'no15';
+import { transform } from 'hallm-no15';
 
 // Server endpoint
 app.post('/resize', async (req) => {
@@ -50,7 +50,7 @@ Use sync functions for:
 - **Testing** - Simpler test setup
 
 ```typescript
-import { transformSync } from 'no15';
+import { transformSync } from 'hallm-no15';
 
 // CLI tool
 const input = Bun.file(process.argv[2]).arrayBuffer();
@@ -66,7 +66,7 @@ Bun.write('output.jpg', result);
 ### Single Image
 
 ```typescript
-import { transform } from 'no15';
+import { transform } from 'hallm-no15';
 
 async function processImage(path: string) {
   const buffer = Buffer.from(await Bun.file(path).arrayBuffer());
@@ -82,7 +82,7 @@ const result = await processImage('photo.jpg');
 ### Multiple Images (Concurrent)
 
 ```typescript
-import { transform } from 'no15';
+import { transform } from 'hallm-no15';
 
 async function processMany(paths: string[]) {
   return Promise.all(
@@ -102,7 +102,7 @@ const results = await processMany(['a.jpg', 'b.jpg', 'c.jpg']);
 ### With Error Handling
 
 ```typescript
-import { transform } from 'no15';
+import { transform } from 'hallm-no15';
 
 async function safeProcess(buffer: Buffer) {
   try {
@@ -122,7 +122,7 @@ async function safeProcess(buffer: Buffer) {
 ### Single Image
 
 ```typescript
-import { transformSync } from 'no15';
+import { transformSync } from 'hallm-no15';
 
 const buffer = Buffer.from(Bun.file('photo.jpg').arrayBuffer());
 const result = transformSync(buffer, {
@@ -135,7 +135,7 @@ Bun.write('output.webp', result);
 ### Sequential Processing
 
 ```typescript
-import { metadataSync, transformSync } from 'no15';
+import { metadataSync, transformSync } from 'hallm-no15';
 
 const files = ['a.jpg', 'b.jpg', 'c.jpg'];
 
@@ -182,7 +182,7 @@ import {
   metadataSync,  // sync
   transform,     // async
   transformSync  // sync
-} from 'no15';
+} from 'hallm-no15';
 
 // Quick sync check
 const info = metadataSync(buffer);

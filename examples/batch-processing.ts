@@ -5,7 +5,7 @@
  */
 
 import { readdir } from "fs/promises";
-import { blurhash, metadata, transform, version } from "no15";
+import { blurhash, metadata, transform, version } from "hallm-no15";
 import { basename, extname, join } from "path";
 
 const outputSizes = [

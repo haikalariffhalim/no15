@@ -17,7 +17,7 @@ Build an HTTP server for on-the-fly image processing.
  * - POST /blurhash
  */
 
-import { metadata, resize, toJpeg, toPng, toWebp, transform, blurhash } from 'no15';
+import { metadata, resize, toJpeg, toPng, toWebp, transform, blurhash } from 'hallm-no15';
 
 const PORT = 3000;
 

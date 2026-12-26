@@ -4,7 +4,7 @@
  * HTTP server for on-the-fly image processing
  */
 
-import { metadata, transform } from "no15";
+import { metadata, transform } from "hallm-no15";
 
 const imageCache = new Map<string, Buffer>();
 

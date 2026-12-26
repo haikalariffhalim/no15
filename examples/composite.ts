@@ -5,7 +5,7 @@
  * Outputs land in examples/output/
  */
 
-import { composite, metadata, resize, version } from "no15";
+import { composite, metadata, resize, version } from "hallm-no15";
 
 async function main() {
 	console.log(`no15 v${version()}\n`);

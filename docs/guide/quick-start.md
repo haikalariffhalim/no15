@@ -5,7 +5,7 @@ Learn the basics of no15 in 5 minutes.
 ## Basic Usage
 
 ```typescript
-import { metadata, resize, toWebp, transform } from 'no15';
+import { metadata, resize, toWebp, transform } from 'hallm-no15';
 
 // Read an image file
 const input = await Bun.file('photo.jpg').arrayBuffer();
@@ -53,7 +53,7 @@ const resized = await resize(buffer, {
 Convert between image formats:
 
 ```typescript
-import { toJpeg, toPng, toWebp } from 'no15';
+import { toJpeg, toPng, toWebp } from 'hallm-no15';
 
 // Convert to JPEG
 const jpeg = await toJpeg(buffer, { quality: 85 });
@@ -108,7 +108,7 @@ Create compact image placeholders for progressive loading:
 ### BlurHash
 
 ```typescript
-import { blurhash } from 'no15';
+import { blurhash } from 'hallm-no15';
 
 const { hash, width, height } = await blurhash(buffer, 4, 3);
 console.log(hash); // "LEHV6nWB2yk8pyo0adR*.7kCMdnj"
@@ -119,7 +119,7 @@ console.log(hash); // "LEHV6nWB2yk8pyo0adR*.7kCMdnj"
 ThumbHash produces better quality placeholders with alpha channel support:
 
 ```typescript
-import { thumbhash } from 'no15';
+import { thumbhash } from 'hallm-no15';
 
 const { dataUrl, hash, width, height, hasAlpha } = await thumbhash(buffer);
 
@@ -144,7 +144,7 @@ await db.save({ id: 1, thumbhash: hash });
 Convert iPhone photos:
 
 ```typescript
-import { toJpeg, metadata } from 'no15';
+import { toJpeg, metadata } from 'hallm-no15';
 
 // Read HEIC file
 const heic = await Bun.file('IMG_1234.HEIC').arrayBuffer();
@@ -169,7 +169,7 @@ import {
   resizeSync,
   toJpegSync,
   transformSync
-} from 'no15';
+} from 'hallm-no15';
 
 // Synchronous operations (blocks event loop)
 const info = metadataSync(buffer);

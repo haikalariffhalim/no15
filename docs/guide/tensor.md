@@ -57,7 +57,7 @@ const tensor = new ort.Tensor('float32', float32, [1, 3, 224, 224]);
 
 ```typescript
 // no15 - FAST & SIMPLE
-import { toTensor } from 'no15';
+import { toTensor } from 'hallm-no15';
 
 const tensor = await toTensor(buffer, {
   width: 224,
@@ -85,7 +85,7 @@ const ortTensor = new ort.Tensor('float32', tensor.toFloat32Array(), tensor.shap
 PyTorch uses **CHW (Channel-First)** layout:
 
 ```typescript
-import { toTensor } from 'no15';
+import { toTensor } from 'hallm-no15';
 import * as ort from 'onnxruntime-node';
 
 const tensor = await toTensor(imageBuffer, {
@@ -105,7 +105,7 @@ const ortTensor = new ort.Tensor('float32', tensor.toFloat32Array(), tensor.shap
 TensorFlow uses **HWC (Channel-Last)** layout:
 
 ```typescript
-import { toTensor } from 'no15';
+import { toTensor } from 'hallm-no15';
 import * as tf from '@tensorflow/tfjs-node';
 
 const tensor = await toTensor(imageBuffer, {
@@ -125,7 +125,7 @@ const tfTensor = tf.tensor4d(tensor.toFloat32Array(), tensor.shape);
 Works great with Hugging Face's transformers.js:
 
 ```typescript
-import { toTensor } from 'no15';
+import { toTensor } from 'hallm-no15';
 import { pipeline } from '@xenova/transformers';
 
 const tensor = await toTensor(imageBuffer, {
@@ -263,7 +263,7 @@ const tensor = await toTensor(buffer, {
 For very large images, resize first to reduce decode time:
 
 ```typescript
-import { resize, toTensor } from 'no15';
+import { resize, toTensor } from 'hallm-no15';
 
 // First resize to reasonable size
 const smaller = await resize(hugeImage, { width: 1024 });
@@ -302,7 +302,7 @@ Tested on Apple M3 Pro with 800x600 JPEG input:
 
 ```typescript
 import { Hono } from 'hono';
-import { toTensor } from 'no15';
+import { toTensor } from 'hallm-no15';
 import * as ort from 'onnxruntime-node';
 
 const app = new Hono();

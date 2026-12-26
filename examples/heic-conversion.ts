@@ -4,7 +4,7 @@
  * HEIC support is only available on macOS ARM64 (Apple Silicon)
  */
 
-import { metadata, toJpeg, toPng, toWebp, transform, version } from "no15";
+import { metadata, toJpeg, toPng, toWebp, transform, version } from "hallm-no15";
 
 async function main() {
 	console.log(`no15 v${version()}`);

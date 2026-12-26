@@ -5,7 +5,7 @@ no15 provides high-quality image resizing with multiple algorithms and fit modes
 ## Basic Resizing
 
 ```typescript
-import { resize } from 'no15';
+import { resize } from 'hallm-no15';
 
 // Resize by width (maintains aspect ratio)
 const resized = await resize(buffer, { width: 800 });
@@ -134,7 +134,7 @@ const hq = await resize(buffer, {
 Use `transform()` for resize + other operations:
 
 ```typescript
-import { transform } from 'no15';
+import { transform } from 'hallm-no15';
 
 const result = await transform(buffer, {
   resize: {

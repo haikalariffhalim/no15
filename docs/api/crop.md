@@ -57,7 +57,7 @@ The crop function supports three distinct modes:
 Specify exact pixel coordinates and dimensions:
 
 ```typescript
-import { crop } from 'no15';
+import { crop } from 'hallm-no15';
 
 // Crop a 400x300 region starting at (100, 50)
 const cropped = await crop(input, {
@@ -116,7 +116,7 @@ const topLeft = await crop(input, {
 ### Profile Picture (Square Crop)
 
 ```typescript
-import { crop, resize, toJpeg } from 'no15';
+import { crop, resize, toJpeg } from 'hallm-no15';
 
 async function createProfilePicture(input: Buffer): Promise<Buffer> {
   // Crop to square from center
@@ -163,7 +163,7 @@ const face = await crop(input, {
 Use with `transform()` for single-pass processing:
 
 ```typescript
-import { transform } from 'no15';
+import { transform } from 'hallm-no15';
 
 const result = await transform(input, {
   crop: { aspectRatio: "1:1" },      // Crop first

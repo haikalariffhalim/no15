@@ -7,7 +7,7 @@ Overlay logos, badges, and watermarks onto images with `composite()`.
 The most common case — a semi-transparent logo anchored to a corner.
 
 ```typescript
-import { composite, resize } from 'no15';
+import { composite, resize } from 'hallm-no15';
 
 const photo = Buffer.from(await Bun.file('photo.jpg').arrayBuffer());
 const logoRaw = Buffer.from(await Bun.file('logo.png').arrayBuffer());

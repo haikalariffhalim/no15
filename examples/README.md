@@ -57,7 +57,7 @@ import {
   transform,     // Resize + convert + effects
   blurhash,      // Generate placeholder hash
   version        // Get library version
-} from 'no15';
+} from 'hallm-no15';
 
 // All functions have sync versions: metadataSync, resizeSync, etc.
 ```

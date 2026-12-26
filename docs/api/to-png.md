@@ -33,7 +33,7 @@ interface PngOptions {
 ### Basic Conversion
 
 ```typescript
-import { toPng } from 'no15';
+import { toPng } from 'hallm-no15';
 
 const png = await toPng(buffer);
 await Bun.write('output.png', png);
@@ -55,7 +55,7 @@ const max = await toPng(buffer, { compression: 9 });
 ### Sync Version
 
 ```typescript
-import { toPngSync } from 'no15';
+import { toPngSync } from 'hallm-no15';
 
 const png = toPngSync(buffer, { compression: 6 });
 ```

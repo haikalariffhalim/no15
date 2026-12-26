@@ -115,7 +115,7 @@ bun add no15
 ```
 
 ```typescript
-import { metadata, resize, crop, transform, thumbhash, toTensor } from 'no15';
+import { metadata, resize, crop, transform, thumbhash, toTensor } from 'hallm-no15';
 
 // Read image
 const buffer = Buffer.from(await Bun.file('photo.jpg').arrayBuffer());

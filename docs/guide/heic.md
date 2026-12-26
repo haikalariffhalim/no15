@@ -29,7 +29,7 @@ HEIC support requires macOS with Apple Silicon due to libheif library requiremen
 ## Reading HEIC Files
 
 ```typescript
-import { metadata } from 'no15';
+import { metadata } from 'hallm-no15';
 
 // Read HEIC file
 const heic = await Bun.file('IMG_1234.HEIC').arrayBuffer();
@@ -52,7 +52,7 @@ console.log(info);
 ### To JPEG
 
 ```typescript
-import { toJpeg } from 'no15';
+import { toJpeg } from 'hallm-no15';
 
 const jpeg = await toJpeg(heicBuffer, { quality: 90 });
 await Bun.write('photo.jpg', jpeg);
@@ -61,7 +61,7 @@ await Bun.write('photo.jpg', jpeg);
 ### To WebP
 
 ```typescript
-import { toWebp } from 'no15';
+import { toWebp } from 'hallm-no15';
 
 const webp = await toWebp(heicBuffer, { quality: 85 });
 await Bun.write('photo.webp', webp);
@@ -70,7 +70,7 @@ await Bun.write('photo.webp', webp);
 ### To PNG
 
 ```typescript
-import { toPng } from 'no15';
+import { toPng } from 'hallm-no15';
 
 const png = await toPng(heicBuffer);
 await Bun.write('photo.png', png);
@@ -79,7 +79,7 @@ await Bun.write('photo.png', png);
 ## Resizing HEIC Images
 
 ```typescript
-import { transform } from 'no15';
+import { transform } from 'hallm-no15';
 
 // Create thumbnail from HEIC
 const thumb = await transform(heicBuffer, {
@@ -93,7 +93,7 @@ const thumb = await transform(heicBuffer, {
 ```typescript
 import { readdir } from 'fs/promises';
 import { join } from 'path';
-import { toJpeg } from 'no15';
+import { toJpeg } from 'hallm-no15';
 
 async function convertHeicFolder(inputDir: string, outputDir: string) {
   const files = await readdir(inputDir);
@@ -128,7 +128,7 @@ HEIC operations are optimized with shrink-on-decode:
 ## Checking HEIC Support
 
 ```typescript
-import { metadata } from 'no15';
+import { metadata } from 'hallm-no15';
 
 async function isHeicSupported(): Promise<boolean> {
   try {
@@ -156,7 +156,7 @@ if (await isHeicSupported()) {
 ## Error Handling
 
 ```typescript
-import { toJpeg } from 'no15';
+import { toJpeg } from 'hallm-no15';
 
 try {
   const jpeg = await toJpeg(heicBuffer, { quality: 90 });

@@ -7,7 +7,7 @@ Content-aware image cropping that automatically finds the most interesting regio
 ### Square Crop (Instagram)
 
 ```typescript
-import { smartCrop } from 'no15';
+import { smartCrop } from 'hallm-no15';
 
 const buffer = Buffer.from(await Bun.file('photo.jpg').arrayBuffer());
 
@@ -40,7 +40,7 @@ await Bun.write('story.png', portrait);
 Generate thumbnails for all major platforms:
 
 ```typescript
-import { smartCrop, resize, toJpeg } from 'no15';
+import { smartCrop, resize, toJpeg } from 'hallm-no15';
 
 async function generateSocialThumbnails(imagePath: string) {
   const buffer = Buffer.from(await Bun.file(imagePath).arrayBuffer());
@@ -77,7 +77,7 @@ await Bun.write('youtube.png', thumbs.youtube);
 Create profile pictures in multiple sizes:
 
 ```typescript
-import { smartCrop, resize } from 'no15';
+import { smartCrop, resize } from 'hallm-no15';
 
 async function generateProfilePictures(uploadBuffer: Buffer) {
   // Smart crop to square (face detection built into saliency)
@@ -111,7 +111,7 @@ async function generateProfilePictures(uploadBuffer: Buffer) {
 Generate product images for different views:
 
 ```typescript
-import { smartCrop, resize, toWebp } from 'no15';
+import { smartCrop, resize, toWebp } from 'hallm-no15';
 
 async function generateProductImages(productImage: Buffer) {
   // Different aspect ratios for different uses
@@ -137,7 +137,7 @@ async function generateProductImages(productImage: Buffer) {
 Get crop coordinates without cropping:
 
 ```typescript
-import { smartCropAnalyze } from 'no15';
+import { smartCropAnalyze } from 'hallm-no15';
 
 const buffer = Buffer.from(await Bun.file('photo.jpg').arrayBuffer());
 
@@ -158,7 +158,7 @@ console.log(`  Quality Score: ${analysis.score.toFixed(2)}`);
 Create an image cropping API:
 
 ```typescript
-import { smartCrop, toJpeg } from 'no15';
+import { smartCrop, toJpeg } from 'hallm-no15';
 
 Bun.serve({
   port: 3000,
@@ -207,7 +207,7 @@ Bun.serve({
 Process multiple images efficiently:
 
 ```typescript
-import { smartCrop } from 'no15';
+import { smartCrop } from 'hallm-no15';
 import { readdir } from 'fs/promises';
 
 async function batchSmartCrop(inputDir: string, outputDir: string, aspectRatio: string) {
@@ -235,7 +235,7 @@ await batchSmartCrop('./uploads', './thumbnails', '1:1');
 ## Comparison: Manual vs Smart Crop
 
 ```typescript
-import { crop, smartCrop } from 'no15';
+import { crop, smartCrop } from 'hallm-no15';
 
 const buffer = Buffer.from(await Bun.file('photo.jpg').arrayBuffer());
 

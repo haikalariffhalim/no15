@@ -7,7 +7,7 @@ Proper error handling ensures your application gracefully handles invalid images
 ### Invalid Image Data
 
 ```typescript
-import { metadata } from 'no15';
+import { metadata } from 'hallm-no15';
 
 try {
   const info = await metadata(Buffer.from('not an image'));
@@ -57,7 +57,7 @@ try {
 ### Basic Try-Catch
 
 ```typescript
-import { transform } from 'no15';
+import { transform } from 'hallm-no15';
 
 async function processImage(buffer: Buffer) {
   try {
@@ -93,7 +93,7 @@ async function processWithFallback(buffer: Buffer) {
 ### Validation Before Processing
 
 ```typescript
-import { metadata, transform } from 'no15';
+import { metadata, transform } from 'hallm-no15';
 
 async function safeProcess(buffer: Buffer) {
   // Validate first
@@ -120,7 +120,7 @@ async function safeProcess(buffer: Buffer) {
 ### HTTP Endpoint Error Handling
 
 ```typescript
-import { transform, metadata } from 'no15';
+import { transform, metadata } from 'hallm-no15';
 
 app.post('/resize', async (req) => {
   try {
@@ -268,7 +268,7 @@ function getUserMessage(error: Error): string {
 Sync functions throw the same errors:
 
 ```typescript
-import { transformSync } from 'no15';
+import { transformSync } from 'hallm-no15';
 
 try {
   const result = transformSync(buffer, options);

@@ -7,7 +7,7 @@ Apply multiple image transformations efficiently in a single operation.
 The `transform()` function applies multiple operations in one call:
 
 ```typescript
-import { transform } from 'no15';
+import { transform } from 'hallm-no15';
 
 const result = await transform(buffer, {
   resize: { width: 800 },
@@ -210,7 +210,7 @@ Transformations are applied in this order:
 ## Complete Example
 
 ```typescript
-import { transform } from 'no15';
+import { transform } from 'hallm-no15';
 
 // Photo editing pipeline
 const edited = await transform(photoBuffer, {
@@ -241,7 +241,7 @@ await Bun.write('edited.webp', edited);
 All transformations have synchronous versions:
 
 ```typescript
-import { transformSync } from 'no15';
+import { transformSync } from 'hallm-no15';
 
 const result = transformSync(buffer, {
   resize: { width: 400 },

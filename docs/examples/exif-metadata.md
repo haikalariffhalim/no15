@@ -7,7 +7,7 @@ Write and manage EXIF metadata in your images. Perfect for AI-generated content 
 Add metadata to a JPEG or WebP image:
 
 ```typescript
-import { writeExif, toJpeg } from 'no15';
+import { writeExif, toJpeg } from 'hallm-no15';
 
 // Load image
 const buffer = Buffer.from(await Bun.file('photo.jpg').arrayBuffer());
@@ -30,7 +30,7 @@ console.log('Added EXIF metadata to photo');
 Store AI generation parameters for reproducibility:
 
 ```typescript
-import { writeExif, toWebp } from 'no15';
+import { writeExif, toWebp } from 'hallm-no15';
 
 // Your AI-generated image buffer
 const aiImage = Buffer.from(await Bun.file('generated.png').arrayBuffer());
@@ -68,7 +68,7 @@ console.log('Saved AI image with full generation metadata');
 Remove all EXIF data before sharing:
 
 ```typescript
-import { stripExif } from 'no15';
+import { stripExif } from 'hallm-no15';
 
 // Load image with sensitive metadata (GPS, camera info, etc.)
 const photo = Buffer.from(await Bun.file('vacation-photo.jpg').arrayBuffer());
@@ -85,7 +85,7 @@ console.log('Stripped all metadata - safe to share online');
 Add consistent branding to multiple images:
 
 ```typescript
-import { writeExif, toJpeg } from 'no15';
+import { writeExif, toJpeg } from 'hallm-no15';
 import { readdir } from 'fs/promises';
 
 const inputDir = './raw-images';
@@ -132,7 +132,7 @@ console.log(`Processed: ${results.join(', ')}`);
 Add metadata during image transformation:
 
 ```typescript
-import { transform } from 'no15';
+import { transform } from 'hallm-no15';
 
 const input = Buffer.from(await Bun.file('raw.png').arrayBuffer());
 
@@ -163,7 +163,7 @@ await Bun.write('hero-image.jpg', result);
 HTTP endpoint that processes uploads and adds metadata:
 
 ```typescript
-import { writeExif, toWebp, metadata } from 'no15';
+import { writeExif, toWebp, metadata } from 'hallm-no15';
 
 const server = Bun.serve({
   port: 3000,
@@ -260,7 +260,7 @@ import {
   toJpeg,
   toWebp,
   metadata
-} from 'no15';
+} from 'hallm-no15';
 
 async function main() {
   console.log('=== EXIF Metadata Demo ===\n');

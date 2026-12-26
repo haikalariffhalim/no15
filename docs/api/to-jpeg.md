@@ -33,7 +33,7 @@ interface JpegOptions {
 ### Basic Conversion
 
 ```typescript
-import { toJpeg } from 'no15';
+import { toJpeg } from 'hallm-no15';
 
 const jpeg = await toJpeg(buffer);
 await Bun.write('output.jpg', jpeg);
@@ -55,7 +55,7 @@ const lq = await toJpeg(buffer, { quality: 60 });
 ### Sync Version
 
 ```typescript
-import { toJpegSync } from 'no15';
+import { toJpegSync } from 'hallm-no15';
 
 const jpeg = toJpegSync(buffer, { quality: 85 });
 ```

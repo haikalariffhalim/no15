@@ -90,7 +90,7 @@ const result = await transform(buffer, {
 ### Basic Resize
 
 ```typescript
-import { resize } from 'no15';
+import { resize } from 'hallm-no15';
 
 // Resize by width (maintains aspect ratio)
 const resized = await resize(buffer, { width: 800 });
@@ -198,7 +198,7 @@ const transparent = await resize(buffer, {
 ### Sync Version
 
 ```typescript
-import { resizeSync } from 'no15';
+import { resizeSync } from 'hallm-no15';
 
 const resized = resizeSync(buffer, { width: 400 });
 ```

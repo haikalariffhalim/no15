@@ -48,7 +48,7 @@ All platforms listed above are fully supported. HEIC/HEIF support is only availa
 ## Verifying Installation
 
 ```typescript
-import { version, metadata } from 'no15';
+import { version, metadata } from 'hallm-no15';
 
 // Check version
 console.log(`no15 v${version()}`);

@@ -173,7 +173,7 @@ All enum values are **PascalCase**:
 ### Basic Transform
 
 ```typescript
-import { transform } from 'no15';
+import { transform } from 'hallm-no15';
 
 const result = await transform(buffer, {
   resize: { width: 800 },
@@ -407,7 +407,7 @@ const png = await transform(buffer, {
 ### Sync Version
 
 ```typescript
-import { transformSync } from 'no15';
+import { transformSync } from 'hallm-no15';
 
 const result = transformSync(buffer, {
   resize: { width: 400 },
