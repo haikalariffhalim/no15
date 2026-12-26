@@ -1,5 +1,9 @@
 {
 	"$schema": "https://openapi.vercel.sh/vercel.json",
+	"installCommand": "bun install",
+	"buildCommand": "bun run docs:build",
+	"devCommand": "bun run docs:dev",
+	"outputDirectory": ".vitepress/dist",
 	"headers": [
 		{
 			"source": "/assets/(.*)",
@@ -11,6 +15,5 @@
 			]
 		}
 	],
-	"bunVersion": "1.4.x",
-	"outputDirectory": "build"
+	"bunVersion": "1.4.x"
 }
