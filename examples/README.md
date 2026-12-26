@@ -1,6 +1,6 @@
-# no15 Examples
+# hallm-no15 Examples
 
-Standalone examples using the `no15` npm package.
+Standalone examples using the `hallm-no15` npm package.
 
 ## Setup
 

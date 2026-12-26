@@ -1,6 +1,6 @@
 [package]
 name = "no15-rs"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 authors = ["Haikal Ariff <haikalariffhalim@gmail.com>"]
 description = "High-performance image processing with Bun and Rust"
