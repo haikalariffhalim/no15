@@ -55,6 +55,10 @@ const nativeRequire: NodeJS.Require | null = (() => {
  * Get current directory for ESM
  */
 export function getCurrentDir(): string {
+	// Node.js CJS build: __dirname is available
+	if (typeof __dirname === "string") {
+		return __dirname;
+	}
 	try {
 		return dirname(fileURLToPath(import.meta.url));
 	} catch {
